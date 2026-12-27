@@ -2,6 +2,7 @@
 // the first screen, the way to the calculators, and under which terms the source can be read.
 import { LICENCE, SOURCE } from '../brand'
 import { Icon } from '../ui/icons'
+import { play } from './film'
 import type { Home } from './home'
 import { beside, program, to } from './to'
 import { words } from './words'
@@ -13,7 +14,7 @@ export function Start() {
   return (
     <div class="hero-do">
       <a class="btn call" href={program()} {...beside}>{w.open}</a>
-      <a class="btn ghost" href={SOURCE} {...out}>{w.source.look}</a>
+      <a class="btn ghost" href="#film" onClick={e => { e.preventDefault(); play() }}><Icon name="play" size={18} />{w.film.watch}</a>
     </div>
   )
 }
@@ -36,7 +37,7 @@ export function Source() {
     <section class="sheet-in source" id="source">
       <h2>{w.title}</h2>
       <p>{w.text}</p>
-      <p><a href={SOURCE} {...out}>{w.look}</a> <a href={LICENCE.text} {...out}>{w.terms} ({LICENCE.name})</a></p>
+      <p class="source-links"><a href={SOURCE} {...out}>{w.look}</a> <a href={LICENCE.text} {...out}>{w.terms} ({LICENCE.name})</a></p>
     </section>
   )
 }

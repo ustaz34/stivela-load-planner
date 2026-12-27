@@ -128,6 +128,25 @@ test('a short load is dragged by its picture, not the one beside it @desktop', a
   await expect(first).not.toHaveAttribute('aria-valuenow', '200')
 })
 
+test('added loads lie on free floor, so the plan can still be opened', async ({ program, page }) => {
+  await open(page)
+  for (let i = 0; i < 3; i++) await page.getByRole('button', { name: 'Yük ekle' }).click()
+  await expect(program.field('Ön duvardan')).toHaveCount(5)
+  await expect(page.getByRole('button', { name: 'Bu planı programda aç' })).toBeVisible()
+})
+
+test('the drawing stays where the finger is, however the sentences above it change', async ({ page }) => {
+  await open(page)
+  const svg = page.locator('.dingil-draw svg'), load = page.getByRole('slider', { name: /^1\. yük/ })
+  await load.evaluate(e => e.closest('figure')!.scrollIntoView({ block: 'center' }))
+  const top = async () => (await svg.boundingBox())!.y, before = await top()
+  await load.focus()
+  // From too much on one axle to within the limits: the answer above gets shorter.
+  for (let i = 0; i < 5; i++) await page.keyboard.press('PageUp')
+  await expect(page.locator('.tool-answer')).toContainText('Sınırlar içinde')
+  await expect.poll(async () => Math.abs((await top()) - before)).toBeLessThan(3)
+})
+
 test('a load pushed to the doors stays inside a hold of odd length', async ({ page }) => {
   // 1.202,5 cm inside: 802,5 cm before a load of 400 cm, and not a whole 803.
   await page.goto(PAGE + hashOf({ vehicle: 'cnt-40dc', own: {}, loads: [{ weight: 5000, length: 4000, at: 0, spread: false }] }))

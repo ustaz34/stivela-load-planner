@@ -34,7 +34,7 @@ a[href^='mailto:'] { overflow-wrap: anywhere; }
 .top-menu { display: none; position: relative; }
 .top-menu > summary { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -10px; list-style: none; cursor: pointer; }
 .top-menu > summary::-webkit-details-marker { display: none; }
-.top-menu > div { position: fixed; z-index: 21; inset: 60px 0 auto; display: grid; padding: 4px clamp(16px, 4vw, 40px) 12px; background: var(--stage); border-bottom: 1px solid var(--stage-line); }
+.top-menu > div { position: fixed; z-index: 21; inset: 60px 0 auto; display: grid; padding: 4px clamp(16px, 4vw, 40px) 12px; background: var(--stage); border-bottom: 1px solid var(--stage-line); box-shadow: 0 0 0 100vmax rgba(8, 14, 48, .45); clip-path: inset(0 0 -100vmax); }
 .top-menu > div a { display: flex; align-items: center; min-height: 50px; border-top: 1px solid var(--stage-line); color: #fff; font-size: 18px; font-weight: 600; text-decoration: none; }
 .top-menu > div a:first-child { border-top: 0; }
 
@@ -58,7 +58,8 @@ a[href^='mailto:'] { overflow-wrap: anywhere; }
   .top-menu { display: block; }
 }
 @media (pointer: coarse) {
-  .foot li a, .btn.call, .btn.ghost { min-height: var(--tap); }
+  .foot li a, .foot-mark a, .btn.call, .btn.ghost { min-height: var(--tap); }
+  .foot-mark a { display: inline-flex; align-items: center; }
   /* Room for the finger above the heading: the lists of the columns stay in line. */
   .foot h2 a { display: inline-block; padding-block: 20px 6px; margin-block: -20px -6px; }
   .top-mark, .btn.call, .top-lang :is(a, span) { min-width: var(--tap); }
@@ -69,8 +70,11 @@ a[href^='mailto:'] { overflow-wrap: anywhere; }
   .top { gap: 8px; padding-inline: 14px; }
   .top-lang :is(a, span) { min-width: 32px; padding: 0 4px; }
   .btn.call { padding-inline: 14px; font-size: 15.5px; }
-  .btn.call .roomy { display: none; }
-  .btn.call .tight { display: inline; }
+  .top:has(.top-lang) .btn.call .roomy { display: none; }
+  .top:has(.top-lang) .btn.call .tight { display: inline; }
+  .foot ul { columns: 2; column-gap: 18px; }
+  .foot li { break-inside: avoid; }
 }
-@media (max-width: 380px) { .top .logo-word { display: none; } }
+@media (max-width: 385px) { .top:has(.top-lang) .logo-word { font-size: 26px; } }
+@media (max-width: 345px) { .top:has(.top-lang) .logo-word { display: none; } }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }

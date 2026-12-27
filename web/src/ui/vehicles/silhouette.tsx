@@ -15,7 +15,8 @@ export function Silhouette({ v, k, marks, below = 0, label, children }: { v: Veh
   const lay = layoutOf(v as Vehicle)
   const [L, , H] = lay.hold
   const pad = marks ? 0.5 : 0.1
-  const x0 = lay.nose - pad, x1 = lay.tail + pad + (marks ? 1.1 : 0)
+  // Room behind the tail for the height written there: 34 px however small the drawing is.
+  const x0 = lay.nose - pad, x1 = lay.tail + pad + (marks ? Math.max(1.1, 34 / k - 0.25) : 0)
   const top = marks ? Math.max(lay.top + 0.1, H + 32 / k) : Math.max(lay.top, H) + pad, bottom = -lay.bed - 0.08 - below
   const X = (x: number) => f((x - x0) * k), Z = (z: number) => f((top - z) * k)
   const rect = (a: number, b: number, c: number, d: number, cls: string, r = 0) => <rect class={cls} x={X(a)} y={Z(d)} width={f((b - a) * k)} height={f((d - c) * k)} rx={f(r * k)} />

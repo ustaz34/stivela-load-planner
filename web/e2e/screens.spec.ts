@@ -20,6 +20,29 @@ for (const [width, height] of [[568, 320], [683, 384], [844, 390], [915, 412]]) 
   })
 }
 
+test('no panel lengthens the page, and held sideways the whole menu is on the screen', async ({ program, page }) => {
+  await program.open()
+  await program.tab('Koli').click()
+  await expect(page.locator('.carton-map')).toBeVisible({ timeout: 40_000 })
+  expect(await page.evaluate(() => document.documentElement.scrollHeight - innerHeight)).toBeLessThanOrEqual(0)
+  await page.setViewportSize({ width: 844, height: 390 })
+  await page.getByRole('button', { name: 'Menü' }).click()
+  await expect(page.locator('.menu-list').getByRole('button', { name: 'hakkında' })).toBeInViewport({ ratio: 1 })
+})
+
+test('an open item gets most of a phone, and a list opens from anywhere in its cell @phone', async ({ program, page }) => {
+  await program.open()
+  const goods = await program.goods()
+  await goods.getByRole('button', { name: /^Tişört/ }).click()
+  await expect(page.locator('.sequence')).toBeHidden()
+  expect((await goods.boundingBox())!.height).toBeGreaterThan(page.viewportSize()!.height / 2)
+  // A tap on the word above a list only focuses it, so the list itself has to lie there.
+  const word = goods.locator('.field > .label').getByText('Durak', { exact: true })
+  await word.scrollIntoViewIfNeeded()
+  const at = (await word.boundingBox())!
+  expect(await page.evaluate(([x, y]) => document.elementFromPoint(x, y)?.tagName, [at.x + 4, at.y + at.height / 2])).toBe('SELECT')
+})
+
 test('goods left out are in the heading, and a screen reader is told of them', async ({ program, page }) => {
   await program.open()
   const goods = await program.goods()

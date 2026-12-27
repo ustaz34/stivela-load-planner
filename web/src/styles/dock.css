@@ -4,7 +4,7 @@
    of a phone. */
 .dock { container: dock / size; position: fixed; inset: 0; z-index: 70; height: 100dvh; background: var(--paper); color: var(--ink); font-size: 17px; line-height: 1.3; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); overflow: hidden; -webkit-tap-highlight-color: transparent; }
 .dock:focus { outline: 0; }
-.dock h1 { font-size: 24px; font-weight: 780; line-height: 1.15; overflow-wrap: anywhere; }
+.dock h1 { font-size: 24px; font-weight: 780; line-height: 1.15; overflow-wrap: anywhere; text-wrap: balance; }
 .dock h2 { font-size: 19px; font-weight: 750; line-height: 1.2; }
 .dock .hint { font-size: 15px; }
 /* A Latin name in an Arabic line stays with what it belongs to. */
@@ -214,6 +214,9 @@
 .dock-fault .dock-hands { grid-auto-flow: row; }
 .dock-fault .dock-hands > * { grid-column: 1 / -1; }
 
+/* Figures in a line of text: tabular ones would leave holes around a 1. */
+.dock :is(.dock-of, .dock-more .n, .dock-cargo li span.n, .dock-stacks header p.n) { font-variant-numeric: proportional-nums; }
+
 /* ---- something is missing */
 .dock-veil { position: absolute; inset: 0; z-index: 5; background: var(--veil); display: grid; align-items: end; }
 .dock-sheet { max-height: 100%; min-height: 0; overflow: hidden; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; background: var(--paper); border-top: 2px solid var(--rule); }
@@ -239,10 +242,16 @@
   .dock-amount { font-size: 68px; }
   .dock-marks li { min-height: 32px; }
   .dock-mark { height: 32px; }
+  .dock-tongues > div > button { min-height: 48px; }
+}
+/* Fourteen languages in three columns: the last one takes the cell that would stay empty. */
+@container dock ((min-width: 344px) and (max-width: 440px)) or ((min-width: 660px) and (max-height: 560px)) {
+  .dock-tongues > div { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .dock-tongues > div > button:last-child:nth-child(3n + 2) { grid-column: span 2; }
 }
 @container dock (max-width: 420px) {
   .dock-step > .dock-hands { grid-template-columns: 78px minmax(0, 1fr); grid-auto-columns: 78px; }
-  .dock-step > .dock-hands > .main, .dock-paused > .dock-hands > .main { flex-direction: column; gap: 1px; padding: 4px 2px; font-size: min(6.4vw, 25px); }
+  .dock-step > .dock-hands > .main, :is(.dock-paused, .dock-end) > .dock-hands > .main { flex-direction: column; gap: 1px; padding: 4px 2px; font-size: min(6.4vw, 25px); }
 }
 @media (max-width: 380px) { .dock-figures { gap: 8px; } .dock-figures .dock-stack { font-size: 16.5px; } }
 @media (max-width: 340px) { .dock-hands > .dock-tap.main { font-family: var(--narrow); font-size: 22px; } }
@@ -277,8 +286,26 @@
   .dock-strip { height: 9px; }
   .dock-head { min-height: 48px; }
   .dock-head .dock-tap { min-height: 46px; }
-  .dock-start .dock-body { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* The start in two columns of their own: the languages beside all the rest, or, once one is
+     chosen, the vehicle on one side and the checks before it on the other. */
+  .dock-start .dock-body { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, auto) 1fr; gap: 10px 18px; padding-block: 10px; }
+  .dock-start .dock-body > * { grid-column: 2; align-self: start; }
+  .dock-start .dock-body > .dock-tongues { grid-column: 1; grid-row: 1 / -1; }
+  .dock-start .dock-body:has(.dock-tongue) > :is(.dock-tongues, .dock-cargo, .dock-to-stacks) { grid-column: 1; grid-row: auto; }
+  .dock-start .dock-body:has(.dock-tongue) > .dock-before { grid-row: 1 / -1; }
   .dock-tongues > div > button { min-height: 44px; }
+  /* A pallet in about one screen: small layers, and the pile at the top beside them. */
+  .dock-stacks .dock-body > ol > li { padding-block: 8px; gap: 8px; }
+  .dock-build { align-items: start; }
+  .dock-build .pile { max-height: 130px; }
+  .dock-build > ol svg { justify-self: start; width: auto; max-width: 100%; height: 96px; }
+  /* Less room for what is counted and chosen, so that the warning under it is seen. */
+  .dock-sheet .dock-body { gap: 6px; padding-block: 4px; }
+  .dock-sheet > header .dock-tap { min-height: 48px; }
+  .dock-stepper button { height: 54px; font-size: 36px; }
+  .dock-stepper input { font-size: 36px; }
+  .dock-whys button { min-height: 48px; }
+  .dock-sheet .field textarea { height: 34px; }
   .dock-bar { padding-top: 0; }
   .dock-bar .dock-tap { min-height: 46px; }
   .dock-sheet { justify-self: center; width: min(100%, 560px); border-inline: 2px solid var(--rule); }

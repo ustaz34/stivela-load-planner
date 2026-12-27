@@ -25,6 +25,10 @@ export function serve(folder) {
     const file = resolve(join(root, path.endsWith('/') ? `${path}index.html` : path)), found = is(file)
     if (found && found.isDirectory() && is(join(file, 'index.html'))) return answer(301, TYPES['.txt'], '', { Location: `${encodeURI(path)}/${search}` })
     if (!found || !found.isFile() || !TYPES[extname(file)]) return none()
-    answer(200, TYPES[extname(file)], readFileSync(file))
+    // Safari plays no film from a server that does not send parts of it.
+    const body = readFileSync(file), part = /^bytes=(\d+)-(\d*)$/.exec(request.headers.range ?? '')
+    if (!part || Number(part[1]) >= body.length) return answer(200, TYPES[extname(file)], body, { 'Accept-Ranges': 'bytes' })
+    const from = Number(part[1]), to = Math.min(body.length - 1, part[2] ? Number(part[2]) : Infinity)
+    answer(206, TYPES[extname(file)], body.subarray(from, to + 1), { 'Accept-Ranges': 'bytes', 'Content-Range': `bytes ${from}-${to}/${body.length}` })
   })
 }

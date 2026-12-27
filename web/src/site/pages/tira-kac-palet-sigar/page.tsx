@@ -5,6 +5,7 @@ import { listed, vehicle } from '../../calc/fleet'
 import { Floor } from '../../calc/floor'
 import { now } from '../../calc/now'
 import { answer, fits, PALLETS, twoHigh, type PalletKind, type Question } from '../../calc/pallet-count'
+import { unbroken } from '../../calc/tie'
 import { Island } from '../../island'
 import type { Sheet, Sheets } from '../../sheet'
 import { to } from '../../to'
@@ -58,7 +59,7 @@ function Body() {
             <tbody>
               {table.map(r => (
                 <tr key={r.kind}>
-                  <th scope="row">{r.name}</th>
+                  <th scope="row">{unbroken(r.name)}</th>
                   {r.cells.map(([a, b], i) => <td key={IDS[i]} class="n">{num(a)}{b !== a && <small>{num(b)}</small>}</td>)}
                 </tr>
               ))}

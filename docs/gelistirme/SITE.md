@@ -35,6 +35,20 @@ A page that only one language needs has only that language.
 * What a visitor types is untrusted: bound sizes, counts and the time of a search. An impossible entry gets a sentence that says what to change.
 * Weight of a page without engine and type: `node deploy/size.mjs` allows 90 kB. Load a drawing or a list only when it is needed.
 
+## The film
+
+`web/src/site/film/` holds the film of the opening page in three languages and two sizes. It is not cut by hand: `tools/film/film.mjs` draws every picture with the 3D view, the planner, the calculations and the braking test of the program, and `sound.mjs` works out the music, so nobody else has a right in any of it. `page/story.ts` says what comes when and in which words; every number on the screen comes from the engine, and the film is not made where the engine does not bear it out. After a change that shows:
+
+```bash
+cd web && VITE_SITE=https://… npm run site && cd ..
+node tools/film/film.mjs --still 11,26,38 --site https://…   # judge the design first
+node tools/film/film.mjs --site https://…                    # a quarter of an hour
+node tools/film/film.mjs --publish                           # into the site and docs/resimler
+node tools/film/film.mjs --cover --site https://…            # head of the README, picture for chats
+```
+
+GitHub Pages gets the site from the last job of `.github/workflows/ci.yml`, after all tests have passed. The files for other hosts are in `deploy/`; a film needs `media-src 'self'` in the security policy, which stands in all of them.
+
 ## Words that are not allowed
 
 "ilk", "tek", "en iyi", "yalnız bizde", promises of savings, names of competitors, invented customers, reviews or numbers.

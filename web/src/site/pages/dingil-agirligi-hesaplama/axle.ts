@@ -107,6 +107,20 @@ export const lawful = (setup: Setup) => underLaw(described(setup), LEGAL)
 /** In another vehicle a load that would stick out moves forward as far as it has to. */
 export const within = (loads: Load[], L: number) => loads.map(l => ({ ...l, at: Math.max(0, Math.min(l.at, L - l.length)) }))
 
+/** Where one more load goes: into the first stretch of free floor that takes it at the usual
+ *  length, else into the longest one, as long as that is; null where less than a field takes is
+ *  left. A spread load lies under all the others. mm, in whole centimetres. */
+export function freeFloor(loads: Load[], L: number, usual = 1200): Pick<Load, 'at' | 'length'> | null {
+  let end = 0, best = { at: 0, length: 0 }
+  for (const l of [...loads.filter(l => !l.spread), { at: L, length: 0 }].sort((a, b) => a.at - b.at)) {
+    const at = Math.ceil(end / 10) * 10, length = Math.floor((Math.min(l.at, L) - at) / 10) * 10
+    if (length >= usual) return { at, length: usual }
+    if (length > best.length) best = { at, length }
+    end = Math.max(end, l.at + l.length)
+  }
+  return best.length >= 100 ? best : null
+}
+
 /** A load that is spread takes the whole length, whatever was typed. */
 export const laid = (l: Load, L: number): Load => (l.spread ? { ...l, length: L, at: 0 } : l)
 

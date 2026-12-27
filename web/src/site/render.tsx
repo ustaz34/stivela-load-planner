@@ -5,6 +5,7 @@ import { LICENCE, NAME, SOURCE } from '../brand'
 import { lang, type Lang } from '../i18n'
 import { ADDRESS } from './config'
 import { Article } from './article'
+import { filmFiles, LENGTH, MADE } from './film'
 import { homeOf } from './home'
 import { pathOf, type Sheet, type Sheets } from './sheet'
 import { Shell } from './shell'
@@ -51,7 +52,10 @@ function homeFacts(): object[] {
     '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: NAME, applicationCategory: 'BusinessApplication', operatingSystem: 'Web', inLanguage: ['tr', 'en', 'de'],
     description: w.hero.text, url: whole(pathOf(lang.value)),
     license: LICENCE.text, sameAs: SOURCE,
-  }]
+  }, ...(ADDRESS ? [{
+    '@context': 'https://schema.org', '@type': 'VideoObject', name: w.film.title, description: w.film.text, inLanguage: lang.value, uploadDate: MADE, duration: `PT${LENGTH}S`,
+    contentUrl: `${ADDRESS}/${filmFiles(lang.value).large}`, thumbnailUrl: `${ADDRESS}/${filmFiles(lang.value).still}`,
+  }] : [])]
 }
 
 const factsOf = (s: Sheet): object[] => [

@@ -16,13 +16,13 @@ export function Tests() {
       <p class="lead">{w.text}</p>
       <div class="tests-key"><span><i class="ours" />{w.ours}</span><span><i class="best" />{w.best}</span></div>
       <div class="tests-plot">
-        <div class="tests-scale" aria-hidden="true">{Array.from({ length: hi - lo + 1 }, (_, i) => <span key={i} style={{ left: `${x(lo + i)}%` }}>{pct((lo + i) / 100)}</span>)}</div>
+        <div class="tests-scale" aria-hidden="true"><em>{w.kinds}</em>{Array.from({ length: hi - lo + 1 }, (_, i) => <span key={i} style={{ left: `${x(lo + i)}%` }}>{pct((lo + i) / 100)}</span>)}</div>
         <ul>
           {groups.map(g => (
             <li key={g.set} title={`${g.set}: ${w.ours} ${num(g.ours, 2)}, ${w.best} ${num(g.best, 2)} (${g.by})`}>
               <span class="tests-set">{g.set}<small>{num(g.kinds)}</small></span>
               <span class="tests-line"><i class="bar" style={{ left: `${x(Math.min(g.ours, g.best))}%`, width: `${Math.abs(x(g.ours) - x(g.best))}%` }} /><i class="best" style={{ left: `${x(g.best)}%` }} /><i class="ours" style={{ left: `${x(g.ours)}%` }} /></span>
-              <b class="n">{num(g.ours, 1, true)}</b>
+              <b class="n">{num(g.ours, 1, true)}</b><span class="n">{num(g.best, 1, true)}</span>
             </li>
           ))}
         </ul>

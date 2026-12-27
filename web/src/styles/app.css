@@ -6,6 +6,9 @@
 .centre { grid-area: centre; display: grid; grid-template-rows: minmax(0, 1fr) auto; min-width: 0; }
 .tabs { grid-area: tabs; }
 .right { grid-area: right; overflow: auto; border-left: 1.5px solid var(--rule); padding: 16px; overscroll-behavior: contain; }
+/* What is placed absolutely inside a panel is cut off and scrolls with it; without this it
+   would lengthen the page. */
+.left, .right { position: relative; }
 .narrow-only { display: none !important; }
 /* Out of sight, and not below the page, where it would lengthen it by a line. */
 .announcer { top: 0; left: 0; }
@@ -25,7 +28,7 @@
 .doc-name:focus { border-color: var(--rule); outline: 0; }
 .tools { display: flex; align-items: center; gap: 8px; margin-left: auto; }
 .menu { position: relative; }
-.menu-list { position: absolute; right: 0; top: calc(100% + 9px); width: 268px; background: var(--paper); border: 1.5px solid var(--rule); border-radius: var(--r); padding: 5px; z-index: 30; }
+.menu-list { position: absolute; right: 0; top: calc(100% + 9px); width: 268px; max-height: calc(100dvh - 64px); overflow-y: auto; overscroll-behavior: contain; background: var(--paper); border: 1.5px solid var(--rule); border-radius: var(--r); padding: 5px; z-index: 30; }
 .menu-list > button { display: flex; align-items: center; gap: 11px; width: 100%; min-height: 42px; padding: 0 10px; border: 0; background: none; color: var(--ink); text-align: left; font-size: 15px; font-weight: 550; }
 .menu-list > button:hover { background: var(--accent-soft); }
 .menu-list svg { color: var(--accent); }
@@ -220,10 +223,20 @@ button.hand:hover, .hand > button:hover { background: rgba(255, 255, 255, 0.14);
   .search button { display: none; }
 }
 @media (max-width: 480px) {
-  .topbar .doc-name { font-size: 15px; padding: 0 4px; }
+  .topbar .doc-name { font-size: 15px; height: var(--tap); padding: 0 4px; }
+  /* With nothing to undo or redo, the two leave their room to the name. Never one of them
+     alone: the other would move under the finger. */
+  .topbar .undo:disabled:has(+ .redo:disabled), .topbar .undo:disabled + .redo:disabled { display: none; }
   .topbar .btn.main { width: var(--tap); padding: 0; gap: 0; font-size: 0; }
 }
 @media (max-width: 400px) { .tabs button { font-family: var(--narrow); font-size: 14.5px; } }
+
+/* Typing goods in on a phone: the drawing gives way to the form, and the loading strip, which
+   is of no use meanwhile, goes. */
+@media (max-width: 860px) and (min-height: 501px) and (max-height: 999px) {
+  .app[data-tab='goods']:has(.row.open) { grid-template-rows: 52px minmax(150px, 30%) minmax(0, 1fr) auto; }
+  .app[data-tab='goods']:has(.row.open) .sequence { display: none; }
+}
 
 /* A phone held sideways, or a laptop at 200 % zoom: no height for one column, so the stage
    keeps the left half and the tabs with their panel stand beside it. */
@@ -236,6 +249,9 @@ button.hand:hover, .hand > button:hover { background: rgba(255, 255, 255, 0.14);
   @media (max-width: 620px) { .tabs button { font-size: 12.5px; } }
   .sequence { padding: 4px 8px 4px 0; }
   .seq-text { display: none; }
+  /* In one column the menu is taller than such a screen. */
+  .menu-list { display: grid; grid-template-columns: 1fr 1fr; align-content: start; width: min(500px, calc(100vw - 16px)); }
+  .menu-lang { grid-column: 1 / -1; margin: 2px 0; padding-block: 3px; }
 }
 /* 400 % zoom leaves a window too small for any of this: the page itself scrolls. */
 @media (max-width: 500px) and (max-height: 480px) {
@@ -247,7 +263,12 @@ button.hand:hover, .hand > button:hover { background: rgba(255, 255, 255, 0.14);
 
 /* Fingers need 44 px, also for what is a link or a swatch on a desk. */
 @media (pointer: coarse) {
-  .findings li button { min-height: var(--tap); }
+  /* Room for a thumb around a link, without pushing the lines of the sentence apart. */
+  .findings li button { position: relative; }
+  .findings li button::after { content: ''; position: absolute; inset: -12px -10px; }
+  .menu-list > button, .menu-lang button { min-height: var(--tap); }
+  /* The strip keeps its look and takes a finger a little above and below it too. */
+  .seq-bar::before { content: ''; position: absolute; inset: -12px 0; }
   .inks { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
   .stops input { height: var(--tap); }
   .stops .btn.small.icon { width: var(--tap); min-height: var(--tap); }

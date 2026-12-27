@@ -27,6 +27,10 @@
 .table-tools .seg { flex: 0 1 360px; min-width: 250px; }
 .table-back { margin-right: auto; }
 
+/* On a phone the table looks complete with most of its columns out of sight. */
+.table-swipe { display: none; }
+@media (max-width: 640px) { .table-swipe { display: block; margin-bottom: -6px; } }
+
 .table-box { overflow: auto; max-height: 62dvh; border: 1.5px solid var(--rule); border-radius: var(--r); container-type: inline-size; }
 .table-grid { width: max-content; min-width: 100%; border-spacing: 0; font-size: 14.5px; line-height: 1.25; }
 .table-grid th, .table-grid td { padding: 0 9px; border-bottom: 1px solid var(--rule-2); background: var(--paper); text-align: left; }

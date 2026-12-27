@@ -19,3 +19,9 @@
   .cbm-room .figures tbody th { min-width: 0; font-size: 15px; }
   .cbm-room .figures .n { font-size: 15.5px; }
 }
+/* On a phone the inside size stands under the name, so that what the cartons take is seen. */
+.figures .cbm-under { display: none; }
+@media (max-width: 520px) {
+  .figures.cbm-holds .cbm-size { display: none; }
+  .figures .cbm-under { display: block; }
+}

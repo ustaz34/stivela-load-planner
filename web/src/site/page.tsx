@@ -1,3 +1,4 @@
+import { Film } from './film'
 import type { Home } from './home'
 import { Source, Tools } from './parts'
 import { Story } from './story'
@@ -8,6 +9,7 @@ export function Page({ home }: { home: Home }) {
   return (
     <>
       <Story />
+      <Film />
       <Tools home={home} />
       <Tests />
       <Data />
@@ -51,7 +53,10 @@ function Questions() {
   return (
     <section class="sheet-in questions" id="ask">
       <h2>{w.title}</h2>
-      <dl>{w.list.map(([q, a]) => <div key={q}><dt>{q}</dt><dd>{a}</dd></div>)}</dl>
+      {/* Nine answers are two screens of a phone: there every one opens by itself. */}
+      {matchMedia('(max-width: 960px)').matches
+        ? w.list.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)
+        : <dl>{w.list.map(([q, a]) => <div key={q}><dt>{q}</dt><dd>{a}</dd></div>)}</dl>}
     </section>
   )
 }

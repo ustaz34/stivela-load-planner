@@ -43,7 +43,7 @@ test('every page says what it is, and all links lead somewhere @desktop', async 
     }
   }
   // An opening page draws its parts in the browser; only its own anchors are known here.
-  const drawn = /^\/(\w\w\/)?$/, known = /^#(ask|how|main|data|source|p=.*)$/
+  const drawn = /^\/(\w\w\/)?$/, known = /^#(ask|how|film|main|data|source|p=.*)$/
   for (const [target, from] of targets) {
     const [path, spot] = target.split('#')
     const { status } = { status: (await request.get(path)).status() }

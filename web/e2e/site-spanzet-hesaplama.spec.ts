@@ -16,6 +16,18 @@ test('the answer stands in the page, before any script @desktop', async ({ brows
   await context.close()
 })
 
+test('while typing, the answer stands at the lower edge and leads to itself @phone', async ({ program, page }) => {
+  await open(page)
+  await program.field('Ağırlık').fill('20000')
+  const bar = page.locator('.tool-peek')
+  await expect(bar).toContainText('Üstten spanzet yetmez')
+  await expect(bar).toBeInViewport()
+  await expect(bar).toHaveAttribute('aria-hidden', 'true')
+  await bar.click()
+  await expect(page.locator('.tool-answer')).toBeInViewport()
+  await expect(bar).toHaveCount(0)
+})
+
 test('mats and the front wall change the number, and the other way back', async ({ program, page }) => {
   await open(page)
   const answer = page.locator('.tool-answer b')

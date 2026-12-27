@@ -118,7 +118,7 @@ export function Story() {
   }, [at])
 
   return (
-    <div class={`story${broken ? ' flat' : ''}`} data-at={at} ref={box} id="how">
+    <div class={`story${broken ? ' flat' : ''}`} data-at={at} ref={box}>
       <div class="story-stage on-stage"><div class="stage"><canvas ref={canvas} aria-hidden="true" hidden={broken} />{broken && <Flat quiet />}</div></div>
       <section class="chapter hero" data-name="hero">
         <div class="hero-text">
@@ -129,7 +129,7 @@ export function Story() {
           <Live />
         </div>
       </section>
-      <Chapter name="list" title={w.list.title} text={w.list.text}>
+      <Chapter name="list" id="how" title={w.list.title} text={w.list.text}>
         {/* The mark at the end opens the program's window for pasting a list at once. */}
         <p class="leaf-link"><a href={program('#liste')} {...beside}>{w.list.own}</a></p>
         <Rows on={at === 'list'} />
@@ -138,10 +138,12 @@ export function Story() {
       <Chapter name="axle" title={w.axle.title} text={w.axle.text}>
         <p>{w.axle.tiles(num(TONNES.pieces), num(TONNES.weight, 1))}</p>
         <Real on={at === 'axle'} name="balance" onCall={() => call('axle')} />
+        <Whole />
       </Chapter>
       <Chapter name="strap" title={w.strap.title} text={w.strap.text}>
         <p class="leaf-link"><a href={file(SAMPLE_FILE[lang.value])} type="application/pdf">{w.sample}</a></p>
         <Real on={at === 'strap'} name="lashing" onCall={() => call('strap')} />
+        <Whole />
       </Chapter>
       <Chapter name="brake" title={w.brake.title} text={w.brake.text}><div class="leaf-brake">{seen.has('brake') && <Lazy load={brake} props={{ on: at === 'brake', onCall: () => call('brake') }} />}</div></Chapter>
       <Chapter name="carton" title={w.carton.title}><div class="leaf-carton">{seen.has('carton') && vehicleType.value && <Lazy load={carton} props={{ on: at === 'carton', onLoad: refill, onCall: () => call('carton') }} />}</div></Chapter>
@@ -150,9 +152,9 @@ export function Story() {
   )
 }
 
-function Chapter({ name, title, text, children }: { name: Name; title: string; text?: string; children: ComponentChildren }) {
+function Chapter({ name, id, title, text, children }: { name: Name; id?: string; title: string; text?: string; children: ComponentChildren }) {
   return (
-    <section class="chapter" data-name={name}>
+    <section class="chapter" data-name={name} id={id}>
       <div class="leaf">
         <h2>{title}</h2>
         {text && <p>{text}</p>}
@@ -211,6 +213,9 @@ function Real({ on, name, onCall }: { on: boolean; name: 'balance' | 'lashing'; 
   if (on) left.current = []
   return <div class="leaf-panel" ref={box} onClick={on ? undefined : onCall}>{on ? <Lazy load={panels[name]!} /> : <Picture of={left.current} />}</div>
 }
+
+/** The panels show their beginning; the way to the rest. */
+const Whole = () => <p class="leaf-link"><a href={program()} {...beside}>{words().whole}</a></p>
 
 function Picture({ of }: { of: Node[] }) {
   const ref = useRef<HTMLDivElement>(null)

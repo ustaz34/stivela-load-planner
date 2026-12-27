@@ -6,6 +6,7 @@ import { listed, vehicle } from '../../calc/fleet'
 import { Floor } from '../../calc/floor'
 import { now } from '../../calc/now'
 import { answer, fits, PALLETS, twoHigh, twoHighRule, type PalletKind, type Question } from '../../calc/pallet-count'
+import { unbroken } from '../../calc/tie'
 import { Island } from '../../island'
 import type { Sheet, Sheets } from '../../sheet'
 import { to } from '../../to'
@@ -58,7 +59,7 @@ function Body() {
             <tbody>
               {table.map(r => (
                 <tr key={r.kind}>
-                  <th scope="row">{r.name}</th>
+                  <th scope="row">{unbroken(r.name)}</th>
                   {r.cells.map(([a, b], i) => <td key={IDS[i]} class="n">{num(a)}{b !== a && <small>{num(b)}</small>}</td>)}
                 </tr>
               ))}
@@ -76,7 +77,7 @@ function Body() {
           <table class="figures">
             <caption>Boşluğa göre euro palet sayısı</caption>
             <thead><tr><th scope="col">Konteyner</th>{GAPS.map(g => <th key={g} scope="col" class="n">{g === 0 ? 'Boşluksuz' : `${cm(g)}\u00a0cm`}</th>)}</tr></thead>
-            <tbody>{byGap.map(r => <tr key={r.id}><th scope="row">{listed(r.id).name}</th>{r.counts.map((c, i) => <td key={GAPS[i]} class="n">{num(c)}</td>)}</tr>)}</tbody>
+            <tbody>{byGap.map(r => <tr key={r.id}><th scope="row">{unbroken(listed(r.id).name)}</th>{r.counts.map((c, i) => <td key={GAPS[i]} class="n">{num(c)}</td>)}</tr>)}</tbody>
           </table>
         </div>
         <p>Siparişi 1 cm boşluklu sayıya ({num(with24.count)} palet) göre verin. {num(bare25.count)} palet ancak ölçüsü tam, streç filmi taşmayan paletlerle girer.</p>

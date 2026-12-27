@@ -6,7 +6,7 @@ import { useAnswer } from '../../calc/ask'
 import { listed, PickVehicle, vehicle } from '../../calc/fleet'
 import { Share, useQuestion } from '../../calc/share'
 import { Sight } from '../../calc/sight'
-import { tie } from '../../calc/tie'
+import { tie, unbroken } from '../../calc/tie'
 import { Out, Tool } from '../../calc/tool'
 import { program } from '../../to'
 import { answer, filled, HEAVIEST, read, SIDES, typed, VEHICLES, type Answer, type Question } from './count'
@@ -102,7 +102,7 @@ function Others({ q, a }: { q: Question; a: Answer }) {
           <tbody>
             {a.all.map(r => (
               <tr key={r.id} class={r.id === q.vehicle ? 'on' : undefined}>
-                <th scope="row">{listed(r.id).name}</th>
+                <th scope="row">{unbroken(listed(r.id).name)}</th>
                 <td class="n">{num(r.count)}</td>
                 <td class="n">{pct(filled(r.id, q.size, r.count))}</td>
                 <td class="n">{num(r.count * q.weight)}{r.heavy && <small>sınırda</small>}</td>

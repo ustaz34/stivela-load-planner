@@ -24,8 +24,8 @@ export function TopBar() {
       <Logo />
       <input class="doc-name" type="text" value={doc.value.name} placeholder={w.name} aria-label={w.name} onInput={e => { const name = e.currentTarget.value; edit(d => ({ ...d, name }), 'name') }} />
       <div class="tools">
-        <Button icon="undo" look="bare" label={w.undo} disabled={!canUndo.value} onClick={undo} />
-        <Button icon="redo" look="bare" label={w.redo} disabled={!canRedo.value} onClick={redo} />
+        <Button icon="undo" look="bare" class="undo" label={w.undo} disabled={!canUndo.value} onClick={undo} />
+        <Button icon="redo" look="bare" class="redo" label={w.redo} disabled={!canRedo.value} onClick={redo} />
         <Button icon="share" class="wide-only" onClick={() => openDialog('share')}>{w.share}</Button>
         <Button icon="phone" class="wide-only" onClick={() => openDialog('loader')}>{w.loader}</Button>
         <Button icon="paper" look="main" onClick={() => openDialog('report')}>{w.report}</Button>

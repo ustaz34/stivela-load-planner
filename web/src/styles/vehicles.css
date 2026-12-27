@@ -36,6 +36,10 @@
 .veh-set > .btn { justify-self: start; }
 .veh-wrong { flex: 1 1 100%; color: var(--error); font-size: 14.5px; }
 @media (max-width: 640px) {
+  /* The words take the whole width, and the picture stands beside the buttons, in the line that
+     would otherwise be empty. */
   .veh li { grid-template-columns: 96px minmax(0, 1fr); gap: 4px 12px; }
-  .veh-act { grid-column: 1 / -1; }
+  .veh-text { grid-area: 1 / 1 / 2 / -1; }
+  .veh-pic { grid-area: 2 / 1; }
+  .veh-act { grid-area: 2 / 2; }
 }

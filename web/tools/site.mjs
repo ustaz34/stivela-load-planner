@@ -108,6 +108,7 @@ for (const p of all) {
 // The sample report, made by the program as it is now (sample.ts).
 for (const [name, pdf] of await samples()) writeFileSync(join(out, name), pdf)
 for (const lang of Object.keys(LOCALES)) cpSync(`src/site/preview/${picture(lang)}`, join(out, picture(lang)))
+cpSync('src/site/film', join(out, 'film'), { recursive: true })
 if (!elsewhere) {
   cpSync('dist', join(out, 'program'), { recursive: true, filter: f => !/\.(br|gz)$/.test(f) })
 }

@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Programı aç · Open the program
+    url: https://ustaz34.github.io/stivela-load-planner/program/
+    about: Tarayıcıda çalışır, kurulum istemez. · Runs in the browser, nothing to install.
+  - name: Lisansın metni · Text of the licence
+    url: https://github.com/ustaz34/stivela-load-planner/blob/main/LICENSE
+    about: PolyForm Strict 1.0.0

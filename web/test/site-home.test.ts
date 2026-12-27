@@ -1,10 +1,15 @@
 // The opening page: what it takes from the other pages, and what it says without its script.
+// @ts-expect-error: the types here are those of a browser, not of Node.
+import { statSync } from 'node:fs'
+// @ts-expect-error: the same.
+import { fileURLToPath } from 'node:url'
 import { h } from 'preact'
 import { renderToString } from 'preact-render-to-string'
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import { LICENCE, SOURCE } from '../src/brand'
 import { LANGS, lang, type Lang } from '../src/i18n'
 import { otherTongue } from '../src/site/elsewhere'
+import { filmFiles } from '../src/site/film'
 import { homeOf, type Home } from '../src/site/home'
 import type { Sheet } from '../src/site/sheet'
 import { words } from '../src/site/words'
@@ -25,6 +30,26 @@ describe('what the opening page takes from the other pages', () => {
   it('is their address in their language, without hidden ones', () => {
     const home = homeOf('en', [sheet('gizlilik', 'paper'), sheet('hesaplar', 'tool', 0), sheet('sum', 'tool'), sheet('secret', 'tool', 2, true)])
     expect(home).toEqual({ list: 'en/hesaplar', tools: [{ path: 'en/sum', name: 'sum' }] })
+  })
+})
+
+describe('the film', () => {
+  const at = (path: string) => fileURLToPath(new URL(`../src/site/${path}`, import.meta.url))
+  it('is there in every language and in two sizes, with a picture, and none is too heavy for a phone or for GitHub', () => {
+    for (const l of Object.keys(LANGS)) {
+      const { large, small, still } = filmFiles(l)
+      for (const [file, most] of [[large, 24], [small, 10], [still, 0.3]] as const) {
+        const { size } = statSync(at(file))
+        expect(size / 1e6, file).toBeLessThan(most)
+        expect(size, file).toBeGreaterThan(20_000)
+      }
+    }
+  })
+  it('stands in the written page with its files, and the button of the first screen leads to it', () => {
+    lang.value = 'de'
+    const html = draw(homeOf('de', []))
+    expect(html).toContain('href="#film"')
+    for (const file of Object.values(filmFiles('de'))) expect(html).toContain(`"./${file}"`)
   })
 })
 

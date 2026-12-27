@@ -80,6 +80,25 @@ for (const [width, height] of [[390, 664], [360, 640], [844, 390]]) {
   })
 }
 
+test('on a low screen the warning of a gap is seen, and the summary is saved from under the thumb', async ({ program, page }) => {
+  await program.open()
+  await program.planned()
+  await program.command('Paylaş')
+  const link = await linkOf(page)
+  await page.setViewportSize({ width: 844, height: 390 })
+  await page.goto(link)
+  await page.locator('.dock-hands .main').click()
+  await look(page)
+  await page.getByRole('button', { name: 'Eksik' }).click()
+  await page.getByRole('button', { name: 'Hasarlı' }).click()
+  await expect(page.locator('.dock-sheet .dock-short')).toBeInViewport({ ratio: 1 })
+  await page.keyboard.press('Escape')
+  await page.locator('.dock-bar').getByRole('button', { name: 'Yükleme sırası' }).click()
+  await look(page)
+  await page.getByRole('button', { name: 'Yüklemeyi bitir' }).click()
+  await expect(page.locator('.dock-hands').getByRole('button', { name: 'Özeti kaydet' })).toBeInViewport({ ratio: 1 })
+})
+
 test('after one vehicle the next one is one button away', async ({ program, page }) => {
   await program.open()
   const goods = await program.goods()

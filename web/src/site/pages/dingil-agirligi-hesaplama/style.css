@@ -27,6 +27,8 @@
 .dingil-state span { white-space: nowrap; }
 .figures .dingil-state { white-space: normal; }
 @media (pointer: coarse) {
+  /* A phone has no arrow keys; a screen reader still gets the sentence. */
+  .dingil-keys { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .dingil-row .btn.small.icon { width: var(--tap); min-height: var(--tap); }
   .tool-in > .btn.small { min-height: var(--tap); }
 }

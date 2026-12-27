@@ -7,6 +7,7 @@ import type { Capacity } from '../../../state/advice'
 import { listed, vehicle } from '../../calc/fleet'
 import { now } from '../../calc/now'
 import { planNow } from '../../calc/plan-now'
+import { tie, unbroken } from '../../calc/tie'
 import { Island } from '../../island'
 import type { Sheets } from '../../sheet'
 import { to } from '../../to'
@@ -44,8 +45,8 @@ function Body() {
       <div class="sheet-in prose">
         <h2>CBM nasıl hesaplanır?</h2>
         <p>
-          CBM, metreküptür (m³). Santimetreyle ölçtüyseniz boy × en × yükseklik ÷ 1.000.000 yapın, sonra adetle çarpın. {sizeText(ex)} koli
-          {' '}{num(one(ex), 3)} m³ eder. Yukarıdaki örnekte bu koliden {num(big.qty)} adet {cubic(big.qty * one(big.size), 2)}, {sizeText(second.size)} koliden
+          CBM, metreküptür (m³). Santimetreyle ölçtüyseniz boy × en × yükseklik ÷ 1.000.000 yapın, sonra adetle çarpın. {tie(sizeText(ex))} koli
+          {' '}{num(one(ex), 3)} m³ eder. Yukarıdaki örnekte bu koliden {num(big.qty)} adet {cubic(big.qty * one(big.size), 2)}, {tie(sizeText(second.size))} koliden
           {' '}{num(second.qty)} adet {cubic(second.qty * one(second.size), 2)} tutar: toplam {cubic(total.volume, 2)}. Ölçüyü dolu kolinin dışından alın; şişen koli daha çok yer tutar.
         </p>
 
@@ -83,14 +84,14 @@ function Body() {
         <p>Tek çeşit koli yüklüyorsanız <a href={to('konteynere-kac-koli-sigar')}>konteynere kaç koli sığar</a> sayfasında adedi ve daha çok sığan yakın koli ölçülerini görürsünüz.</p>
 
         <h2>Araçların iç hacmi ve ulaşılan doluluk</h2>
-        <p>“Kolilerin kapladığı” için {USUAL.map(sizeText).join('; ')} kolilerinin her biri araca tek başına, dik ve 8 kg olarak yüklendi; en düşük ve en yüksek sonuç yazılı.</p>
+        <p>“Kolilerin kapladığı” için {USUAL.map(s => tie(sizeText(s))).join('; ')} kolilerinin her biri araca tek başına, dik ve 8 kg olarak yüklendi; en düşük ve en yüksek sonuç yazılı.</p>
         <div class="scroll">
-          <table class="figures">
-            <thead><tr><th scope="col">Araç</th><th scope="col">İç ölçü, m</th><th scope="col" class="n">İç hacim</th><th scope="col" class="n">Kolilerin kapladığı</th></tr></thead>
+          <table class="figures cbm-holds">
+            <thead><tr><th scope="col">Araç</th><th scope="col" class="cbm-size">İç ölçü, m</th><th scope="col" class="n">İç hacim</th><th scope="col" class="n">Kolilerin kapladığı</th></tr></thead>
             <tbody>
               {REACHED.map(r => (
                 <tr key={r.id}>
-                  <th scope="row">{listed(r.id).name}</th><td class="size">{inside(r.id)}</td><td class="n">{cubic(volumeOf(r.id))}</td>
+                  <th scope="row">{unbroken(listed(r.id).name)}<small class="cbm-under">{unbroken(`${inside(r.id)} m`)}</small></th><td class="size cbm-size">{inside(r.id)}</td><td class="n">{cubic(volumeOf(r.id))}</td>
                   <td class="n">{num(r.least, 1, true)}-{cubic(r.most)}<small>{pct(r.least / volumeOf(r.id))}-{pct(r.most / volumeOf(r.id))}</small></td>
                 </tr>
               ))}

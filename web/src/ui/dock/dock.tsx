@@ -350,8 +350,9 @@ function Shortage({ step, was, onSave, onClose }: { step: Step; was?: Short; onS
           <div class="dock-whys" role="group">
             {WHYS.map(y => <button type="button" key={y} aria-pressed={s.why === y} onClick={() => change(o => ({ ...o, why: o.why === y ? null : y, n: o.n || 1 }))}>{w[y]}</button>)}
           </div>
-          <div class="form"><Text wide label={w.note} rows={2} value={s.note} onInput={v => change(o => ({ ...o, note: v.slice(0, 500) }))} /></div>
+          {/* Before the note: below it, a low screen would not show it, and Save would not wait. */}
           {s.n > 0 && <p class="dock-short"><Icon name="warning" /><span>{w.gap}</span></p>}
+          <div class="form"><Text wide label={w.note} rows={2} value={s.note} onInput={v => change(o => ({ ...o, note: v.slice(0, 500) }))} /></div>
         </div>
         <nav class="dock-hands"><Tap icon="check" look="main" onClick={() => onSave(s)}>{w.save}</Tap></nav>
       </section>

@@ -6,9 +6,10 @@ import { Button, NumberField, Tick } from '../../../ui/primitives'
 import { useAnswer } from '../../calc/ask'
 import { listed, PickVehicle } from '../../calc/fleet'
 import { Share, useQuestion } from '../../calc/share'
+import { tie } from '../../calc/tie'
 import { Out, Tool } from '../../calc/tool'
 import { SPARE, type Row } from '../../../ui/balance/statics'
-import { apart, base, evaluate, lawful, MOST_LOADS, read, tares, described, VAN_FIELDS, VEHICLES, wayOf, within, type Answer, type Base, type Load, type Question, type Setup } from './axle'
+import { apart, base, evaluate, freeFloor, lawful, MOST_LOADS, read, tares, described, VAN_FIELDS, VEHICLES, wayOf, within, type Answer, type Base, type Load, type Question, type Setup } from './axle'
 import { Drawing } from './draw'
 import { calledIn, lines, missedBy, onKingpin, up } from './tell'
 import { nameOf } from './words'
@@ -23,7 +24,7 @@ export default function Axles({ question, told, start }: { question: Setup; told
   const a = evaluate(b, shown.current), v = lawful(b.setup)
   const setLoads = (next: (all: Load[]) => Load[]) => setQ(s => ({ ...s, loads: next(s.loads) }))
   const change = (i: number, part: Partial<Load>) => setLoads(all => all.map((l, k) => (k === i ? { ...l, ...part } : l)))
-  const L = v.inner[0]
+  const L = v.inner[0], next = freeFloor(loads, L)
   const pick = (id: string) => setQ(s => ({ vehicle: id, own: {}, loads: within(s.loads, listed(id).inner[0]) }))
   const valid = !a.refuse && !b.unsound
   return (
@@ -44,7 +45,8 @@ export default function Axles({ question, told, start }: { question: Setup; told
             </div>
           </fieldset>
         ))}
-        {loads.length < MOST_LOADS && <Button small icon="plus" onClick={() => setLoads(all => [...all, { weight: 2000, length: 1200, at: Math.max(0, Math.min(L - 1200, Math.max(...all.map(l => l.at + l.length)))), spread: false }])}>Yük ekle</Button>}
+        {loads.length < MOST_LOADS && <Button small icon="plus" disabled={!next} onClick={() => setLoads(all => [...all, { weight: 2000, ...next!, spread: false }])}>Yük ekle</Button>}
+        {loads.length < MOST_LOADS && !next && <p class="hint">Tabanda boş yer kalmadı. Yeni yük için bir yükü kısaltın ya da kaydırın.</p>}
         <Weights setup={setup} onChange={own => setQ(s => ({ ...s, own }))} />
       </div>
       <Out busy={busy} fault={fault}>
@@ -139,7 +141,7 @@ function Rows({ a, box }: { a: Answer; box: boolean }) {
             const over = r.load - r.max, bad = over > 0.5 || (r.axles > 0 && r.load < -0.5), law = legal(r)
             return (
               <tr key={r.by} class={bad ? 'bad' : undefined} data-by={r.by}>
-                <th scope="row">{nameOf(r.by, r.axles, box)}<small>{law?.rules.length ? [...law.rules.map(x => `${x.law === 'TR' ? 'TR' : 'AB'} ${num(x.kg)}`), ...(r.by === 'gross' ? law.silent.map(x => `${x === 'TR' ? 'TR' : 'AB'}: ulusal sınır`) : [])].join(' · ') : source(r)}</small></th>
+                <th scope="row">{nameOf(r.by, r.axles, box)}<small>{law?.rules.length ? [...law.rules.map(x => tie(`${x.law === 'TR' ? 'TR' : 'AB'} ${num(x.kg)}`)), ...(r.by === 'gross' ? law.silent.map(x => `${x === 'TR' ? 'TR' : 'AB'}: ulusal sınır`) : [])].join(' · ') : source(r)}</small></th>
                 <td class="n">{num(up(r.load))}</td>
                 <td class="n">{num(r.max)}</td>
                 <td class="n dingil-state">{r.axles > 0 && r.load < -0.5 ? 'kalkıyor' : <><span>{kg(over > 0.5 ? up(over) : Math.max(0, Math.floor(-over)))}</span> {over > 0.5 ? 'fazla' : 'pay'}</>}</td>

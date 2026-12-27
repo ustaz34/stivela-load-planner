@@ -6,7 +6,7 @@ import { listed, PickVehicle, vehicle } from './fleet'
 import { Floor, shades } from './floor'
 import { answer, doorOf, PALLETS, planOf, read, refusal, sizeOf, twoHigh, type Answer, type PalletKind, type Question } from './pallet-count'
 import { Share, useQuestion } from './share'
-import { tie } from './tie'
+import { tie, unbroken } from './tie'
 import { Out, Tool } from './tool'
 import './pallets.css'
 
@@ -47,7 +47,7 @@ export default function Pallets({ question, told }: { question: Question; told: 
       <Out busy={busy} fault={fault}>
         {here.count === 0 ? <None q={asked} /> : (
           <>
-            <p class="tool-answer" aria-live="polite"><b>{num(here.count)} palet</b> sığar. Araç: {name}. {asked.gap ? `Paletler arasında ${cm(asked.gap)} cm boşluk.` : 'Paletler arasında boşluk yok.'}</p>
+            <p class="tool-answer" aria-live="polite"><b>{num(here.count)} palet</b> sığar. Araç: {name}. {asked.gap ? `Paletler arasında ${tie(`${cm(asked.gap)} cm`)} boşluk.` : 'Paletler arasında boşluk yok.'}</p>
             {a.bare && (
               <p class="pallet-none">
                 <b>Boşluksuz: {num(a.bare.count)} palet</b>
@@ -130,7 +130,7 @@ function Others({ q, a }: { q: Question; a: Answer }) {
           <tbody>
             {a.all.map(r => (
               <tr key={r.id} class={r.id === q.vehicle ? 'on' : undefined}>
-                <th scope="row">{listed(r.id).name}</th>
+                <th scope="row">{unbroken(listed(r.id).name)}</th>
                 <td class="n">{num(r.count)}{r.heavy && <small>ağırlık sınırı</small>}</td>
                 {spaced && <td class="n">{num(r.bare)}</td>}
                 <td class="n">{num((r.count * q.weight) / 1000, 1, true)}</td>

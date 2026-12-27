@@ -26,6 +26,7 @@ Code, identifiers and comments in English. Everything the user sees in Turkish, 
 | `web/src/film/` | The loading video: `script.ts` what happens when, `reel.ts` draws any second of it, `record.ts` encodes it with the browser's encoder, `mp4.ts` writes the file |
 | `web/src/physics/` | The braking test with Rapier: `setup.ts` the bodies, `sim.ts` the run, `measure.ts` what moved |
 | `web/src/data/guide/` | The user guide. Names of buttons stand in «…»; `test/guide.test.ts` fails when one is not on screen any more |
+| `tools/film/` | The film about the program, drawn by the program: [SITE.md](SITE.md) |
 | `web/src/site/`, `web/tools/site.mjs` | The public site around the program: [SITE.md](SITE.md) |
 | `web/src/offline.ts`, `web/tools/offline.ts`, `web/tools/sw.js` | The program without internet, and its installation like any other program. `vite build --mode page` leaves both out, for hosts that do not allow them |
 | `web/src/scene/` | The 3D view (three.js). `stage.extras` is a group in hold coordinates (metres) for your own objects, `stage.pin({at, el})` ties an HTML element to a point, `stage.tickers` runs per frame, `stage.touch()` / `stage.invalidate()` ask for a new picture |

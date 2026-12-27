@@ -5,6 +5,7 @@ import { num } from '../../../format'
 import { evenMost } from '../../calc/even'
 import { listed } from '../../calc/fleet'
 import { Across, m, Outline } from '../../calc/outline'
+import { unbroken } from '../../calc/tie'
 import type { Sheet, Sheets } from '../../sheet'
 import { to } from '../../to'
 import { CARTON, LAW, road, SOURCES, type Road } from './data'
@@ -118,7 +119,7 @@ function Rows({ label, rows, axles }: { label: string; rows: (Road['vans'][numbe
         <tbody>
           {rows.map(r => (
             <tr key={r.id}>
-              <th scope="row">{listed(r.id).name}{r.example && ' *'}</th>{axles && <td class="n">{r.axles}</td>}
+              <th scope="row">{unbroken(listed(r.id).name)}{r.example && ' *'}</th>{axles && <td class="n">{r.axles}</td>}
               {r.inner.map((v, i) => <td key={i} class="n">{m(v)}</td>)}
               <td class="n">{num(r.load)}</td><td class="n">{num(r.euro)}</td>
             </tr>

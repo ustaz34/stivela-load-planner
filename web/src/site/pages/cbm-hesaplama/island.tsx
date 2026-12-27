@@ -10,7 +10,8 @@ import { Button, Cell, NumberField, Tick } from '../../../ui/primitives'
 import { listed, vehicle } from '../../calc/fleet'
 import { Share, useQuestion } from '../../calc/share'
 import { Sight } from '../../calc/sight'
-import { FAULT, useLate } from '../../calc/tool'
+import { unbroken } from '../../calc/tie'
+import { FAULT, useLate, usePeek } from '../../calc/tool'
 import { massOf, weighed } from '../../calc/weighed'
 import { beside, program } from '../../to'
 import { charged, HEAVIEST, loadOf, MOST, PIECES, read, ROAD, SIDES, sums, tooMuch, used, VEHICLES, volumeOf, type Question, type Row } from './count'
@@ -34,6 +35,7 @@ export default function Volume({ question, told }: { question: Question; told: P
   const set = (part: Partial<Question>) => setQ(b => ({ ...b, ...part }))
   const rows = (next: Row[], keys: number[]) => { ids.current = keys; set({ rows: next }) }
   const s = sums(q.rows), fits = useFits(question, q, told)
+  const { calc, bar } = usePeek()
 
   const paste = async (e: ClipboardEvent) => {
     const text = e.clipboardData?.getData('text/plain') ?? '', html = e.clipboardData?.getData('text/html') ?? ''
@@ -55,7 +57,8 @@ export default function Volume({ question, told }: { question: Question; told: P
   }
 
   return (
-    <div class="tool">
+    <>
+    <div class="tool" ref={calc}>
       <div class="tool-in" onPaste={paste}>
         <ol class="cbm-rows">
           {q.rows.map((r, i) => (
@@ -73,6 +76,8 @@ export default function Volume({ question, told }: { question: Question; told: P
       <Totals q={q} s={s} onRoad={road => set({ road })} />
       <Room q={q} fits={fits} />
     </div>
+    {bar}
+    </>
   )
 }
 
@@ -201,7 +206,7 @@ function Room({ q, fits }: { q: Question; fits: Fits }) {
               const p = fits.plans[i]
               return (
                 <tr key={v} class={v === id ? 'on' : undefined}>
-                  <th scope="row"><button type="button" class="cbm-pick" aria-pressed={v === id} onClick={() => setChosen(v)}>{listed(v).name}</button></th>
+                  <th scope="row"><button type="button" class="cbm-pick" aria-pressed={v === id} onClick={() => setChosen(v)}>{unbroken(listed(v).name)}</button></th>
                   <td class="n">{pct(s.volume / volumeOf(v))}</td>
                   <td class="n">{!p ? '…' : <>{num(p.vehicles.length)}{p.left.length > 0 && <small>{num(p.left.reduce((n, l) => n + l.qty, 0))} sığmıyor</small>}</>}</td>
                   <td class="n">{!p ? '…' : p.vehicles[0] ? pct(p.vehicles[0].stats.fill) : '-'}</td>

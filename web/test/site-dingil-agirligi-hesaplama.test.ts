@@ -5,7 +5,7 @@ import { lang } from '../src/i18n'
 import type { AxleLoad, VehiclePlan } from '../src/model'
 import { now } from '../src/site/calc/now'
 import { address } from '../src/site/calc/open'
-import { apart, base, evaluate, FIRST, FIRST_LOADS, lawful, read, VEHICLES, wayOf, type Answer, type Load, type Question } from '../src/site/pages/dingil-agirligi-hesaplama/axle'
+import { apart, base, evaluate, FIRST, FIRST_LOADS, freeFloor, lawful, read, VEHICLES, wayOf, type Answer, type Load, type Question } from '../src/site/pages/dingil-agirligi-hesaplama/axle'
 import { Move } from '../src/site/pages/dingil-agirligi-hesaplama/island'
 import { lines, onKingpin } from '../src/site/pages/dingil-agirligi-hesaplama/tell'
 import { addressOf, sentIn } from '../src/site/calc/share'
@@ -385,6 +385,15 @@ describe('moving the load as far as the page says', () => {
     expect(apart([load(1, 4000, 0), load(1, 1000, 4000)], 13610)).toBe(true)
     expect(apart([load(1, 4000, 0), load(1, 1000, 3000)], 13610)).toBe(false)
     expect(apart([load(1, 1000, 0, true), load(1, 1000, 3000)], 13610)).toBe(false)
+  })
+  it('puts one more load on free floor, never on another', () => {
+    // The first stretch that takes 1,2 m; behind the second load there are only 61 cm.
+    expect(freeFloor([load(1, 4000, 0), load(1, 4000, 9000)], 13610)).toEqual({ at: 4000, length: 1200 })
+    // None takes it: the longest one, as long as it is, in whole centimetres.
+    expect(freeFloor([load(1, 8000, 0), load(1, 4400, 9000)], 13610)).toEqual({ at: 8000, length: 1000 })
+    expect(freeFloor([load(1, 13600, 0)], 13610)).toBeNull()
+    // A spread load lies under all the others.
+    expect(freeFloor([load(1, 1000, 0, true)], 13610)).toEqual({ at: 0, length: 1200 })
   })
 })
 

@@ -6,6 +6,17 @@
 .page-head p { max-width: 62ch; margin-top: 14px; font-size: clamp(17px, 1.4vw, 19.5px); line-height: 1.45; }
 .page-head :focus-visible { outline-color: #fff; }
 .page-head a:not(.btn) { color: #fff; text-underline-offset: 4px; }
+/* A phone on its side: the head leaves room for the fields. */
+@media screen and (max-height: 500px) {
+  .page-head > .sheet-in { padding-block: 14px 12px; }
+  .page-head h1 { max-width: none; font-size: 28px; }
+  .page-head p { margin-top: 6px; font-size: 16px; }
+}
+/* The foot of a short page stands at the foot of the window. */
+@media screen {
+  body:not(:has(#site)) { display: flex; flex-direction: column; min-height: 100dvh; }
+  body:not(:has(#site)) > main { flex: 1 0 auto; }
+}
 
 /* ---- calculator: fields on the left, answer on the right */
 .tool-band { background: var(--stage); padding-bottom: clamp(28px, 4vw, 52px); }
@@ -26,6 +37,7 @@
 .tool .form .span2 { grid-column: span 2; }
 /* A label that needs two lines does not push its value below those of the fields beside it. */
 .tool .field { display: flex; flex-direction: column; justify-content: space-between; }
+.tool a:not(.btn) { color: var(--accent); text-underline-offset: 3px; }
 @media (max-width: 370px) { .tool .cell { padding-inline: 7px; } .tool .cell > .value { font-size: 22px; } }
 .tool[aria-busy='true'] :is(.tool-answer, .cell, .sight, .tool-more, .figures) { opacity: .5; }
 .tool-fault { color: var(--error); }
@@ -38,6 +50,20 @@
 .sight-pieces { fill: none; stroke: #101c4d; stroke-width: 1; stroke-opacity: .3; vector-effect: non-scaling-stroke; }
 .tool-do { display: flex; flex-wrap: wrap; gap: 10px; }
 .tool-do .btn { min-height: 46px; font-size: 16px; }
+/* Buttons that do not fit side by side fill their lines; none is left short and ragged. */
+@media (max-width: 500px) { .tool-do .btn { flex: 1 1 auto; } }
+/* The figure of an answer that is out of sight (calc/tool.tsx), only where the fields stand
+   above the answer. */
+.tool-peek { display: none; }
+@media screen and (max-width: 860px) {
+  .tool-peek { position: fixed; z-index: 19; inset: auto 0 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 5px 16px calc(5px + env(safe-area-inset-bottom)); border: 0; border-top: 2px solid var(--accent); background: var(--paper); color: var(--ink-2); font: 650 15px/1.2 var(--sans); text-align: left; cursor: pointer; }
+  .tool-peek b { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font: 800 23px/1.1 var(--narrow); font-variant-numeric: tabular-nums; }
+  .tool-peek span { display: flex; flex: none; align-items: center; gap: 4px; }
+  .tool-peek.busy b { opacity: .5; }
+  /* A field that is scrolled to stays above the bar, and so do messages. */
+  .tool-in :is(input, select) { scroll-margin-bottom: 72px; }
+  body:has(.tool-peek) .toasts { bottom: 66px; }
+}
 .tool .hint { max-width: 70ch; }
 
 /* The bar begins where the text begins. */
@@ -117,9 +143,12 @@ body:not(:has(#site)) .toasts { bottom: 20px; }
 .page-next .btn { min-height: 50px; padding-inline: 24px; background: var(--accent); color: var(--on-accent); font-size: 18px; }
 .page-more { padding-block: clamp(34px, 5vw, 60px); }
 .page-more ul, .tool-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); margin-top: 18px; overflow: hidden; border: 1.5px solid var(--rule); border-radius: var(--r); }
-/* Each cell draws its half of the line: an empty place in the last row stays empty. */
-.page-more li, .tool-list li { box-shadow: 0 0 0 .5px var(--rule-2), inset 0 0 0 .5px var(--rule-2); }
-.page-more ul a, .tool-list a { position: relative; display: grid; align-content: start; gap: 4px; height: 100%; padding: 14px 42px 16px 16px; background: var(--paper); color: var(--ink); text-decoration: none; }
+/* Each cell draws the lines at its right and below; those at the edge of the list are cut
+   off. An empty place in the last row stays empty. */
+.page-more li, .tool-list li { margin: 0 -1px -1px 0; border: solid var(--rule-2); border-width: 0 1px 1px 0; }
+/* In two columns an odd last one takes the whole row instead of leaving an empty box. */
+@media (min-width: 718px) and (max-width: 1069px) { :is(.page-more, .tool-list) li:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+.page-more ul a, .tool-list a { position: relative; display: grid; align-content: start; gap: 4px; height: 100%; padding: 14px 42px 16px 16px; color: var(--ink); text-decoration: none; }
 .page-more ul a:hover, .tool-list a:hover { background: var(--accent-soft); }
 .page-more b, .tool-list b { font-size: 18px; font-weight: 720; line-height: 1.25; color: var(--accent); }
 .page-more span, .tool-list span { font-size: 15.5px; line-height: 1.35; color: var(--ink-2); }
@@ -139,9 +168,18 @@ body:not(:has(#site)) .toasts { bottom: 20px; }
 }
 /* With room to spare the names of vehicles get theirs. */
 @media (min-width: 600px) { .scroll { --first: 8rem; } }
-@media (max-width: 359px) { .figures :is(th, td) { padding: 6px 7px; } }
 /* Sizes of cartons stay on one line, so their column is wider. */
 .scroll:has(th.size) { --first: 8.25rem; }
+/* Four and five columns on a phone, without a last one that is cut off by a few points. */
+@media (max-width: 400px) {
+  .scroll { --first: 6rem; }
+  .scroll:has(th.size) { --first: 7.5rem; }
+  .figures :is(th, td) { padding: 6px 4px; }
+  .figures tbody th { min-width: 96px; font-size: 15px; }
+  .figures thead th { padding-inline: 3px; font-size: 14px; }
+  .figures .n { font-size: 16px; }
+  .figures .size { font-size: 15px; }
+}
 /* On a phone the waiting sign sits on the line between fields and answer, over neither. */
 @media (max-width: 860px) { .tool-wait { top: -14px; } }
 /* On paper: no bar, no foot and nothing that only leads elsewhere. The privacy page

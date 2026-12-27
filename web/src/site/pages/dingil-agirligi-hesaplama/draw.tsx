@@ -1,6 +1,6 @@
 // The vehicle from the side with its loads, which can be dragged along the floor or moved
 // with the arrow keys, its axles, the centre of gravity and the stretch it may lie in.
-import { useRef } from 'preact/hooks'
+import { useLayoutEffect, useRef } from 'preact/hooks'
 import { num } from '../../../format'
 import type { Vehicle } from '../../../model'
 import { laid, type Answer, type Base, type Load } from './axle'
@@ -17,6 +17,18 @@ export function Drawing({ v, base, a, loads, onMove }: Props) {
   const L = v.inner[0], wheels = base.axles.filter(g => g.axles > 0 && g.group !== 'gross')
   const left = Math.min(0, ...wheels.map(g => g.x)) - 900, width = Math.max(L + 500, ...wheels.map(g => g.x + ((g.axles - 1) / 2) * 1320 + R + 200)) - left
   const over = new Set((a.refuse ? [] : a.rows).filter(r => r.load > r.max + 0.5 || (r.axles > 0 && r.load < -0.5)).map(r => r.by))
+  // The sentences above the drawing grow and shrink with the verdict. The page is scrolled by as
+  // much, so that the drawing stays where the finger is.
+  const stood = useRef<number | null>(null)
+  const shift = (i: number, at: number) => {
+    stood.current = svg.current!.getBoundingClientRect().top
+    onMove(i, at)
+  }
+  useLayoutEffect(() => {
+    if (stood.current === null) return
+    scrollBy({ top: svg.current!.getBoundingClientRect().top - stood.current, behavior: 'instant' })
+    stood.current = null
+  })
   // Whole centimetres, but never past the doors: a hold is not always whole centimetres long.
   const clamp = (l: Load, at: number) => Math.max(0, Math.min(L - l.length, Math.round(at / 10) * 10))
   // What a finger takes hold of: wide, but never over the picture of another load.
@@ -36,7 +48,7 @@ export function Drawing({ v, base, a, loads, onMove }: Props) {
     const to = step !== undefined ? l.at + step : e.key === 'Home' ? 0 : e.key === 'End' ? L : null
     if (to === null) return
     e.preventDefault()
-    onMove(i, clamp(l, to))
+    shift(i, clamp(l, to))
   }
   const down = (i: number, l: Load) => (e: PointerEvent) => {
     drag.current = { i, x: e.clientX, at: l.at }
@@ -44,7 +56,7 @@ export function Drawing({ v, base, a, loads, onMove }: Props) {
   }
   const move = (e: PointerEvent) => {
     const d = drag.current
-    if (d) onMove(d.i, clamp(laid(loads[d.i], L), d.at + ((e.clientX - d.x) * width) / svg.current!.getBoundingClientRect().width))
+    if (d) shift(d.i, clamp(laid(loads[d.i], L), d.at + ((e.clientX - d.x) * width) / svg.current!.getBoundingClientRect().width))
   }
   const up = () => { drag.current = null }
   return (
@@ -73,7 +85,7 @@ export function Drawing({ v, base, a, loads, onMove }: Props) {
         {a.room && !a.refuse && <path d={`M${Math.max(0, a.room.from)} ${H + 2 * R + 200}H${Math.min(L, a.room.to)}`} class="dingil-room" />}
         {!a.refuse && <path d={`M${a.x} 0V${H + 2 * R + 80}M${a.x - 160} ${H + 2 * R + 270}L${a.x} ${H + 2 * R + 80}L${a.x + 160} ${H + 2 * R + 270}Z`} class="dingil-centre" />}
       </svg>
-      <figcaption>Ön duvar solda. Yükü parmakla ya da fareyle sürükleyin; klavyede ok tuşları 5 cm, Page Up ve Page Down 50 cm kaydırır. Kesik çizgi ağırlık merkezi{a.room ? ', yeşil şerit bu ağırlık için merkezin durabileceği yer' : ''}.</figcaption>
+      <figcaption>Ön duvar solda. Yükü parmakla ya da fareyle sürükleyin<span class="dingil-keys">; klavyede ok tuşları 5 cm, Page Up ve Page Down 50 cm kaydırır</span>. Kesik çizgi ağırlık merkezi{a.room ? ', yeşil şerit bu ağırlık için merkezin durabileceği yer' : ''}.</figcaption>
     </figure>
   )
 }

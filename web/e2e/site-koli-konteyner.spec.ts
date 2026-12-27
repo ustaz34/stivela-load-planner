@@ -81,3 +81,10 @@ test('a link of a letter opens with the example of that letter', async ({ progra
   await page.getByText('Koli yan yatırılabilir', { exact: true }).click()
   await expect(page.locator('.tool-answer b')).toHaveText('83 koli')
 })
+
+test('the table of the other vehicles is not cut off on a phone @phone', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 780 })
+  await page.goto(PAGE)
+  await page.waitForFunction(() => document.documentElement.dataset.ready)
+  for (const t of await page.locator('.scroll').all()) expect(await t.evaluate(e => e.scrollWidth - e.clientWidth)).toBe(0)
+})

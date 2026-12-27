@@ -123,9 +123,17 @@ export function NumberField({ label, value, onChange, unit, digits = 0, min = 0,
       />
       {unit && <span class="unit">{unit}</span>}
       {/* Hidden from the label's name, read as the field's description. */}
-      {why && <span class="field-error" id={id} aria-hidden="true">{why}</span>}
+      {why && <span class="field-error" id={id} aria-hidden="true" ref={el => keepIn(el)}>{why}</span>}
     </label>
   )
+}
+
+/** Turns a message that would stick out of its form to grow the other way. */
+function keepIn(el: HTMLElement | null) {
+  const form = el?.closest('.form')
+  if (!el || !form) return
+  el.classList.remove('end')
+  el.classList.toggle('end', el.getBoundingClientRect().right > form.getBoundingClientRect().right + 1)
 }
 
 export function Select<T extends string>({ label, value, options, onChange, wide }: { label: string; value: T; options: readonly (readonly [T, string])[]; onChange: (v: T) => void; wide?: boolean }) {

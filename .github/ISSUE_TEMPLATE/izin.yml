@@ -1,0 +1,25 @@
+name: Kullanım izni iste · Ask for permission
+description: Bir firmanın işinde kullanmak, kodu değiştirmek ya da dağıtmak için. · To use it in a business, to change it or to pass it on.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Bu sayfayı herkes görür. Telefon ve e-posta yazmayın; ayrıntılar sonra ayrıca konuşulur.
+        This page is public. Leave out telephone numbers and mail addresses; details follow later.
+  - type: textarea
+    id: ne
+    attributes:
+      label: Ne için kullanacaksınız? · What do you want to use it for?
+    validations:
+      required: true
+  - type: dropdown
+    id: hak
+    attributes:
+      label: Hangi izin? · Which permission?
+      multiple: true
+      options:
+        - Firmamın işinde kullanmak · Use in my business
+        - Değiştirmek · Change it
+        - Başka bir ürünün içinde kullanmak ya da dağıtmak · Build it into something else or pass it on
+    validations:
+      required: true

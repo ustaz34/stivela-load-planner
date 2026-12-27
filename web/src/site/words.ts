@@ -7,7 +7,7 @@ export const words = strings({
   tr: {
     title: `${NAME}: TIR ve konteyner için yük planı`,
     about: 'Çeki listenizi yapıştırın; program kolilerin araçtaki yerini, dingil yükünü, bağlama kayışını ve yükleme sırasını hesaplar. Listeniz cihazınızdan çıkmaz.',
-    open: 'Programı aç', sample: 'Örnek raporu görün (PDF)',
+    open: 'Programı aç', whole: 'Hesabın tamamı programda', sample: 'Örnek raporu görün (PDF)',
     hero: {
       title: 'TIR ve konteyner yükünüzün planı, birkaç saniyede',
       text: 'Çeki listenizi yapıştırın; kolilerin araçtaki yerini, dingil yükünü, bağlama kayışını ve yükleme sırasını görün. Listeniz cihazınızdan çıkmaz.',
@@ -15,6 +15,10 @@ export const words = strings({
       live: (pieces: string, fill: string, seconds: string) => `Bu plan az önce sizin cihazınızda hesaplandı: ${pieces} parça, doluluk ${fill}, ${seconds} saniye.`,
       working: 'Bu plan şu anda sizin cihazınızda hesaplanıyor.',
       stopped: 'Örnek plan hesaplanamadı. Sayfayı yenileyin; yine olmazsa tarayıcınızı güncelleyin.',
+    },
+    film: {
+      title: `${NAME} bir dakikada`, watch: 'Filmi izle',
+      text: 'Film programın kendisiyle çekildi: yerleşimi planlayıcı buldu, dingil yüklerini ve kayış sayısını hesap verdi, ani fren programın fren denemesidir.',
     },
     list: {
       title: 'Listeyi Excel’den alın',
@@ -87,7 +91,7 @@ export const words = strings({
   en: {
     title: `${NAME}: load plans for trailers and containers`,
     about: 'Paste your packing list: the program works out where the cartons go, the axle loads, the straps and the loading order. Your list never leaves your device.',
-    open: 'Open the program', sample: 'See a sample report (PDF)',
+    open: 'Open the program', whole: 'The whole calculation is in the program', sample: 'See a sample report (PDF)',
     hero: {
       title: 'A load plan for your trailer or container in seconds',
       text: 'Paste your packing list and see where the cartons go, axle loads, straps and loading order. Your list never leaves your device.',
@@ -95,6 +99,10 @@ export const words = strings({
       live: (pieces, fill, seconds) => `This plan was worked out on your device just now: ${pieces} pieces, ${fill} filled, ${seconds} seconds.`,
       working: 'This plan is being worked out on your device right now.',
       stopped: 'The sample plan could not be worked out. Reload the page; if that does not help, update your browser.',
+    },
+    film: {
+      title: `${NAME} in one minute`, watch: 'Watch the film',
+      text: 'The film was made with the program itself: the planner found the layout, the calculation gave the axle loads and the number of straps, and the emergency stop is the braking test of the program.',
     },
     list: {
       title: 'Bring your list from Excel',
@@ -167,7 +175,7 @@ export const words = strings({
   de: {
     title: `${NAME}: Ladepläne für Lkw und Container`,
     about: 'Packliste einfügen: Das Programm berechnet Stellplan, Achslasten, Zurrgurte und Ladereihenfolge für Lkw und Container, auf Ihrem Gerät.',
-    open: 'Programm öffnen', sample: 'Beispielbericht ansehen (PDF)',
+    open: 'Programm öffnen', whole: 'Die ganze Berechnung steht im Programm', sample: 'Beispielbericht ansehen (PDF)',
     hero: {
       title: 'Der Ladeplan für Lkw und Container in Sekunden',
       text: 'Packliste einfügen und Stellplan, Achslasten, Zurrgurte und Ladereihenfolge sehen. Ihre Liste verlässt Ihr Gerät nicht.',
@@ -175,6 +183,10 @@ export const words = strings({
       live: (pieces, fill, seconds) => `Dieser Plan wurde eben auf Ihrem Gerät berechnet: ${pieces} Stück, ${fill} gefüllt, ${seconds} Sekunden.`,
       working: 'Dieser Plan wird gerade auf Ihrem Gerät berechnet.',
       stopped: 'Der Beispielplan ließ sich nicht berechnen. Laden Sie die Seite neu; hilft das nicht, aktualisieren Sie den Browser.',
+    },
+    film: {
+      title: `${NAME} in einer Minute`, watch: 'Film ansehen',
+      text: 'Der Film ist mit dem Programm selbst gemacht: Die Planung fand die Anordnung, die Berechnung lieferte Achslasten und Gurtzahl, die Vollbremsung ist der Bremstest des Programms.',
     },
     list: {
       title: 'Die Liste aus Excel übernehmen',

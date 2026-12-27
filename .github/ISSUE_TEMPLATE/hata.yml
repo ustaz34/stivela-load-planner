@@ -1,0 +1,24 @@
+name: Hata bildir · Report a fault
+description: Program yanlış hesapladı, açılmadı ya da beklemediğiniz bir şey yaptı. · Something is wrong with the program.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Bu sayfayı herkes görür. Müşteri adı, plaka ve telefon yazmayın; listenizdeki adları değiştirin.
+        This page is public. Leave out names of customers, number plates and telephone numbers.
+  - type: textarea
+    id: ne
+    attributes:
+      label: Ne oldu, ne bekliyordunuz? · What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: nasil
+    attributes:
+      label: Nasıl yeniden olur? · How can it be repeated?
+      description: Malların ölçüsü, ağırlığı, adedi ve seçtiğiniz araç işe yarar. Programdaki “Paylaş” bağlantısını da yapıştırabilirsiniz; içinde bütün liste vardır. · Sizes, weights, quantities and the vehicle help. A link from “Share” works too; it contains the whole list.
+  - type: input
+    id: nerede
+    attributes:
+      label: Tarayıcı ve cihaz · Browser and device
+      placeholder: Chrome, Windows 11

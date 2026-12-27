@@ -28,6 +28,8 @@ export function End({ job, p, set, next, onNext, onBack, onClose, onOpen }: Work
     setTimeout(() => setCopied(null), 2500)
   }
   const keep = () => save(fileName([job.name, t.num(job.no), job.plate].filter(Boolean).join(' '), 'txt'), '\ufeff' + text(), 'text/plain;charset=utf-8').catch(e => { console.error(e); show() })
+  // Under the thumb, unless the next vehicle is waiting there.
+  const saveTap = <Tap icon="export" look="main" onClick={keep}>{w.file}</Tap>
   return (
     <div class="dock-page dock-end">
       <header class="dock-head"><h1>{w.done}</h1>{onClose && <Tap icon="close" look="bare" label={w.close} onClick={onClose} />}</header>
@@ -51,7 +53,7 @@ export function End({ job, p, set, next, onNext, onBack, onClose, onOpen }: Work
           <Text wide label={w.seal} value={job.seal} onInput={v => change({ seal: v.slice(0, 80) })} />
         </div>
         <div class="dock-send">
-          <Tap icon="export" look="main" onClick={keep}>{w.file}</Tap>
+          {next !== undefined && saveTap}
           {'share' in navigator && <Tap icon="share" onClick={() => { navigator.share({ title: job.name || NAME, text: text() }).catch(() => { /* closed without sending */ }) }}>{w.send}</Tap>}
           <Tap icon={copied ? 'check' : 'copy'} onClick={copy}>{copied ? w.copied : w.copy}</Tap>
         </div>
@@ -59,8 +61,8 @@ export function End({ job, p, set, next, onNext, onBack, onClose, onOpen }: Work
         {onOpen && <button type="button" class="dock-link" onClick={onOpen}>{t.put(w.open, NAME)}</button>}
       </div>
       <nav class="dock-hands">
-        <Tap icon="back" look={next === undefined ? undefined : 'side'} onClick={onBack}>{w.back}</Tap>
-        {next !== undefined && <Tap icon="next" look="main" onClick={onNext}>{t.put(w.vehicle, next)}</Tap>}
+        <Tap icon="back" look="side" onClick={onBack}>{w.back}</Tap>
+        {next === undefined ? saveTap : <Tap icon="next" look="main" onClick={onNext}>{t.put(w.vehicle, next)}</Tap>}
       </nav>
     </div>
   )

@@ -7,7 +7,7 @@ import { useAnswer } from '../../calc/ask'
 import { listed, vehicle } from '../../calc/fleet'
 import { refusal } from '../../calc/pallet-count'
 import { Share, useQuestion } from '../../calc/share'
-import { tie } from '../../calc/tie'
+import { tie, unbroken } from '../../calc/tie'
 import { Out, Tool } from '../../calc/tool'
 import { answer, layers, OWN_PALLET, OWN_SIDES, OWN_WEIGHT, ownPallet, read, uneven, type Answer, type Question, type Way } from './count'
 import { Views } from './view'
@@ -78,7 +78,7 @@ function Result({ a, busy }: { a: Told; busy: boolean }) {
   const full = (a.per + 1) * q.weight > Math.min(q.pallet.rated, q.most)
   return (
     <>
-      <p class="tool-answer" aria-live="polite"><b>{num(a.per)} koli</b> bir palete sığar. Palet: {q.pallet.name}, {num(q.pallet.size[0] / 10)} × {num(q.pallet.size[1] / 10)} cm.</p>
+      <p class="tool-answer" aria-live="polite"><b>{num(a.per)} koli</b> bir palete sığar. Palet: {q.pallet.name}, {tie(onPallet(q.pallet))}.</p>
       <div class="form c3">
         <Cell label={mixed ? 'En alt sırada' : 'Bir katta'}>{mixed || per.length === 1 ? num(all[0].pieces.length) : all.map(l => l.pieces.length).join(' + ')}</Cell>
         <Cell label="Kat sayısı">{mixed ? 'karışık' : num(all.length)}</Cell>
@@ -171,7 +171,7 @@ function Vehicles({ a }: { a: Told }) {
           <tbody>
             {a.ways.map(w => (
               <tr key={w.id}>
-                <th scope="row">{listed(w.id).name}</th>
+                <th scope="row">{unbroken(listed(w.id).name)}</th>
                 <td class="n">{num(w.pallets)}{w.heavy && <small>ağırlık sınırında</small>}</td>
                 <td class="n">{num(w.pallets * a.per)}</td>
                 <td class="n">{num(w.loose)}</td>

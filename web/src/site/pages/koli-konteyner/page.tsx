@@ -6,6 +6,7 @@ import type { Vec3 } from '../../../model'
 import { RULES } from '../../../data/rules'
 import { listed, vehicle } from '../../calc/fleet'
 import { now } from '../../calc/now'
+import { tie } from '../../calc/tie'
 import { Island } from '../../island'
 import type { Sheets } from '../../sheet'
 import { program, to } from '../../to'
@@ -53,12 +54,12 @@ function Body() {
 
         <h2>Sayı nasıl bulunuyor?</h2>
         <p>
-          Elle hesapta bütün koliler aynı yöne dizilir: {sizeText(carton)} koliden 40’ konteynere {num(oneWay)} adet çıkar. Buradaki hesap
+          Elle hesapta bütün koliler aynı yöne dizilir: {tie(sizeText(carton))} koliden 40’ konteynere {num(oneWay)} adet çıkar. Buradaki hesap
           kolileri iki yönde dizer: bir kısmı boyuna, bir kısmı enine durur ve sayı {num(here)} olur. Yukarıdaki çizim bu dizilimi gösterir;
           rampada aynen uygulanabilir.
         </p>
         <p>
-          Hesapta 40’ konteynerin iç ölçüsü {box.inner.map(s => num(s / 1000, 3)).join(' × ')} m alınır. Üreticiler arasında birkaç santim fark
+          Hesapta 40’ konteynerin iç ölçüsü {tie(`${box.inner.map(s => num(s / 1000, 3)).join(' × ')} m`)} alınır. Üreticiler arasında birkaç santim fark
           olur; üretici ve armatör belgelerindeki en küçük değer kullanılır. Konteynerin kapısında ağırlıklar yazar, iç ölçü
           yazmaz: hesapta yalnız birkaç santim pay kalıyorsa boş konteyneri ölçün.
         </p>

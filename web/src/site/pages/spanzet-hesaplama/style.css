@@ -1,10 +1,12 @@
 /* How many straps: the answer's other ways, warnings and the two drawings. */
 .spanzet-no { font-size: clamp(30px, 4vw, 44px) !important; line-height: 1.05 !important; color: var(--error) !important; }
 .spanzet-alt { display: grid; border: 1.5px solid var(--rule); border-radius: var(--r); }
-.spanzet-alt li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; padding: 8px 12px; }
+/* What it is and the number under one another, the button beside both: alike in every row. */
+.spanzet-alt li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 10px; padding: 8px 12px; }
+.spanzet-alt li > :is(span, b) { grid-column: 1; }
 .spanzet-alt li + li { border-top: 1px solid var(--rule-2); }
 .spanzet-alt b { font-size: 19px; color: var(--accent); }
-.spanzet-alt button { margin-left: auto; min-height: var(--tap); padding: 0 4px; border: 0; background: none; color: var(--accent); font: inherit; font-weight: 650; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.spanzet-alt button { grid-column: 2; grid-row: 1 / span 2; min-height: var(--tap); padding: 0 4px; border: 0; background: none; color: var(--accent); font: inherit; font-weight: 650; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .spanzet-instead h2 { font-size: 19px; }
 .spanzet-instead ul, .spanzet-assumed { display: grid; gap: 5px; margin-top: 6px; padding-left: 1.2em; list-style: square; }
 .spanzet-assumed { font-size: 15px; line-height: 1.4; color: var(--ink-2); }

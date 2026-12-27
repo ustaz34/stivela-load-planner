@@ -152,4 +152,7 @@
 @media (pointer: coarse) {
   .lashing-link { min-height: var(--tap); }
   .lashing-table tbody button { min-width: var(--tap); min-height: var(--tap); }
+  /* Here a tap anywhere in the row does the same, and a tall button would push the name down,
+     away from its figures. */
+  .lashing-stops tbody button { min-height: 0; }
 }

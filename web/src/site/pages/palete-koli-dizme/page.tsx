@@ -7,6 +7,7 @@ import type { PalletType } from '../../../state/pallets'
 import { listed, vehicle } from '../../calc/fleet'
 import { doorOf, twoHigh, twoHighRule } from '../../calc/pallet-count'
 import { now } from '../../calc/now'
+import { tie, unbroken } from '../../calc/tie'
 import { Island } from '../../island'
 import type { Sheets } from '../../sheet'
 import { to } from '../../to'
@@ -49,7 +50,7 @@ function Body() {
         <p>Koli {num(WEIGHT)} kg ve dik, taşma yok, paletli yükseklik en çok {num(FIRST.height / 10)} cm (paletin kendisi dahil).</p>
         <div class="scroll">
           <table class="figures">
-            <thead><tr><th scope="col">Koli</th>{ACROSS.map(p => <th key={p.name} scope="col" class="n">{p.name}<small>{num(p.size[0] / 10)} × {num(p.size[1] / 10)}</small></th>)}</tr></thead>
+            <thead><tr><th scope="col">Koli</th>{ACROSS.map(p => <th key={p.name} scope="col" class="n">{tie(p.name.replace(/ \d+x\d+$/, ''))}<small>{num(p.size[0] / 10)} × {num(p.size[1] / 10)}</small></th>)}</tr></thead>
             <tbody>{table.map(r => <tr key={r.size.join()}><th scope="row" class="size">{sizeText(r.size)}</th>{r.counts.map((c, i) => <td key={ACROSS[i].name} class="n">{num(c)}</td>)}</tr>)}</tbody>
           </table>
         </div>
@@ -75,7 +76,7 @@ function Body() {
         <div class="scroll">
           <table class="figures">
             <thead><tr><th scope="col">Araç</th><th scope="col" class="n">Tek kat, en çok</th><th scope="col" class="n">Üst üste iki palet, her biri en çok</th></tr></thead>
-            <tbody>{HIGH.map(h => <tr key={h.id}><th scope="row">{listed(h.id).name}</th><td class="n">{num(floor(h.one))} cm</td><td class="n">{num(floor(h.two))} cm</td></tr>)}</tbody>
+            <tbody>{HIGH.map(h => <tr key={h.id}><th scope="row">{unbroken(listed(h.id).name)}</th><td class="n">{num(floor(h.one))} cm</td><td class="n">{num(floor(h.two))} cm</td></tr>)}</tbody>
           </table>
         </div>
         <p>
@@ -85,7 +86,7 @@ function Body() {
 
         <h2>Paletli mi, paletsiz mi?</h2>
         <p>
-          {sizeText(FIRST.size)} koliden 13,6 m tenteli TIR’a paletle {num(trailer.pallets)} palet × {num(told.per)} = {num(trailer.pallets * told.per)} adet,
+          {tie(sizeText(FIRST.size))} koliden 13,6 m tenteli TIR’a paletle {num(trailer.pallets)} palet × {num(told.per)} = {num(trailer.pallets * told.per)} adet,
           paletsiz {num(trailer.loose)} adet yüklenir. 40’ konteynere paletle {num(box.pallets * told.per)}, paletsiz {num(box.loose)} adet girer. Palet yer kaplar,
           üstünde kalan boşluk da kullanılmaz; buna karşılık yükleme forkliftle yapılır, koliler tek tek elden geçmez.
         </p>

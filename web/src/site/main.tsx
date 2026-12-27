@@ -39,6 +39,8 @@ const root = document.getElementById('site')!
 const home = JSON.parse(root.dataset.home!) as Home
 root.replaceChildren()
 render(<Page home={home} />, root)
+// The browser had gone to the place named in the address, on the written page that is gone now.
+if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' })
 offerTongue()
 startPlanning()
 doc.dataset.ready = 'yes'

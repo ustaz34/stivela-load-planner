@@ -235,6 +235,7 @@ function Preview({ raw, setup, found, off, setOff, mend, change, tools }: Previe
           {columns.length < raw.columns.length && <button type="button" class="table-link" onClick={() => setWide(true)}>{w.allColumns(num(raw.columns.length))}</button>}
         </div>
       )}
+      <p class="hint table-swipe">{w.swipe}</p>
       <div class={rows.length < 6 ? 'table-box few' : 'table-box'} ref={box} role="region" aria-label={w.table} tabIndex={0}>
         <table class="table-grid">
           <thead>
