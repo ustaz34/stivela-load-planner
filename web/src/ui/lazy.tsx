@@ -10,6 +10,9 @@ const words = strings({
   de: { loading: 'Wird geöffnet', failed: 'Dieser Teil konnte nicht geöffnet werden. Bitte die Seite neu laden.', reload: 'Neu laden', offline: 'Keine Internetverbindung. Dieser Teil braucht sie beim ersten Öffnen.' },
 })
 const reason = () => (navigator.onLine ? words().failed : words().offline)
+/** Says that a part did not come. After an update this is the usual case: the parts of the old
+ *  page are gone, and a reload brings the new ones. */
+export const sorry = () => toast(reason(), { tone: 'error', time: 20000, action: navigator.onLine ? { label: words().reload, run: () => location.reload() } : undefined })
 
 export type Loader = () => Promise<{ default: ComponentType<any> }>
 const loaded = new Map<Loader, ComponentType<any>>()
@@ -25,9 +28,8 @@ export function Lazy({ load, props }: { load: Loader; props?: { onClose?: () => 
       console.error(e)
       if (!here) return
       setFailed(true)
-      // A dialog that never opened has no place to say so. After an update this is the usual
-      // case: the parts of the old page are gone, and a reload brings the new ones.
-      if (props?.onClose) { props.onClose(); toast(reason(), { tone: 'error', time: 20000, action: navigator.onLine ? { label: words().reload, run: () => location.reload() } : undefined }) }
+      // A dialog that never opened has no place to say so.
+      if (props?.onClose) { props.onClose(); sorry() }
     })
     return () => { here = false }
   }, [load])

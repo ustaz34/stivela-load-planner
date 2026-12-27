@@ -72,6 +72,8 @@ try {
 
   await w.go(`${BASE}/program/`)
   check('the program plans its sample', await planned())
+  check('and says that it is one', await until(() => !!document.querySelector('.tour-card'), 10))
+  await press('Örneğe bakayım', '.tour-card')
   await wait(3000)
   check('a first visit hears nothing of a newer version', !(await notice()))
   await clean('the first visit')

@@ -170,7 +170,7 @@ export function Viewport() {
   }, [])
   const w = words()
   return (
-    <div class="stage" id="stage">
+    <div class="stage" id="stage" data-tour="stage">
       <canvas ref={canvas} aria-label={w.canvas} role="img" hidden={broken} />
       {broken && <Flat />}
       {!broken && <Views />}

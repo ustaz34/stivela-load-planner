@@ -50,7 +50,7 @@ export function Sequence() {
   const index = useComputed(() => (step.value === Infinity ? -1 : Math.floor(step.value)))
   // While blocks are moved by hand they must all be on the stage, so there is nothing to scrub.
   if (editing.value) return null
-  if (!s || !groups.length) return <div class="sequence empty" />
+  if (!s || !groups.length) return <div class="sequence empty" data-tour="sequence" />
   const now = index.value
   const g = now >= 0 ? groups[Math.min(now, groups.length - 1)] : null
   const item = g && s.load.items[g.item]
@@ -71,7 +71,7 @@ export function Sequence() {
     step.value = i + (f - a) / (ends[i] - a)
   }
   return (
-    <section class="sequence" aria-label={w.title}>
+    <section class="sequence" data-tour="sequence" aria-label={w.title}>
       <div class="seq-tools">
         <Button icon="back" look="bare" label={w.prev} onClick={() => go(now < 0 ? groups.length - 2 : now - 1)} disabled={now === 0} />
         <Button icon={playing.value ? 'pause' : 'play'} look="main" label={playing.value ? w.pause : w.play}

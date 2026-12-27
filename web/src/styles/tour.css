@@ -1,0 +1,29 @@
+/* The tour of the first visit: a dark page with one lit part, and a card beside it. */
+.tour { position: fixed; inset: 0; z-index: 70; overflow: hidden; }
+.tour-dark { position: absolute; inset: 0; background: var(--shade); }
+/* The dark is the border of the lit part, wide enough for any window. */
+.tour-lit { position: absolute; border-radius: var(--r); box-shadow: 0 0 0 3px #fff, 0 0 0 300vmax var(--shade); transition: left .32s ease, top .32s ease, width .32s ease, height .32s ease; }
+.tour-card { position: absolute; left: 0; top: 0; width: min(348px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow: auto; padding: 16px 18px 14px; background: var(--paper); border: 2px solid var(--rule); border-radius: var(--r); transition: transform .32s ease; }
+.tour-card:focus { outline: 0; }
+.tour-middle { left: 50%; top: 50%; width: min(440px, calc(100vw - 32px)); padding: 22px 24px 18px; transform: translate(-50%, -50%); }
+.tour h2 { font-size: 21px; font-weight: 780; line-height: 1.15; text-wrap: balance; }
+.tour-middle h2 { font-size: 26px; }
+.tour p { margin-top: 8px; font-size: 16.5px; line-height: 1.42; text-wrap: pretty; }
+.tour-steps { display: flex; align-items: center; gap: 10px; margin-top: 14px; }
+.tour-steps .quiet { margin-left: auto; font-size: 15px; white-space: nowrap; }
+.tour-ways { display: grid; gap: 9px; margin-top: 18px; }
+.tour-ways .btn { justify-content: center; min-height: 46px; font-size: 16.5px; }
+.tour-link { min-height: var(--tap); padding: 0; border: 0; background: none; color: var(--accent); font-size: 15px; font-weight: 600; text-align: left; text-decoration: underline; text-underline-offset: 3px; }
+.tour-ways .tour-link { justify-self: center; padding-inline: 12px; }
+/* A low window: less air, so that all ways are seen; and side by side where there is the width. */
+@media (max-height: 500px) {
+  .tour-middle { padding: 14px 18px 8px; }
+  .tour-middle h2 { font-size: 21px; }
+  .tour-middle p { font-size: 15.5px; line-height: 1.35; }
+  .tour-ways { gap: 7px; margin-top: 12px; }
+  .tour-ways .btn { min-height: 44px; }
+}
+@media (max-height: 500px) and (min-width: 560px) {
+  .tour-middle { width: min(620px, calc(100vw - 32px)); }
+  .tour-ways { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+}

@@ -23,4 +23,5 @@ export const dialogs: Record<string, Loader> = {
   report: () => import('./dialogs/report'),
   guide: () => import('./dialogs/guide'),
   about: () => import('./dialogs/about'),
+  tour: () => import('./dialogs/tour'),
 }

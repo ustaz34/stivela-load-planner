@@ -10,9 +10,9 @@ import { Logo } from './logo'
 import { Button } from './primitives'
 
 const words = strings({
-  tr: { name: 'Sevkiyat adı', undo: 'Geri al', redo: 'Yinele', menu: 'Menü', report: 'Rapor al', loader: 'Depo modu', film: 'Yükleme videosu', share: 'Paylaş', files: 'Dosyalar', excel: 'Excel’den al', table: 'Excel’e aktar', theme: 'Karanlık görünüm', light: 'Aydınlık görünüm', language: 'Dil', install: 'Bu cihaza kur', guide: 'Kılavuz', about: `${NAME} hakkında` },
-  en: { name: 'Shipment name', undo: 'Undo', redo: 'Redo', menu: 'Menu', report: 'Get report', loader: 'Loading dock', film: 'Loading video', share: 'Share', files: 'Files', excel: 'Import from Excel', table: 'Export to Excel', theme: 'Dark appearance', light: 'Light appearance', language: 'Language', install: 'Install on this device', guide: 'Guide', about: `About ${NAME}` },
-  de: { name: 'Name der Sendung', undo: 'Rückgängig', redo: 'Wiederholen', menu: 'Menü', report: 'Bericht', loader: 'Verladeansicht', film: 'Ladevideo', share: 'Teilen', files: 'Dateien', excel: 'Aus Excel übernehmen', table: 'Nach Excel exportieren', theme: 'Dunkle Ansicht', light: 'Helle Ansicht', language: 'Sprache', install: 'Auf diesem Gerät installieren', guide: 'Anleitung', about: `Über ${NAME}` },
+  tr: { name: 'Sevkiyat adı', undo: 'Geri al', redo: 'Yinele', menu: 'Menü', report: 'Rapor al', loader: 'Depo modu', film: 'Yükleme videosu', share: 'Paylaş', files: 'Dosyalar', excel: 'Excel’den al', table: 'Excel’e aktar', theme: 'Karanlık görünüm', light: 'Aydınlık görünüm', language: 'Dil', install: 'Bu cihaza kur', tour: 'Programı gezdir', guide: 'Kılavuz', about: `${NAME} hakkında` },
+  en: { name: 'Shipment name', undo: 'Undo', redo: 'Redo', menu: 'Menu', report: 'Get report', loader: 'Loading dock', film: 'Loading video', share: 'Share', files: 'Files', excel: 'Import from Excel', table: 'Export to Excel', theme: 'Dark appearance', light: 'Light appearance', language: 'Language', install: 'Install on this device', tour: 'Show me around', guide: 'Guide', about: `About ${NAME}` },
+  de: { name: 'Name der Sendung', undo: 'Rückgängig', redo: 'Wiederholen', menu: 'Menü', report: 'Bericht', loader: 'Verladeansicht', film: 'Ladevideo', share: 'Teilen', files: 'Dateien', excel: 'Aus Excel übernehmen', table: 'Nach Excel exportieren', theme: 'Dunkle Ansicht', light: 'Helle Ansicht', language: 'Sprache', install: 'Auf diesem Gerät installieren', tour: 'Programm zeigen', guide: 'Anleitung', about: `Über ${NAME}` },
 })
 
 const menu = signal(false)
@@ -28,7 +28,7 @@ export function TopBar() {
         <Button icon="redo" look="bare" class="redo" label={w.redo} disabled={!canRedo.value} onClick={redo} />
         <Button icon="share" class="wide-only" onClick={() => openDialog('share')}>{w.share}</Button>
         <Button icon="phone" class="wide-only" onClick={() => openDialog('loader')}>{w.loader}</Button>
-        <Button icon="paper" look="main" onClick={() => openDialog('report')}>{w.report}</Button>
+        <Button icon="paper" look="main" data-tour="report" onClick={() => openDialog('report')}>{w.report}</Button>
         <Menu />
       </div>
     </header>
@@ -60,6 +60,7 @@ function Menu() {
           {entry('share', w.share, () => openDialog('share'))}
           {entry('phone', w.loader, () => openDialog('loader'))}
           {entry('film', w.film, () => openDialog('film'))}
+          {entry('route', w.tour, () => openDialog('tour', { from: 0 }))}
           {entry(dark.value ? 'sun' : 'moon', dark.value ? w.light : w.theme, () => setTheme(dark.value ? 'light' : 'dark'))}
           <div class="menu-lang" role="group" aria-label={w.language}>
             <Icon name="globe" />

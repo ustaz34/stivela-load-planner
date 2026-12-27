@@ -86,5 +86,10 @@ export function open(s: Sample, l: Lang = lang.peek()): Doc {
   }
 }
 
+/** Whether the goods are still those of a sample, whatever their numbers are by now. Who has
+ *  written other names or sizes over them has made them his own. */
+export const isSample = (d: Doc) => d.items.length > 0 && d.items.every(i => SAMPLES.some(s => s.rows.some(([names, size], n) =>
+  i.id === `${s.id}-${n + 1}` && Object.values(names).includes(i.name) && String(size) === String(i.size))))
+
 /** The shipment a first visitor sees. */
 export const demo = (): Doc => open(SAMPLES[0])

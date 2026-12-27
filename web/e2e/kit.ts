@@ -1,6 +1,6 @@
 // What the tests share: a page that fails on any error in the console, and a few moves that
 // are the same on a desk and on a phone.
-import { test as base, expect, type Locator, type Page } from 'playwright/test'
+import { test as base, expect, type BrowserContext, type Locator, type Page } from 'playwright/test'
 
 /** The public site has a server of its own (playwright.config.ts): test.use({ baseURL: SITE }). */
 export const SITE = `http://127.0.0.1:${Number(process.env.SITE_PORT ?? 4174)}`
@@ -8,7 +8,16 @@ export const SITE = `http://127.0.0.1:${Number(process.env.SITE_PORT ?? 4174)}`
 /** The missing 3D view is wanted here (playwright.config.ts). */
 const EXPECTED = /WebGL|GPU stall|ReadPixels/
 
-export const test = base.extend<{ program: Program }>({
+/** A browser in which the program has been open before: the tour of the first visit stands in front
+ *  of everything. */
+const known = (c: BrowserContext) => c.addInitScript(() => { try { localStorage.setItem('loadplan.tour', '"seen"') } catch { /* a page without storage */ } })
+
+export const test = base.extend<{ program: Program; newcomer: boolean }>({
+  newcomer: [false, { option: true }],
+  context: async ({ context, newcomer }, use) => {
+    if (!newcomer) await known(context)
+    await use(context)
+  },
   program: async ({ page, isMobile }, use) => {
     const faults: string[] = []
     page.on('pageerror', e => faults.push(String(e.stack ?? e)))

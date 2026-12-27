@@ -29,7 +29,7 @@ const words = strings({
 export function Vehicles() {
   const w = words()
   return (
-    <section class="setup">
+    <section class="setup" data-tour="vehicles">
       <header class="panel-head"><h2>{w.vehicles}</h2><Button icon="truck" small onClick={() => openDialog('vehicles')}>{w.choose}</Button></header>
       {doc.value.fleet.map((f, k) => (
         <div class="fleet" key={f.vehicle.id + k}>

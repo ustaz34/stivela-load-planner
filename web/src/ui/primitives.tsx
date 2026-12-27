@@ -1,5 +1,5 @@
 // The few building blocks every panel uses.
-import type { ComponentChildren, JSX } from 'preact'
+import type { ComponentChildren, JSX, RefObject } from 'preact'
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'preact/hooks'
 import { groupMark, num, read } from '../format'
 import { strings } from '../i18n'
@@ -164,10 +164,9 @@ export function Segmented<T extends string>({ value, options, onChange, label }:
   )
 }
 
-/** A form that covers the page until it is dealt with. Escape and the veil close it. */
-export function Sheet({ title, children, footer, width, onClose = closeDialog }: { title: string; children: ComponentChildren; footer?: ComponentChildren; width?: number; onClose?: () => void }) {
-  const ref = useRef<HTMLDivElement>(null)
-  const id = useId()
+/** While `ref` is there it has the keyboard: the focus goes in, stays in and goes back to where it
+ *  was, and Escape closes it. */
+export function useModal(ref: RefObject<HTMLElement | null>, onClose: () => void) {
   // From the moment it is seen: a key pressed before the next frame counts too.
   useLayoutEffect(() => {
     const before = document.activeElement as HTMLElement | null
@@ -190,6 +189,13 @@ export function Sheet({ title, children, footer, width, onClose = closeDialog }:
     document.addEventListener('keydown', key, true)
     return () => { document.removeEventListener('keydown', key, true); before?.focus?.() }
   }, [])
+}
+
+/** A form that covers the page until it is dealt with. Escape and the veil close it. */
+export function Sheet({ title, children, footer, width, onClose = closeDialog }: { title: string; children: ComponentChildren; footer?: ComponentChildren; width?: number; onClose?: () => void }) {
+  const ref = useRef<HTMLDivElement>(null)
+  const id = useId()
+  useModal(ref, onClose)
   return (
     <div class="veil" onPointerDown={e => { if (e.target === e.currentTarget) onClose() }}>
       <div class="sheet" role="dialog" aria-modal="true" aria-labelledby={id} ref={ref} tabIndex={-1} style={width ? { '--w': width + 'px' } : undefined}>

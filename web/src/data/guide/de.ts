@@ -4,7 +4,7 @@ export const DE: Guide = {
   start: {
     title: 'Der erste Plan',
     parts: [
-      'Beim ersten Öffnen zeigt das Programm eine Beispielsendung. Probieren Sie Anzahlen und Maße aus: Nach jeder Änderung entsteht der Plan von selbst neu.',
+      'Beim ersten Öffnen zeigt das Programm eine Beispielsendung. «Programm zeigen» im Menü erklärt der Reihe nach die Teile des Bildschirms. Probieren Sie Anzahlen und Maße aus: Nach jeder Änderung entsteht der Plan von selbst neu.',
       { steps: [
         'Wählen Sie im Menü «Dateien», dann «Neue leere Sendung».',
         'Drücken Sie «Aus Excel» und wählen Sie Ihre Liste, oder fügen Sie in Excel kopierte Zeilen auf der Seite ein. Mit «Position hinzufügen» tragen Sie Ware von Hand ein.',

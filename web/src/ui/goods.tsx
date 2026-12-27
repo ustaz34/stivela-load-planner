@@ -1,6 +1,7 @@
 // The goods list. A row opens in place into a small form.
 import { useEffect, useRef } from 'preact/hooks'
 import { BASES, baseOf } from '../data/bases'
+import { isSample } from '../data/demo'
 import { INKS } from '../data/palette'
 import { cubic, kg, num, size as sizeText } from '../format'
 import { strings } from '../i18n'
@@ -11,12 +12,14 @@ import { planned } from '../state/plan'
 import { chosen, chosenGroup, openDialog, toast } from '../state/ui'
 import { undo } from '../state/doc'
 import { unpack } from '../state/pallets'
+import { beginEmpty } from './begin'
 import { MiniBox } from './minibox'
 import { Pile } from './pile'
 import { Button, NumberField, Segmented, Select, Text, Tick } from './primitives'
 
 const words = strings({
   tr: {
+    sample: 'Bu bir örnek yük.', blank: 'Boş başla',
     title: 'Yük listesi', add: 'Kalem ekle', import: 'Excel’den al', total: (n: number, q: number, v: string, w: string) => `${num(n)} kalem, ${num(q)} parça, ${v}, ${w}`,
     empty: 'Liste boş. Excel’den kopyaladığınız satırları doğrudan bu sayfaya yapıştırabilir ya da elle ekleyebilirsiniz.', unnamed: 'Adsız kalem', left: (n: string) => `${n} dışarıda`, incomplete: 'Ölçüsü ya da adedi eksik', noWeight: 'ağırlık girilmemiş', atLeast: (w: string) => `en az ${w}`,
     name: 'Ad', length: 'Uzunluk', width: 'Genişlik', height: 'Yükseklik', weight: 'Ağırlık', qty: 'Adet', kind: 'Tür', stop: 'Durak', topLoad: 'Üst yük sınırı', noLimit: 'yok', strength: 'Mukavvadan hesapla',
@@ -26,6 +29,7 @@ const words = strings({
     build: 'Kolileri palete diz', on: 'Palette', unpack: 'Paleti boz', unpacked: (n: string) => `${n} bozuldu, malları listede`,
   },
   en: {
+    sample: 'This is a sample load.', blank: 'Start empty',
     title: 'Goods', add: 'Add item', import: 'From Excel', total: (n, q, v, w) => `${num(n)} ${n === 1 ? 'item' : 'items'}, ${num(q)} ${q === 1 ? 'piece' : 'pieces'}, ${v}, ${w}`,
     empty: 'The list is empty. Paste rows copied from Excel straight onto this page, or add items by hand.', unnamed: 'Unnamed item', left: n => `${n} left out`, incomplete: 'Size or quantity missing', noWeight: 'no weight given', atLeast: w => `at least ${w}`,
     name: 'Name', length: 'Length', width: 'Width', height: 'Height', weight: 'Weight', qty: 'Quantity', kind: 'Type', stop: 'Stop', topLoad: 'Load on top', noLimit: 'any', strength: 'Work out from the board',
@@ -35,6 +39,7 @@ const words = strings({
     build: 'Build pallets', on: 'On the pallet', unpack: 'Unpack the pallet', unpacked: n => `${n} unpacked, its goods are in the list`,
   },
   de: {
+    sample: 'Das ist eine Beispielladung.', blank: 'Leer anfangen',
     title: 'Ladung', add: 'Position hinzufügen', import: 'Aus Excel', total: (n, q, v, w) => `${num(n)} ${n === 1 ? 'Position' : 'Positionen'}, ${num(q)} Stück, ${v}, ${w}`,
     empty: 'Die Liste ist leer. Kopierte Excel-Zeilen lassen sich direkt auf dieser Seite einfügen, oder Sie legen Positionen von Hand an.', unnamed: 'Ohne Namen', left: n => `${n} übrig`, incomplete: 'Maße oder Menge fehlen', noWeight: 'Gewicht fehlt', atLeast: w => `mindestens ${w}`,
     name: 'Name', length: 'Länge', width: 'Breite', height: 'Höhe', weight: 'Gewicht', qty: 'Menge', kind: 'Art', stop: 'Stopp', topLoad: 'Auflast', noLimit: 'beliebig', strength: 'Aus der Pappe berechnen',
@@ -66,13 +71,14 @@ export function GoodsList() {
   const p = planned.value
   p?.plan.left.forEach(l => { const id = p.load.items[l.item]?.id; if (id) left.set(id, (left.get(id) ?? 0) + l.qty) })
   return (
-    <section class="goods">
-      <header class="panel-head">
+    <section class="goods" data-tour="goods">
+      <header class="panel-head" data-tour="add">
         <h2>{w.title}</h2>
         <Button icon="import" small onClick={() => openDialog('import')}>{w.import}</Button>
         <Button icon="plus" small look="main" label={w.add} onClick={addGoods} />
       </header>
       {rows.length > 0 && <p class="panel-sum n">{w.total(d.items.length, qty, cubic(vol), all ? kg(mass) : mass ? w.atLeast(kg(mass)) : w.noWeight)}</p>}
+      {isSample(d) && <p class="goods-sample">{w.sample} <button type="button" onClick={() => void beginEmpty()}>{w.blank}</button></p>}
       {!d.items.length && <p class="panel-empty">{w.empty}</p>}
       <ul class="rows">
         {d.items.map(i => <Row key={i.id} g={i} left={left.get(i.id) ?? 0} />)}
@@ -87,8 +93,10 @@ function Row({ g, left }: { g: Goods; left: number }) {
   const open = chosen.value === g.id
   const el = useRef<HTMLLIElement>(null)
   const stop = doc.value.stops[g.stop]
-  // A block picked on the stage brings its row into view.
-  useEffect(() => { if (open) el.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }) }, [open])
+  // A block picked on the stage brings its row into view. A row that closes was longer than the
+  // screen of a phone: it must not leave the reader somewhere below.
+  const was = useRef(false)
+  useEffect(() => { if (open || (was.current && !chosen.peek())) el.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); was.current = open }, [open])
   return (
     <li class={open ? 'row open' : 'row'} ref={el}>
       <button type="button" class="row-head" aria-expanded={open} onClick={() => { chosenGroup.value = null; chosen.value = open ? null : g.id }}>

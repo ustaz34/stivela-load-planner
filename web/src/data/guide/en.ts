@@ -4,7 +4,7 @@ export const EN: Guide = {
   start: {
     title: 'The first plan',
     parts: [
-      'When it is opened for the first time, the program shows a sample shipment. Play with numbers and sizes: after every change the plan is made anew by itself.',
+      'When it is opened for the first time, the program shows a sample shipment. «Show me around» in the menu explains the parts of the screen one after the other. Play with numbers and sizes: after every change the plan is made anew by itself.',
       { steps: [
         'Choose «Files» in the menu, then «New empty shipment».',
         'Press «From Excel» and choose your list, or paste rows that you copied in Excel onto the page. «Add item» lets you type goods in.',

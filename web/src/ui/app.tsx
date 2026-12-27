@@ -55,7 +55,7 @@ export function App() {
           <Viewport />
           <Sequence />
         </main>
-        <nav class="tabs" role="tablist" aria-label={w.panel}>
+        <nav class="tabs" data-tour="tabs" role="tablist" aria-label={w.panel}>
           {TABS.map(([t, icon]) => (
             <button type="button" role="tab" id={`tab-${t}`} key={t} class={t === 'goods' ? 'narrow-only' : ''} aria-selected={open === t} aria-controls="panel" onClick={() => { tab.value = t }}>
               <Icon name={icon} /><span>{w.tabs[t]}</span>

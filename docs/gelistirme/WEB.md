@@ -20,6 +20,7 @@ Code, identifiers and comments in English. Everything the user sees in Turkish, 
 | `web/src/ui/icons.tsx` | Line icons on a 20-unit grid. Add new ones in the same hand |
 | `web/src/ui/panels/*.tsx` | One file per tab on the right. Default export, no props |
 | `web/src/ui/dialogs/*.tsx` | One file per dialog. Default export, gets `onClose` |
+| `web/src/ui/dialogs/tour.tsx` | The welcome of a first visit and the tour. `data-tour` marks the parts it lights up; what has been seen is kept as `loadplan.tour` |
 | `web/src/draw/flat.ts` | Side, top and rear drawings of a loaded vehicle as rectangles |
 | `web/src/io/` | Lists from Excel, CSV, the clipboard, mails and forms ([LISTE.md](LISTE.md)), taken into the shipment by `intake.ts`, shipments in links (`link.ts`), files and the library (`library.ts`), writing Excel (`workbook.ts`). `save.ts` hands a file to the reader; `ui/hand.ts` does that with a message when it fails |
 | `web/src/report/` | The PDF report, drawn on pages of its own (`compose.ts`) and written without a library (`pdf.ts`), in a worker |

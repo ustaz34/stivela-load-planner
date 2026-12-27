@@ -41,6 +41,9 @@
 .panel-head { display: flex; align-items: center; gap: 8px; padding: 13px 12px 9px 16px; }
 .panel-head h2 { flex: 1; font-size: 17px; font-weight: 750; line-height: 1.2; }
 .panel-sum { padding: 0 16px 10px; font-size: 14.5px; color: var(--ink-2); line-height: 1.35; }
+.goods-sample { padding: 0 16px 10px; font-size: 14.5px; line-height: 1.35; }
+.goods-sample button { padding: 0; border: 0; background: none; color: var(--accent); font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
+@media (pointer: coarse) { .goods-sample button { position: relative; } .goods-sample button::after { content: ''; position: absolute; inset: -12px -10px; } }
 .panel-empty { padding: 8px 16px 18px; color: var(--ink-2); font-size: 15px; }
 .right .panel-empty { padding-inline: 0; }
 .rows { border-block: 1px solid var(--rule-2); }
@@ -237,6 +240,9 @@ button.hand:hover, .hand > button:hover { background: rgba(255, 255, 255, 0.14);
   .app[data-tab='goods']:has(.row.open) { grid-template-rows: 52px minmax(150px, 30%) minmax(0, 1fr) auto; }
   .app[data-tab='goods']:has(.row.open) .sequence { display: none; }
 }
+
+/* While a form is filled in, messages stand over the drawing and not over its fields. */
+@media (max-width: 860px) and (min-height: 501px) { .app[data-tab='goods']:has(.row.open) ~ .toasts { top: 62px; bottom: auto; } }
 
 /* A phone held sideways, or a laptop at 200 % zoom: no height for one column, so the stage
    keeps the left half and the tabs with their panel stand beside it. */

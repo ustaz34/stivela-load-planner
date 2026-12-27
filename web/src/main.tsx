@@ -3,14 +3,15 @@ import './styles/fonts.css'
 import './styles/tokens.css'
 import './styles/base.css'
 import './styles/app.css'
-import { demo } from './data/demo'
+import { demo, isSample } from './data/demo'
 import { lang } from './i18n'
 import { watchTables } from './io/csv'
 import { startOffline } from './offline'
-import { restore } from './state/doc'
+import { doc, restore } from './state/doc'
 import { startEditor } from './state/edit'
 import { startFilling } from './state/fill'
 import { startPlanning } from './state/plan'
+import { kept } from './state/storage'
 import { dialog, openDialog, startTheme } from './state/ui'
 import { App } from './ui/app'
 
@@ -38,14 +39,19 @@ const program = () => {
   startEditor()
   startFilling()
   // Rows copied from a spreadsheet can be pasted anywhere on the page, and files dropped.
-  watchTables(what => { if (['import', 'files'].includes(dialog.value?.name ?? 'import')) openDialog('import', what) })
+  watchTables(what => { if (['import', 'files', 'tour'].includes(dialog.value?.name ?? 'import')) openDialog('import', what) })
 }
 // An address with a plan in it opens on the loading dock (#y=…); the planner stays off until the
 // plan is opened in the program. Links from the site ask for that at once (#p=…).
 const shared = () => /^#[yp]=/.test(location.hash)
 addEventListener('hashchange', () => { if (shared()) location.reload() })
 if (shared()) await (await import('./ui/dock/shared')).openShared(root, program, location.hash.startsWith('#p='))
-else { program(); wantsList() }
+else {
+  program()
+  wantsList()
+  // Whoever comes for the first time finds a sample on the table and has to be told.
+  if (!dialog.value && !kept('tour') && isSample(doc.peek())) openDialog('tour')
+}
 addEventListener('hashchange', wantsList)
 document.documentElement.dataset.ready = 'yes'
 startOffline()

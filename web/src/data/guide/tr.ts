@@ -4,7 +4,7 @@ export const TR: Guide = {
   start: {
     title: 'İlk plan',
     parts: [
-      'Program ilk açılışta örnek bir sevkiyat gösterir. Adetlerle ve ölçülerle oynayın; plan her değişiklikten sonra kendiliğinden yenilenir.',
+      'Program ilk açılışta örnek bir sevkiyat gösterir. Menüdeki «Programı gezdir» ekranın bölümlerini sırayla anlatır. Adetlerle ve ölçülerle oynayın; plan her değişiklikten sonra kendiliğinden yenilenir.',
       { steps: [
         'Menüden «Dosyalar», sonra «Yeni boş sevkiyat» deyin.',
         '«Excel’den al» düğmesine basıp listenizi seçin ya da Excel’de kopyaladığınız satırları sayfaya yapıştırın. «Kalem ekle» ile elle de yazabilirsiniz.',

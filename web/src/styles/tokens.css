@@ -25,6 +25,7 @@
   --stage-line: rgba(255, 255, 255, 0.34);
   --stage-fill: rgba(13, 30, 112, 0.42);
   --veil: rgba(10, 22, 80, 0.5);
+  --shade: rgba(7, 14, 52, 0.76);
   --sans: 'Sofia Sans', 'Segoe UI', system-ui, sans-serif;
   --narrow: 'Sofia Sans Condensed', 'Arial Narrow', 'Sofia Sans', sans-serif;
   --r: 2px;
@@ -54,5 +55,6 @@
   --stage-line: rgba(157, 180, 255, 0.34);
   --stage-fill: rgba(5, 10, 42, 0.5);
   --veil: rgba(2, 5, 24, 0.66);
+  --shade: rgba(1, 3, 16, 0.8);
 }
 @media (pointer: coarse) { :root { --tap: 44px; } }

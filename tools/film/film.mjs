@@ -60,6 +60,8 @@ async function papers(langs, folder) {
     for (const l of missing) {
       execFileSync('pdftoppm', ['-r', '110', '-f', '1', '-l', '2', '-png', join(site, REPORT[l]), join(folder, `report-${l}`)])
       const context = await browser.newContext({ viewport: { width: 390, height: 800 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: LOCALE[l] })
+      // The welcome of a first visit would stand in front of the menu.
+      await context.addInitScript(() => localStorage.setItem('loadplan.tour', '"seen"'))
       const page = await context.newPage()
       await page.goto(`${server.at}program/`)
       await page.waitForFunction(() => document.documentElement.dataset.ready)
