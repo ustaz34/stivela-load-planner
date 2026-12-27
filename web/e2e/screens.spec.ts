@@ -119,3 +119,33 @@ test('what is chosen can be told apart in the high contrast of Windows @desktop'
   const back = (at: string) => page.locator(at).first().evaluate(e => getComputedStyle(e).backgroundColor)
   for (const [on, off] of [['.tabs [aria-selected="true"]', '.tabs [aria-selected="false"]'], ['.seg > [aria-pressed="true"]', '.seg > [aria-pressed="false"]'], ['.balance-bar .load', '.balance-bar']]) expect(await back(on), on).not.toBe(await back(off))
 })
+
+test('on a slow machine the 3D view is never empty while it moves @3d', async ({ program, page }) => {
+  // Without a GPU the picture gets coarser while it moves and sharp again at rest. Each change of
+  // size empties the canvas: at the end of a frame it must have been drawn since.
+  await page.addInitScript(() => {
+    const told = Object.assign(window, { sizes: new Set<number>(), empty: 0 }), size = Object.getOwnPropertyDescriptor(HTMLCanvasElement.prototype, 'width')!
+    let stale: HTMLCanvasElement | null = null
+    Object.defineProperty(HTMLCanvasElement.prototype, 'width', { ...size, set(this: HTMLCanvasElement, v: number) {
+      size.set!.call(this, v)
+      if (!this.closest('.stage')) return
+      told.sizes.add(v)
+      stale = this
+      queueMicrotask(() => { if (stale) told.empty++; stale = null })
+    } })
+    for (const name of ['drawElements', 'drawArrays', 'drawElementsInstanced', 'drawArraysInstanced'] as const) {
+      const draw = WebGL2RenderingContext.prototype[name] as (...a: unknown[]) => void
+      Object.assign(WebGL2RenderingContext.prototype, { [name](this: WebGL2RenderingContext, ...a: unknown[]) { if (this.canvas === stale) stale = null; draw.apply(this, a) } })
+    }
+  })
+  await page.setViewportSize({ width: 780, height: 900 })
+  await program.open()
+  await program.planned()
+  for (const view of [1, 2, 4, 0]) {
+    await page.locator('.views button').nth(view).click()
+    await page.waitForTimeout(1500)
+  }
+  const { sizes, empty } = await page.evaluate(() => { const w = window as unknown as { sizes: Set<number>; empty: number }; return { sizes: [...w.sizes], empty: w.empty } })
+  expect(sizes.length, `coarse and sharp: ${sizes}`).toBeGreaterThan(1)
+  expect(empty).toBe(0)
+})

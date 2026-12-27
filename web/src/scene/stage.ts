@@ -296,6 +296,7 @@ export class Stage {
 
   private loop = (now: number) => {
     this.frame = 0
+    clearTimeout(this.rest)
     const dt = Math.min(0.05, this.last ? (now - this.last) / 1000 : 0.016)
     this.last = now
     let more = false
@@ -329,12 +330,13 @@ export class Stage {
     for (const f of this.tickers) if (f(dt)) { this.dirty = true; more = true }
     if (this.dirty) {
       this.dirty = false
-      const t = performance.now()
+      // Before drawing: a canvas that changes its size is empty until it is drawn again.
+      this.pace(more, now)
       this.draw()
-      this.pace(more, now, t)
     }
-    if (more || this.dirty) this.wake()
-    else this.last = 0
+    if (more || this.dirty) { this.wake(); return }
+    this.last = 0
+    if (this.ratio < 1) this.rest = window.setTimeout(() => { this.scale(1); this.draw() }, 180)
   }
 
   private draw() {
@@ -355,14 +357,12 @@ export class Stage {
   /** On slow machines the picture gets coarser while it moves and sharp again at rest. */
   private lastFrame = 0
   private rest = 0
-  private pace(more: boolean, now: number, _t: number) {
+  private pace(more: boolean, now: number) {
     const gap = now - this.lastFrame
     this.lastFrame = now
     if (more && gap < 400) this.slow = this.slow * 0.8 + (gap > 34 ? 0.2 : 0)
     const want = more && this.slow > 0.55 ? 0.6 : 1
     if (want < 1 && this.ratio === 1) this.scale(want)
-    clearTimeout(this.rest)
-    if (this.ratio < 1) this.rest = window.setTimeout(() => { this.scale(1); this.invalidate() }, 180)
   }
 
   private scale(ratio: number) {
