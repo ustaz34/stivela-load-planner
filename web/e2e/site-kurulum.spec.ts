@@ -11,9 +11,11 @@ const FAILED = 'Bu bölüm yüklenemedi'
 
 /** The part is gone, as after an upload that removed the old files. */
 const lose = (page: Page, part: RegExp) => page.route(part, r => r.fulfill({ status: 404, body: 'Not found' }))
+/** How often the page was asked for. Its «load» does not tell: a page that begins anew before its
+ *  last picture is there never fires one. */
 function loads(page: Page) {
   const seen = { n: 0 }
-  page.on('load', () => seen.n++)
+  page.on('request', r => { if (r.isNavigationRequest() && r.frame() === page.mainFrame()) seen.n++ })
   return seen
 }
 const open = async (page: Page) => {
