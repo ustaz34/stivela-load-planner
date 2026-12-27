@@ -1,0 +1,96 @@
+/* ---- first step: a file or pasted rows */
+.table-start { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; }
+.table-drop { display: grid; justify-items: center; align-content: center; gap: 6px; min-height: 190px; padding: 22px 18px; border: 1.5px dashed var(--rule); border-radius: var(--r); text-align: center; line-height: 1.35; }
+.table-drop.over { background: var(--accent-soft); border-style: solid; }
+.table-drop strong { font-size: 17px; font-weight: 700; }
+.table-drop .btn { margin-top: 10px; }
+.table-drag { font-size: 14.5px; color: var(--ink-2); }
+.table-paste { display: flex; flex-direction: column; gap: 8px; }
+.table-paste .field { flex: 1; display: flex; flex-direction: column; min-height: 150px; border: 1.5px solid var(--rule); border-radius: var(--r); }
+.table-paste textarea { flex: 1; resize: none; font-weight: 400; line-height: 1.4; }
+.table-paste textarea::placeholder { color: var(--ink-2); opacity: 1; }
+.table-paste .btn { align-self: end; }
+.table-sample { justify-self: start; margin: -6px 0 -4px -13px; }
+.table-wait { padding: 34px 12px; text-align: center; color: var(--ink-2); overflow-wrap: anywhere; }
+
+/* ---- second step: what was read */
+.table-check { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.table-check > * { flex: none; }
+.table-sums { --cols: 4; }
+.table-sums .cell { justify-content: flex-start; }
+.table-setup { grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); }
+.table-check[aria-busy='true'] .table-sums { opacity: .45; transition: opacity .1s .25s; }
+.table-notes { display: grid; gap: 6px; }
+.table-notes p { overflow-wrap: anywhere; }
+.table-link { padding: 0; border: 0; background: none; color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.table-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; margin-bottom: -4px; }
+.table-tools .seg { flex: 0 1 360px; min-width: 250px; }
+.table-back { margin-right: auto; }
+
+.table-box { overflow: auto; max-height: 62dvh; border: 1.5px solid var(--rule); border-radius: var(--r); container-type: inline-size; }
+.table-grid { width: max-content; min-width: 100%; border-spacing: 0; font-size: 14.5px; line-height: 1.25; }
+.table-grid th, .table-grid td { padding: 0 9px; border-bottom: 1px solid var(--rule-2); background: var(--paper); text-align: left; }
+.table-grid td { height: 34px; max-width: 250px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.table-grid td.n { font-size: 16px; text-align: right; }
+.table-grid td:not(.pin) + td, .table-grid th:not(.pin) + th { border-left: 1px solid var(--rule-2); }
+.table-grid tr:last-child > td { border-bottom: 0; }
+.table-grid thead th { position: sticky; top: 0; z-index: 2; padding-block: 6px; border-bottom: 1.5px solid var(--rule); vertical-align: bottom; font-size: 13.5px; font-weight: 600; }
+.table-grid .pin { position: sticky; z-index: 1; }
+.table-grid thead .pin { z-index: 3; }
+.table-grid .pick { left: 0; width: 38px; min-width: 38px; padding: 0 0 0 9px; }
+.table-grid .line { left: 38px; width: 52px; min-width: 52px; padding-inline: 4px 9px; text-align: right; color: var(--ink-2); border-right: 1px solid var(--rule-2); }
+.table-grid .pick .tick { gap: 0; }
+.line-name { display: none; }
+.table-grid .read { font-weight: 650; }
+.table-grid th.read { text-align: right; }
+.table-grid .read small { display: block; font-size: 12.5px; font-weight: 400; color: var(--ink-2); }
+.table-grid .qty { min-width: 64px; } .table-grid .size { min-width: 158px; } .table-grid .mass { min-width: 92px; }
+.table-grid .mass, .table-grid .why { border-right: 1.5px solid var(--rule); }
+.table-grid td.why { font-weight: 400; }
+.table-grid .idle { color: var(--ink-2); }
+
+/* A column's own heading, and below it what the program takes it for. */
+.table-title { display: block; max-width: 200px; margin-bottom: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 400; color: var(--ink-2); }
+.table-title b { font-family: var(--narrow); color: var(--ink); }
+.table-mean { display: flex; gap: 4px; }
+.table-mean select { flex: 1; width: 146px; min-height: 32px; padding: 0 20px 0 7px; border: 1.5px solid var(--rule); border-radius: var(--r); font-weight: 650; font-size: 14px; color: var(--accent); appearance: none; cursor: pointer; text-overflow: ellipsis; background: linear-gradient(45deg, transparent 50%, currentColor 50%) right 11px center / 5px 5px no-repeat, linear-gradient(-45deg, transparent 50%, currentColor 50%) right 6px center / 5px 5px no-repeat, var(--paper); }
+.table-mean select.unit { flex: none; width: 58px; }
+.table-mean option, .table-mean optgroup { background: var(--paper); color: var(--ink); }
+.idle .table-mean select { border-color: var(--rule-2); color: var(--ink-2); font-weight: 400; }
+
+.table-grid .look > td { background: var(--warn-soft); }
+.table-grid .bad > td { background: var(--error-soft); }
+.table-grid .none > td, .table-grid .off > td { background: var(--sheet); color: var(--ink-2); font-weight: 400; }
+/* Footers must not widen the columns of the goods. */
+.table-grid .none > td { max-width: 96px; }
+.table-grid .look:has(+ .remark) > td, .table-grid .bad:has(+ .remark) > td { border-bottom-color: transparent; }
+.table-grid .remark > td { height: auto; max-width: none; padding: 0 0 7px; white-space: normal; overflow: visible; }
+/* The remark stays in sight while the columns move past it. */
+.remark p { position: sticky; left: 0; display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 7px; width: max-content; max-width: min(100cqi, 900px); padding: 0 12px 0 11px; line-height: 1.35; }
+.remark.look svg { color: var(--warn); }
+.remark.bad svg { color: var(--error); }
+
+@media (min-width: 900px) {
+  /* The table gives way so that the whole sheet stays in sight. */
+  .table-check { max-height: max(560px, calc(100dvh - 200px)); }
+  .table-check > .table-box { flex: 0 1 auto; min-height: 250px; max-height: none; }
+  .table-check > .table-box.few { flex: none; min-height: 0; }
+  .table-grid .read { position: sticky; z-index: 1; }
+  .table-grid thead .read { z-index: 3; }
+  .table-grid .qty, .table-grid .why { left: 90px; } .table-grid .size { left: 154px; } .table-grid .mass { left: 312px; }
+}
+@media (max-width: 899px) {
+  .table-grid .line { width: 124px; min-width: 124px; max-width: 124px; }
+  .table-grid .line, .table-grid td.line { text-align: left; }
+  .line-name { display: block; overflow: hidden; text-overflow: ellipsis; font: 600 14px/1.25 var(--sans); color: var(--ink); }
+  .table-grid .none .line-name, .table-grid .off .line-name { font-weight: 400; color: inherit; }
+  .table-grid .size { min-width: 126px; }
+}
+@media (max-width: 640px) { .table-sums { --cols: 2; } }
+@media (max-width: 480px) { .table-back { width: var(--tap); padding: 0; gap: 0; font-size: 0; } }
+@media (pointer: coarse) {
+  .table-drag { display: none; }
+  .table-mean select { min-height: 44px; font-size: 16px; width: 164px; }
+  .table-mean select.unit { width: 66px; }
+  .table-link { padding-block: 10px; margin-block: -10px; }
+}

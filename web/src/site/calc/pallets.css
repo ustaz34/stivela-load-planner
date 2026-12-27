@@ -1,0 +1,9 @@
+/* The two calculators for pallets. */
+.pallet-none { display: grid; gap: 2px; padding: 9px 12px; border: 1.5px solid var(--rule); border-radius: var(--r); background: var(--accent-soft); font-size: 16px; line-height: 1.35; }
+.pallet-none b { font-size: 19px; }
+.floor { width: 100%; height: auto; background: var(--stage); border-radius: var(--r); display: block; }
+.floor-blocked { fill: var(--stage); stroke: #fff; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.pallet-plan { display: grid; gap: 5px; margin: 0; }
+.pallet-plan figcaption { font-size: 14px; line-height: 1.35; color: var(--ink-2); }
+.prose .pallet-pair { display: grid; gap: 18px; }
+.tool[aria-busy='true'] :is(.floor, .pallet-none) { opacity: .5; }

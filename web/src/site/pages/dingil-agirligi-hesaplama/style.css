@@ -1,0 +1,37 @@
+/* Axle loads: the loads to type, the drawing to drag them in, the table of the answer. */
+.dingil-one { display: grid; gap: 8px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.dingil-one legend { padding: 0 0 6px; font-weight: 700; }
+.dingil-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.dingil-over { color: var(--error) !important; }
+.dingil-table th small { font-size: 13.5px; }
+.dingil-table tr.bad > * { background: var(--error-soft); }
+.dingil-table .n { font-size: 17px; }
+.dingil-warn { padding: 9px 12px; background: var(--warn-soft); color: var(--warn); border-radius: var(--r); }
+.dingil-draw svg { touch-action: pan-y; user-select: none; }
+.dingil-chassis { fill: none; stroke: #fff; stroke-width: 3; vector-effect: non-scaling-stroke; }
+.dingil-wheel { fill: none; stroke: #fff; stroke-width: 3; vector-effect: non-scaling-stroke; }
+.dingil-wheel.over { fill: var(--error); }
+.dingil-load rect.dingil-grab { fill: transparent; stroke: none; }
+.dingil-load rect { fill: #b9c6f5; stroke: #101c4d; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.dingil-load text { fill: #101c4d; font: 800 900px var(--narrow); pointer-events: none; }
+.dingil-load.free { cursor: grab; touch-action: none; }
+.dingil-load.free:hover rect { fill: #d5ddfa; }
+.dingil-load:focus-visible { outline: none; }
+.dingil-load:focus-visible rect { stroke: var(--strap); stroke-width: 4; }
+.dingil-room { fill: none; stroke: #6fe0a0; stroke-width: 7; vector-effect: non-scaling-stroke; }
+.dingil-centre { fill: #fff; stroke: #fff; stroke-width: 1.5; stroke-dasharray: 5 4; vector-effect: non-scaling-stroke; }
+.tool .dingil-one .form.c3 { --cols: 3; }
+/* Values of a row stand on one line, also where one label needs two. */
+.dingil-one .form .field { display: flex; flex-direction: column; }
+.dingil-one .form .field input { margin-top: auto; }
+.dingil-state span { white-space: nowrap; }
+.figures .dingil-state { white-space: normal; }
+@media (pointer: coarse) {
+  .dingil-row .btn.small.icon { width: var(--tap); min-height: var(--tap); }
+  .tool-in > .btn.small { min-height: var(--tap); }
+}
+@media (max-width: 420px) {
+  .dingil-table :is(th, td) { padding: 6px 5px; }
+  .dingil-table tbody th { min-width: 0; }
+  .dingil-table .n { font-size: 15.5px; }
+}

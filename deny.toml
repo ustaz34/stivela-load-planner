@@ -1,0 +1,23 @@
+# What may be inside the binaries (cargo deny check). web/src/data/notices.json and
+# crates/loadplan-server/NOTICES.txt carry the texts; tools/notices/notices.mjs applies the same
+# list to the parts of the web app.
+[graph]
+targets = ["wasm32-unknown-unknown", "x86_64-unknown-linux-gnu", "aarch64-unknown-linux-gnu"]
+all-features = true
+
+[licenses]
+allow = ["MIT", "MIT-0", "0BSD", "ISC", "BSD-2-Clause", "BSD-3-Clause", "Zlib", "Unlicense", "CC0-1.0", "BSL-1.0", "Apache-2.0", "Unicode-3.0"]
+unused-allowed-license = "allow"
+private = { ignore = true }
+
+[bans]
+multiple-versions = "allow"
+wildcards = "deny"
+allow-wildcard-paths = true
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+
+[advisories]
+yanked = "deny"

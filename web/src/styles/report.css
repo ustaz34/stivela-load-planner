@@ -1,0 +1,39 @@
+.rep { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 26px; align-items: start; }
+.rep-form { display: grid; gap: 22px; min-width: 0; }
+.rep-form > section { display: grid; gap: 9px; }
+.rep h3 { font-size: 16px; font-weight: 750; line-height: 1.25; }
+.rep textarea { resize: none; field-sizing: content; max-height: 9lh; }
+/* Room for an address; the field grows with what is written. */
+.rep textarea[rows='3'] { min-height: calc(2lh + 7px); }
+.rep-date { position: relative; display: grid; min-width: 0; }
+.rep-date button { position: absolute; z-index: 2; top: 0; right: 0; min-height: var(--tap); padding: 0 10px; border: 0; background: none; color: var(--accent); font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.rep-parts { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0 18px; }
+.rep-logo { gap: 5px; }
+.rep-logo-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px; min-height: 40px; }
+/* The logo stands on white as it will on paper, in the dark theme too. */
+.rep-logo-row img { max-width: 190px; max-height: 54px; margin-right: auto; padding: 4px; background: #fff; }
+.rep-logo-row .quiet { margin-right: auto; font-size: 14.5px; }
+.rep-bad { color: var(--error); font-size: 14.5px; line-height: 1.35; }
+.rep-say { flex: 1 1 260px; align-self: center; font-size: 14px; line-height: 1.35; color: var(--ink-2); }
+.rep-say.rep-bad { color: var(--error); }
+
+.rep-view { position: sticky; top: 0; display: grid; gap: 10px; width: clamp(320px, calc((100dvh - 262px) / 1.4143), 600px); }
+.rep-frame { border: 1.5px solid var(--rule); background: #fff; }
+.rep-frame.large { overflow: auto; aspect-ratio: 210 / 297; overscroll-behavior: contain; }
+.rep-page { position: relative; cursor: zoom-in; }
+.large > .rep-page { cursor: zoom-out; }
+.rep-page canvas { display: block; width: 100%; height: 100%; }
+.rep-page p { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 12px; padding: 24px; text-align: center; color: #4a5688; cursor: default; }
+.rep-turn { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.rep-turn .n { min-width: 104px; text-align: center; font-size: 17px; }
+.rep-turn .rep-zoom { margin-left: 10px; }
+.rep-jump { display: none; }
+
+@media (max-width: 900px) {
+  .rep { grid-template-columns: minmax(0, 1fr); }
+  .rep-view { position: static; width: 100%; max-width: 600px; justify-self: center; scroll-margin-top: 18px; }
+  .rep-jump { display: inline-flex; }
+}
+/* On a phone long texts take the whole width, short ones stay in pairs. */
+@media (max-width: 560px) { .rep .field:has(textarea) { grid-column: 1 / -1; } }
+@media (max-width: 340px) { .rep-form .form { --cols: 1; } }

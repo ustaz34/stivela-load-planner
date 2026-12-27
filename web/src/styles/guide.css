@@ -1,0 +1,23 @@
+/* The user guide. */
+.guide { display: grid; grid-template-columns: 218px minmax(0, 1fr); gap: 28px; align-items: start; min-height: min(520px, 60dvh); }
+.guide > .field { display: none; }
+.guide nav { position: sticky; top: 0; display: grid; }
+.guide nav button { min-height: var(--tap); padding: 5px 10px; border: 0; border-radius: var(--r); background: none; color: var(--ink); font-size: 15px; line-height: 1.25; text-align: start; cursor: pointer; }
+.guide nav button:hover { background: var(--sheet); }
+.guide nav button[aria-current] { background: var(--accent); color: var(--on-accent); font-weight: 600; }
+.guide article { display: grid; gap: 14px; max-width: 66ch; font-size: 16.5px; line-height: 1.55; outline: 0; }
+.guide h3 { font-size: 24px; font-weight: 750; line-height: 1.2; text-wrap: balance; }
+.guide b { font-weight: 700; }
+.guide ol { display: grid; gap: 9px; margin: 0; padding: 0 0 0 24px; list-style: decimal; }
+.guide ol li { padding-left: 4px; }
+.guide dl { display: grid; gap: 14px; margin: 0; }
+.guide dt { font-weight: 700; }
+.guide dd { margin: 2px 0 0; }
+.guide .findings-line { font-size: 15.5px; }
+@media (max-width: 760px) {
+  .guide { grid-template-columns: minmax(0, 1fr); gap: 18px; min-height: 0; }
+  .guide nav { display: none; }
+  .guide > .field { display: block; }
+  .guide article { font-size: 16px; }
+  .guide h3 { font-size: 22px; }
+}

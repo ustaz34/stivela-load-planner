@@ -1,0 +1,43 @@
+# For web hosts with Apache or LiteSpeed (cPanel, Plesk). deploy/pack.mjs puts this file next
+# to index.html and writes the site's folder into ErrorDocument. The headers are the same as in
+# crates/loadplan-server/src/api.rs.
+AddDefaultCharset utf-8
+AddType application/wasm .wasm
+AddType font/woff2 .woff2
+AddType text/javascript .js
+ErrorDocument 404 /404.html
+
+# Everything goes over https. A proxy in front that takes the encryption off says so in
+# X-Forwarded-Proto. Certificates are proven below /.well-known/ over plain http.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteCond %{HTTP_HOST} !^(localhost|127\.|\[::1\])
+  RewriteCond %{REQUEST_URI} !/\.well-known/
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set Content-Security-Policy "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; img-src 'self' blob: data:; media-src blob:; style-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "no-referrer"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  Header always set Cross-Origin-Resource-Policy "same-origin"
+  Header always set Permissions-Policy "camera=(), geolocation=(), microphone=(), payment=(), usb=()"
+  Header always set Strict-Transport-Security "max-age=31536000" "expr=%{HTTPS} == 'on' || %{HTTP:X-Forwarded-Proto} == 'https'"
+  # Names below assets/ carry a hash of the content, so they never change. Without "always"
+  # this leaves out answers like 404.
+  Header set Cache-Control "no-cache"
+  Header set Cache-Control "public, max-age=31536000, immutable" "expr=%{REQUEST_URI} =~ m#/assets/#"
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json application/wasm font/ttf
+</IfModule>
+
+# Settings, and copies for other servers.
+<FilesMatch "^[._]|\.(br|gz)$">
+  Require all denied
+</FilesMatch>

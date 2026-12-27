@@ -1,0 +1,188 @@
+# Kaynaklar
+
+Programdaki sayıların ve yöntemlerin dayandığı belgeler. Bağlantılar 22–26 Aralık 2026'da açılıp okundu. Belgelerin hakları sahiplerinindir; burada yalnız adları ve adresleri durur.
+
+- Araç, konteyner ve palet ölçüleri, her değerin kaynağıyla: [araclar.json](araclar.json)
+- Ağırlık, boyut ve yükleme kuralları, maddeleriyle: [mevzuat.json](mevzuat.json)
+- Ölçüm problemlerinin yayımlanmış sonuçları: [akademik.md](akademik.md)
+
+EN 12195-1, EN 12642 ve öteki standartların tam metinleri ücretlidir ve satın alınmadı. Formüller resmî rehberlerden ve yayımcıların herkese açık sayfalarından geldi.
+
+## Yük bağlama
+
+- [EN 12195-1:2010, yayımcının herkese açık örnek sayfaları (s.1-13; SIST EN 12195-1:2011)](https://cdn.standards.iteh.ai/samples/32961/4592590bcf194f1a8ffa917a5db7d258/SIST-EN-12195-1-2011.pdf), CEN / SIST (iTeh sitesinde), 2010-11
+- [EN 12195-1:2010/AC:2014 düzeltmesi (tam metin, ücretsiz)](https://www.evs.ee/en/StandardDownload/DownloadPdf?productId=36510&language=EnglishLanguage), CEN (EVS sitesinde), 2014-03-05
+- [EN 12642:2016, yayımcının herkese açık örnek sayfaları (s.1-9; SIST EN 12642:2017)](https://cdn.standards.iteh.ai/samples/41549/81412f49bfa1447b8abb9a7c8d4ca578/SIST-EN-12642-2017.pdf), CEN / SIST (iTeh sitesinde), 2016-11
+- [EN 12640:2019, yayımcının herkese açık örnek sayfaları (s.1-7; SIST EN 12640:2020)](https://cdn.standards.iteh.ai/samples/65922/0dee0cc9ec78415eaa780558b2a20233/SIST-EN-12640-2020.pdf), CEN / SIST (iTeh sitesinde), 2019-12
+- [EN 12640:2019 katalog sayfası](https://standards.iteh.ai/catalog/standards/cen/8f5a3061-973d-4754-85b4-547710db78a2/en-12640-2019), iTeh / CEN, 2026-09-01 (son durum kaydı)
+- [EVS-EN 12195-1:2010 katalog sayfası](https://evs.ee/en/evs-en-12195-1-2010), EVS (Estonya standart kurumu), tarih yazmıyor
+- [EVS-EN 12642:2016 katalog sayfası](https://www.evs.ee/en/evs-en-12642-2016), EVS (Estonya standart kurumu), tarih yazmıyor
+- [EN 12195-1:2010 katalog sayfası](https://standards.iteh.ai/catalog/standards/cen/72067d57-b90c-4ca5-8bd0-f876e25e6a6e/en-12195-1-2010), iTeh / CEN, 2010-11-02 (yayım); 2022-01-11 gözden geçirmede teyit
+- [Cargo securing for road transport: 2014 European best practices guidelines](https://publications.europa.eu/resource/cellar/30c7c1dc-f26e-44af-bd4c-2434b43edd7e.0006.02/DOC_1), Avrupa Komisyonu, DG MOVE, 2014-05-08 (yayım 2015-02-11)
+- [International Guidelines on Safe Load Securing for Road Transport](https://www.iru.org/sites/default/files/2016-01/en-safe-load-securing-8th.pdf), IRU (MariTerm, TYA, HSA ile), 2014
+- [Formulas used in the Caring Cargo Calculator](https://sites.utu.fi/cargosecuring/wp-content/uploads/sites/1302/2019/04/Cargo-Calculator-Formulas_EN.pdf), Turku Üniversitesi (AB destekli CARING projesi), 2013-08-23
+- [Guide to the Caring Cargo Calculator](https://blogit.utu.fi/cargosecuring/wp-content/uploads/sites/326/2019/04/Cargo-Calculator-Guide_EN.pdf), Turku Üniversitesi, 2012-06-20
+- [CARING karayolu eğitim slaytları](https://blogit.utu.fi/cargosecuring/wp-content/uploads/sites/326/2019/04/Road-transport-slides_EN.pdf), Turku Üniversitesi, 2013
+- [DIN EN 12195-1:2021-01 sayfası (EN 12195-1:2010 + AC:2014)](https://www.din.de/en/getting-involved/standards-committees/textilnorm/publications/wdc-beuth:din21:330604735), DIN, tarih yazmıyor
+- [Ladungssicherung: Update für LaSi-Mittel (TÜV SÜD ilanı)](https://www.verkehrsrundschau.de/advertorials/artikel/ladungssicherung-update-fuer-lasi-mittel-3776097), VerkehrsRundschau / TÜV SÜD, 2026-03-05
+- [VDI 2700: Blatt 2.1, 11 und 16 aktualisiert und zwei Projekte](https://www.gefahrgut.de/themen/ladungssicherung/vdi-2700-blatt-2.1-11-und-16-aktualisiert-und-zwei-projekte), gefahrgut.de, 2026-06-15
+- [VDI 2700: neues Blatt 18 und bestätigte Blätter](https://www.gefahrgut.de/themen/ladungssicherung/vdi-2700-neues-blatt-18-und-bestaetigte-blaetter), gefahrgut.de, 2026-04-13
+- [Loading and securing cargo on/to vehicles: A Handbook for students (EN 12195-1:2010'a göre)](https://blogit.utu.fi/cargosecuring/wp-content/uploads/sites/326/2019/04/Student-Book_EN.pdf), TYA ve ortakları (AB Leonardo da Vinci projesi), Turku Üniversitesi sitesinde, tarih yazmıyor
+- [Different measures for load securing create barriers in international road freight transport (Archives of Transport System Telematics 4/2)](http://yadda.icm.edu.pl/baztech/download/import/contents/BSL7-0054-0011-httpwww_bg_utp_edu_plartarchives20of20transport20system20telematics2008-20112011-052010.pdf), Jagelčák ve Gnap, 2011-05
+- [Securing cargo for the road – the facts](https://www.tis-gdv.de/wp-content/uploads/tis_e/ls/ls_im_strassenverkehr_die_fakten/aufsatz_ladungssicherung_fakten.pdf), Hermann Kaps, GDV (Alman sigortacılar birliği) sitesinde, 2013-05-20
+- [CTU Kodu 2014 (IMO MSC.1/Circ.1497)](https://wwwcdn.imo.org/localresources/en/OurWork/Safety/Documents/1497.pdf), IMO/ILO/UNECE, 2014-12-16
+- [CTU Kodu bilgilendirici ekleri, hızlı bağlama rehberi (IMO MSC.1/Circ.1498)](https://wwwcdn.imo.org/localresources/en/OurWork/Safety/Documents/1498.pdf), IMO/ILO/UNECE, 2014-12-16
+- [CTU Kodu gözden geçirilmiş metin (ECE/TRANS/WP.24/2026/8)](https://documents.un.org/api/symbol/access?s=ECE/TRANS/WP.24/2026/8&l=en&t=pdf), UNECE (IMO/ILO/UNECE uzman grubu), 2026-06-23, yeniden basım 2026-10-12
+- [IMO approves revised CTU Code to strengthen cargo packing safety](https://safety4sea.com/imo-approves-revised-ctu-code-to-strengthen-cargo-packing-safety/), Safety4Sea, 2026-12-18
+- [Revised CTU Code adopted (Cargo Integrity Group açıklaması)](https://www.ajot.com/news/industry-group-welcomes-revised-cargo-packing-code), AJOT, 2026-12-17
+- [Load Securing 2025 Edition](https://douanes.public.lu/dam-assets/publications/brochures/arrimage-des-charges/load-securing-edition-2025.pdf), Lüksemburg Gümrük İdaresi (yol denetim makamı), 2025-10-21
+- [Direktif 2014/47/EU, Ek III](https://publications.europa.eu/resource/celex/32014L0047), Avrupa Parlamentosu ve Konsey, 2014-04-03
+- [Konsey belgesi 16950/26: araç muayenesi paketi, uzlaşma metni (2025/0097 COD)](https://data.consilium.europa.eu/doc/document/ST-16950-2026-INIT/en/pdf), AB Konseyi, 2026-12-10
+- [ADR ek A ve B değişiklikleri, 1 Ocak 2013 (ECE/TRANS/WP.15/213)](https://documents.un.org/api/symbol/access?s=ECE/TRANS/WP.15/213&l=en&t=pdf), UNECE, 2012-03-05
+- [ECE/TRANS/WP.15/213/Corr.1](https://documents.un.org/api/symbol/access?s=ECE/TRANS/WP.15/213/Corr.1&l=en&t=pdf), UNECE, 2012-05-30
+- [ADR değişiklikleri, 1 Ocak 2019 (ECE/TRANS/WP.15/240)](https://documents.un.org/api/symbol/access?s=ECE/TRANS/WP.15/240&l=en&t=pdf), UNECE, 2018-03-07
+- [ADR değişiklikleri, 1 Ocak 2027 (ECE/TRANS/WP.15/274)](https://documents.un.org/api/symbol/access?s=ECE/TRANS/WP.15/274&l=en&t=pdf), UNECE, 2026-02-24
+- [Trafik güvenliğinin artırılmasına yönelik kanuni düzenleme (Resmî Gazete 27 Şubat 2026)](https://www.trafik.gov.tr/trafik-guvenliginin-artirilmasina-yonelik-kanuni-duzenleme-tbmm-genel-kurulunda-kabul-edilerek-resmi-gazetede-yayimlandi), Emniyet Genel Müdürlüğü Trafik Başkanlığı, 2026-02-27
+- [Tehlikeli Maddelerin Karayoluyla Taşınması Hakkında Yönetmelik](https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.39586.pdf), Mevzuat Bilgi Sistemi, yürürlükteki metin
+- [Tehlikeli Madde Güvenlik Danışmanlığı ve Tehlikeli Mal Taşımacılığı Sürücü Eğitimi Yönetmeliği](https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.39616.pdf), Mevzuat Bilgi Sistemi, yürürlükteki metin
+- [Tehlikeli Yüklerin Denizyoluyla Taşınması ve Yükleme Emniyeti Hakkında Yönetmelik (Resmî Gazete 31659)](https://www.resmigazete.gov.tr/eskiler/2021/11/20211114-3.htm), Ulaştırma ve Altyapı Bakanlığı, 2021-11-14; son değişiklik 2025-09-24
+- [Aynı yönetmelikte değişiklik (Resmî Gazete 33027)](https://www.resmigazete.gov.tr/eskiler/2025/09/20250924-3.htm), Ulaştırma ve Altyapı Bakanlığı, 2025-09-24
+- [IMDG Kod Eğitim Seminerlerine İlişkin Yönerge](https://uhdgm.uab.gov.tr/uploads/pages/yonergeler/egitim-yonergesi.pdf), Ulaştırma ve Altyapı Bakanlığı, UHDGM, 2019-07-26
+- [Taşmalı yükün sağlamlaştırma (lashing) kıstasları](https://www.hapag-lloyd.com/content/dam/website/downloads/pdf/HAPAG-LLOYD_TASMALI_KONTEYNER_LASHING_KISTASLARI_revised_01_10.pdf), Hapag-Lloyd Türkiye, 2025-10-01 (dosya tarihi)
+- [EN 12642:2016 katalog sayfası (kapsam ve deney kuvvetleri özeti)](https://standards.iteh.ai/catalog/standards/cen/cfb5d8a8-67c0-46fc-8b51-be9163596d6c/en-12642-2016), iTeh / CEN, 2016-11 (yayım); 2024-10-29 gözden geçirmede teyit
+- [Ladungssicherung über den Aufbau-Formschluss auf Straßenfahrzeugen unter Berücksichtigung der DIN EN 12642](https://www.klsk.de/wp-content/uploads/2025/01/00_Code_XL_Lasi_ueber_Aufbauformschluss.pdf), KLSK e.V. (Alman yük güvenliği uzmanları birliği), 2010-04
+- [Ladungssicherung für den Bereich Druck und Papierverarbeitung (BG ETEM broşür 226)](https://www.komnet.nrw.de/KomNet/files/32643/requ/BGETEM_Ladungssicherung.pdf), BG ETEM (Alman iş kazası sigortası), 2011-03
+- [VDI 2700 Blatt 16 sunumu](https://www.logicline.eu/blog/wp-content/uploads/2021/09/VDI-2700-Blatt-16_V0113.pdf), ÖAMTC Fahrerakademie, 2012-01
+- [Niederzurren berechnen: Formel, STF und Zurrkraft](https://www.dolezych.de/ratgeber/niederzurren/), Dolezych (kayış üreticisi), tarih yazmıyor
+- [Yük emniyeti (Türkçe sürücü eğitim broşürü)](https://www.svg.de/fileadmin/user_upload/Dateisammlung-Allgemein/PDF/Weiterbildung/Ladungssicherung/SVG_Ladungssicherung_3_A5_Tn_2020_TR.pdf), SVG (Alman nakliyeciler birliği), 2020
+- [Spanzet çeşitleri](https://tudahalat.com/spanzetler), Tuda Çelik Halat (Türk satıcı), tarih yazmıyor
+- [50 mm polyester spanzet, 125 gram](https://www.asilhalat.com/50mm-polyester-spanzet-buyuk-boy-125-gram/), Asil Halat (Türk satıcı), tarih yazmıyor
+- [ABS ratchet lashing strap 2,500/50 with STF 350](https://www.spanset.com/uk-en/products/abs-ratchet-lashing-strap-250050-with-stf-350-29793), SpanSet, tarih yazmıyor
+- [CarFix ve TruckFix broşürü (Türkçe)](https://spanset.com/uploads/cms-files/de/carfix-broschure-2024-turkish-online.pdf), SpanSet, 2024
+- [Yaletex Zurrgurte katalog sayfaları 572-573](https://www.hebetechnik.at/katalog/Zurrsysteme/Zurrgurte.pdf), Columbus McKinnon Avusturya, tarih yazmıyor
+- [System 50 force Stf 400 daN / LC 5000 daN](https://www.rema.eu/en_GB/download/productpage/321652?uom=metric), REMA, tarih yazmıyor
+- [PowerLash zincir 8-8, 2 parçalı (föy)](https://www.dolezych.de/downloads/download/f0c6d32ed7c150e8ca44e1602496d020), Dolezych, 2024-05
+- [PowerLash zincir 10-8, 1 parçalı (föy)](https://www.dolezych.de/en/downloads/download/60b7409253378744d4555f47acb2d50a), Dolezych, 2024-05
+- [DoRa zincir, LC 10.000 daN](https://www.dolezych.de/en/lashing-chain-dora-1-parted-lc-10-000-dan/13-19401001-003000-001), Dolezych, tarih yazmıyor
+- [TLB Load binders (Grade 10 zincir)](https://www.certex.de/en_GB/download/productpage/407307), Certex, 2026-12
+- [EN 12195-1:2003, yayımcının herkese açık örnek sayfaları (s.1-10; SIST EN 12195-1:2004)](https://cdn.standards.iteh.ai/samples/7412/2ab281d325ff4e91a2b09dc253ce40ef/SIST-EN-12195-1-2004.pdf), CEN / SIST (iTeh sitesinde), 2003-12
+- [prEN 12195-1 taslağı (2008) katalog sayfası, metinden uzun alıntılarla](https://standards.iteh.ai/catalog/standards/cen/1197d7fb-e543-4a61-bd5d-f975fd3931ee/pren-12195-1), CEN (iTeh sitesinde), 2008; iptal kararı 2009-03-05
+- [HEB çelik profil kesit değerleri (HE180B sayfası)](https://www.staticstools.eu/en/profile-heb/HE180B/mm/show), staticstools.eu, tarih yazmıyor
+
+## Koli ve palet dayanımı, koli ölçüleri, işaretler
+
+- [Hill-Rom sembol sözlüğü, Sürüm J](https://www.hillrom.com/content/dam/hillrom-aem/us/en/sap-documents/LIT/80022/80022945LITPDF.pdf), Ekim 2025
+- [Snap-on CS19.0.1 ambalaj sembolleri](https://www.snapon.com/Snap-on-Files/Suppliers/Packaging-and-Labeling-Guidelines/StandardSymbolsforPackageHandling.pdf), tarihsiz
+- [FEFCO kodu (kutu tasarım listesi)](https://www.fefco.org/sites/default/files/documents/FEFCO_Codes_of_Designs.pdf), PDF 28 Ekim 2014
+- [Timur Ambalaj, ihracat kolisi nedir](http://www.timurambalaj.com/haber/Ihracat-Kolisi-Nedir-), tarihsiz
+- [KATAG sevkiyat ve ambalaj kuralları (Alman tekstil alım birliği)](https://katag.net/wp-content/uploads/2026/07/Versand_und_Verpackungsvorschriften_KATAG_Englisch-3.pdf), 1 Temmuz 2026
+- [Foot Locker Avrupa koli kuralları](https://www.footlocker-inc.com/content/dam/flincfoundation/footlockerinc_documents/vms/europe/2022/Section%2006.%20-%20Carton%20Packaging,%20packaging%20and%20Shipping%20requirements.pdf), 2022
+- [Bosch Supplier Logistics Manual v5.0 (önceki sürüm)](https://assets.bosch.com/media/global/bosch_group/purchasing_and_logistics/information_for_business_partners/downloads/logistics_docs/supplier-manual-previous-version.pdf), Temmuz 2019
+- [Adore Mobilya ihracat kataloğu](https://www.pakaitalia.it/wp-content/uploads/2019/09/adore-2019.pdf), 2019
+- [TT Club, revised CTU Code](https://www.ttclub.com/news-and-resources/news/article/industry-group-welcomes-revised-cargo-packing-code/), 17 Aralık 2026
+- [SAFETY4SEA, IMO approves revised CTU Code](https://safety4sea.com/imo-approves-revised-ctu-code-to-strengthen-cargo-packing-safety/), Aralık 2026
+- [Arzum İhracat Kataloğu 2020-1, yükleme tablosu s. 87–88](https://www.arzum.com.tr/Data/EditorFiles/katalog/Arzum%20Ihracat%20Katalogu%202020-1%20LoRes.pdf), 2020
+- [VDW (Alman oluklu mukavva birliği), Von der McKee-Formel zum BCT-Wert](https://wellpappen-industrie.de/wp-content/uploads/2023/02/Papierkommission_informiert-Von_der_McKee-Formel_zum_BCT-Wert.pdf), Ekim 2020
+- [Georgia Tech / IPST (Roman Popil), Predicting Box Compression Strength](https://research.gatech.edu/sites/default/files/rbi/pdfs/Predicting%20Box%20Compression%20Strength_3.pdf), tarihsiz sunum
+- [Urbanik ve Frank, Wood and Fiber Science 38(3), 2006 (USDA Forest Products Laboratory)](https://wfs.swst.org/index.php/wfs/article/download/437/437), 2006
+- [Georgia Tech, Box Compression for Copy Paper Boxes (2020 baskısı)](https://research.gatech.edu/sites/default/files/rbi/pdfs/The%20Box%20Compression%20for%20Copy%20Paper%20Boxes%20-%20edited%202020.pdf), 2020
+- [Dunapack Dentaş çalışması, SETSCI ISAS 2019](https://www.set-science.com/manage/uploads/ISAS2019-FDAS_0040/SETSCI_ISAS2019-FDAS_0040_0023.pdf), 2019
+- [PackCalc, Methods](https://packcalc.com/resources/methods), 10 Eylül 2026
+- [Journal of Materials Science 58, 2023](https://link.springer.com/article/10.1007/s10853-023-08941-2), 2023
+- [WK-10 (Alman mukavva üreticilerinin kalite kataloğu)](https://www.wk-10.de/), 2026 (sayfa okundu)
+- [Lechpack, Wellenarten](https://www.lechpack.de/wissen/wellenarten-wellpappe), Ekim 2026
+- [VDW Sortentabelle 2021 (DIN 55468-1:2021 ile uyumlu)](https://www.wellpappe-wissen.de/data/downloads/vdw_sortentabelle_2021_1_1.pdf), 2021
+- [KutuDeposu, oluklu mukavva dalga tipleri](https://www.kutudeposu.com/oluklu-mukavva-dalga-tipleri-cesitleri/), 2 Eylül 2026
+- [FBA sitesindeki Walmart oluklu mukavva şartnamesi (NMFC Item 222 tablosu)](https://www.fibrebox.org/assets/2025/09/Walmart_Corrugated-Board_Specifications_Automation_Packaging_Standards.pdf), 2024
+- [Axis Corrugated, FBA çarpan tablosu](https://www.accbox.com/blog/is-your-corrugated-stored-correctly/), 25 Mayıs 2021
+- [TAPPI Journal 20(11):673, 2021](https://imisrise.tappi.org//download.aspx?key=21NOV673), Kasım 2021
+- [Georgia Tech, Effects of moisture content on box compression strength](https://research.gatech.edu/sites/default/files/2021-06/effects-of-moisture-content-on-box-compression-strength.pdf), 2021
+- [BFSV araştırma raporu (oluklu mukavva)](https://bfsv.de/wp-content/uploads/2023/05/wellpappe-schlussbericht-FKZ-01FS10018.pdf), 29 Ocak 2014
+- [VDA 4525 v1.0 (Almanca)](https://www.vda.de/dam/jcr:c34cfb08-1a86-4ce6-845d-30236361bbf2/1257766008_de_950112656.pdf), Kasım 2009
+- [Virginia Tech / FBA, Pallet Overhang Phase 1](https://www.fibrebox.org/assets/2025/07/Pallet_Overhang_Phase_1.pdf), PDF yolu 2025
+- [Fibre Box Association, The Tech Box](https://www.fibrebox.org/news/the-tech-box-july-2021), Temmuz 2021
+- [Fibre Box Association, The Tech Box](https://www.fibrebox.org/news/the-tech-box-may-2022), Mayıs 2022
+- [Lechpack, Stapelrechner](https://www.lechpack.de/wissen/stapelrechner), Ekim 2026
+- [VDA 4525 ekleri A1–A4](https://www.vda.de/dam/jcr:1c8e9162-84fc-4ac6-bfcc-4ab6fa485f29/1269443048_en_2078209588.pdf), 24 Mart 2010
+- [Boxcomp yardım sayfası](http://pkgsolutions.co.uk/boxcomp/bcHelp/Compression.html), tarihsiz
+- [GDV/BFSV sunumu (Rast)](https://www.tis-gdv.de/wp-content/uploads/tis/tagungen/svt/svt20/07_Rast_BFSV.pdf), 2020
+- [industrie-fachwissen.de, Wellpappkarton auswählen: ECT, BCT](https://industrie-fachwissen.de/verpackung/wellpappkarton-auswaehlen-ect-bct), 20 Temmuz 2026
+- [VantaPack, Box stacking strength](https://vantapack.com/blog/box-stacking-strength/), 2026 (sayfa okundu)
+- [loadoptimizer.ai (rakip ürün), Box compression strength](https://www.loadoptimizer.ai/blog/box-compression-strength/), 2026 (sayfa okundu)
+- [ISO 780:1997 örnek sayfaları](https://cdn.standards.iteh.ai/samples/20323/4d661306b20b40b69003ce325eca0f29/ISO-780-1997.pdf), 1997
+- [Dräxlmaier standart kaplar özeti](https://www.draexlmaier.com/fileadmin/Supplier_Portal_New/Documents/SLC/Logistic/EN/Container/Summary_Standard_Containers_English.pdf), 3 Aralık 2014
+- [Goccia d'Oro zeytinyağı paketleme listesi (İtalya)](https://www.ice.it/it/area-clienti/repository/vetrine/10776/1596019350.8409.pdf), 2020
+- [MC Sarıkaya Gıda, orange](https://mcsarikayagida.com/en/products/orange/), 2026 (sayfa okundu)
+- [MC Sarıkaya Gıda, mandarin](https://mcsarikayagida.com/en/products/mandarin/), 2026 (sayfa okundu)
+- [MC Sarıkaya Gıda, pomegranate](https://mcsarikayagida.com/en/products/pomegranate/), 2026 (sayfa okundu)
+- [MC Sarıkaya Gıda, tomato](https://mcsarikayagida.com/en/products/tomato/), 2026 (sayfa okundu)
+- [ISO 3394:1984 (2. baskı) örnek sayfaları](https://cdn.standards.iteh.ai/samples/8694/ccd0b63545b84a54aa1d5bd9ebfbac72/ISO-3394-1984.pdf), 1984; güncel baskı 2012
+- [QVC İtalya tedarikçi kılavuzu](https://corporate.qvc.it/wp-content/uploads/2023/04/qvcITY_vendor-apparelBags-accessories3-0_en_nov2022.pdf), Kasım 2022
+- [Erguva, BC dopel ihracat kolisi](https://www.erguva.com/urun/bc-dopel-ihracat-kolisi-60-40-40-cm), 2026 (sayfa okundu)
+- [Tedarikler, 60×40×40 çift oluklu koli](https://www.tedarikler.com/urun/60-x-40-x-40-cift-oluklu-koli-ihracat-kolisi), 2026 (sayfa okundu)
+- [mensteeworks, T-shirt export carton guide](https://mensteeworks.com/blog/t-shirt-export-carton-cbm-weight-guide), 2026 (sayfa okundu)
+- [Hatipoğlu Tarım, mandalina ihracat rehberi](https://www.hatipoglutarim.com/mandarin-supplier-from-turkey-import-guide/), 2026 (sayfa okundu)
+- [MC Sarıkaya Gıda, lemon](https://mcsarikayagida.com/en/products/lemon/), 2026 (sayfa okundu)
+- [TARİŞ zeytinyağı kataloğu 2023](https://www.tariszeytin.com.tr/Data/EditorFiles/katalog/TAR%C4%B0S_KATALOG_ZEYTINYAGLARI_EN_2023%5B1%5D.pdf), 2023
+- [İkram Zeytin kataloğu V21](https://ikramzeytin.com.tr/download/ikram_Catalog_V21.pdf), 2021
+- [Beko UK, CFG4582 kombi buzdolabı](https://www.beko.co.uk/appliances/refrigerators/fridge-freezers/product/frost-free-combi-fridge-freezer-cfg4582-black-silver-white), 2026 (sayfa okundu)
+- [Beko UK, WM84145 çamaşır makinesi](https://www.beko.co.uk/appliances/laundry/washing-machines/product/8kg-1400rpm-washing-machine-wm84145-white), 2026 (sayfa okundu)
+- [Beko UK, BDFN15430 bulaşık makinesi](https://www.beko.co.uk/appliances/dishwashers/full-size/product/60cm-dishwasher-quick-programmes-bdfn15430-graphite-stainless-steel-white), 2026 (sayfa okundu)
+- [Beko UK, DTLP81141 kurutma makinesi](https://www.beko.co.uk/appliances/laundry/tumble-dryers/product/8kg-tumble-dryer-dtlp81141-white), 2026 (sayfa okundu)
+- [Beko UK, BBIM10400 ankastre fırın](https://www.beko.co.uk/appliances/integrated-appliances/ovens/product/60cm-single-multi-function-oven-aeroperfect-bbim10400-black), 2026 (sayfa okundu)
+- [Beko UK, MWB3010EX mikrodalga](https://www.beko.co.uk/appliances/integrated-appliances/microwaves/product/mwb3010ex-stainless-steel), 2026 (sayfa okundu)
+- [Beko UK, HIAG64325S gazlı ocak](https://beko.co.uk/60cm-gas-hob-hiag64325s-stainless-steel), 2026 (sayfa okundu)
+- [Yurtbay Seramik kataloğu 2021, s. 57](https://www.yurtbayseramik.com/assets/images/katalog/YurtbaySeramik2021/57/), 2021
+- [İzmir Seramik, ÇEŞME 60×60](https://izmirseramik.com.tr/urunlerdetay.php?id=59), 2026 (sayfa okundu)
+- [VitrA asma klozet teknik sayfası](https://www.heatandplumb.com/media/vitra/datasheets/file-519008.pdf), tarihsiz
+- [IKEA İngiltere, BILLY 002.638.50](https://www.ikea.com/gb/en/p/billy-bookcase-white-00263850/), 2026 (sayfa okundu)
+- [IKEA Türkiye, BILLY 002.638.50](https://www.ikea.com.tr/urun/billy-kitaplik-beyaz-00263850), 2026 (sayfa okundu)
+- [DSV, 40' yüksek küp konteyner](https://www.dsv.com/en-us/our-solutions/modes-of-transport/sea-freight/shipping-container-dimensions/high-cube-dry-container), 2026 (sayfa okundu)
+- [Hatipoğlu Tarım, ihracatta kasa ölçüleri](https://www.hatipoglutarim.com/packaging-and-case-sizes-in-export/), 20 Ağustos 2026
+- [Schmitz Cargobull S.CS UNIVERSAL](https://www.cargobull.com/use/general-cargo/s-cs-universal), 2026 (sayfa okundu)
+- [CTU Code hızlı rehber ve kontrol listesi (Cargo Integrity Group)](https://assets.ippc.int/static/media/files/publication/en/2022/01/CIGCTU_Code__a_quick_guide_Sep_2020.pdf), Eylül 2020
+- [CTU Code 2014 (MSC.1/Circ.1497, Hong Kong Marine Department kopyası)](https://www.mardep.gov.hk/en/msnote/pdf/msin1669anx1.pdf), 2014
+- [Schmitz Cargobull S.KO COOL bilgi sayfası](https://www.cargobull.com/-/media/project/scb-sites/scb-global-site/media-center-en/brief-information-sko-cool-smart-executive-plus.pdf), tarihsiz
+- [EPAL Euro palet](https://www.epal-pallets.org/eu-en/load-carriers/epal-euro-pallet), 2026 (sayfa okundu)
+- [IEC/ISO sembol veritabanı broşürü](http://www.normservis.cz/download/view/iec/info_iec60417iso7000_DB.pdf), 2018
+- [STERIS SCS-145 çok dilli sembol sözlüğü](https://www.steris.com/-/media/documents/pdfs/scs-145-exhibit-a-symbol-glossary.pdf), Mart 2024
+- [Abbott çok dilli sembol sözlüğü ARTMT600038607B](https://manuals.eifu.abbott/content/dam/av/manuals-eifu/glossary/ARTMT600038607B%201.PDF), Mayıs 2019
+- [MEGEP Ürün Depolama ders modülü (MEB), §4.5](https://megep.meb.gov.tr/mte_program_modul/moduller_pdf/%C3%9Cr%C3%BCn%20Depolama.pdf), PDF 19 Nisan 2017
+- [muayene.com, TSE ambalaj standartları listesi](https://www.muayene.com/standartlar/ambalajlama-ve-dagitim-standartlari), 2026 (sayfa okundu)
+- [ISO 780:2015 örnek sayfaları](https://cdn.standards.iteh.ai/samples/59933/c2869e00e9fc44f798fa6d23b7390de2/ISO-780-2015.pdf), 2015
+- [kartoniki.eu, ISO 780 işaretleri](https://kartoniki.eu/handling-marks-cartons-iso-780-symbols-meaning-placement/), 2026 (sayfa okundu)
+- [Drive Medical sembol sözlüğü](https://www.drivemedical.com/symbols-glossary), 2026 (sayfa okundu)
+- [BG ETEM 226 DP broşürü](https://www.berufskraftfahrer-online.de/images/ladungssicherung/pdf/226_DP.pdf), Kasım 2016
+- [AB kara yolu yük bağlama rehberi 2014](https://www.poferrymasters.com/hubfs/Haulier%20info/Load%20Restraint%20Guidelines/European%20Best%20Practice%20Guidelines%20for%20Cargo%20securing%20for%20road%20transport.pdf?hsLang=en), 8 Mayıs 2014
+- [EC yük bağlama rehberi 2007](https://www.uirr.com/sites/default/files/documents/cargo_securing_guidelines_en.pdf), 2007
+- [ECTA/Cefic, Safe loading and unloading of road freight vehicles](https://www.ecta.com/wp-content/uploads/2021/03/BEST-PRACTICE-GUIDELINES-FOR-SAFE-LOADING-AND-UNLOADING-OF-ROAD-FREIGHT-VEHICLES-.pdf), Aralık 2013
+- [GDV TIS, portakal](https://www.tis-gdv.de/tis_e/ware/obst/orangen/orangen-htm/), 2026 (sayfa okundu)
+- [GDV Container Handbook, 5.1](https://www.containerhandbuch.de/chb_e/stra/stra_05_01_00.html), 2026 (sayfa okundu)
+- [TT Club, claims should teach us correct packing](https://www.ttclub.com/news-and-resources/news/article/tt-talk-claims-should-teach-us-correct-packing-stowage-securing-of-containerised-cargo/), 25 Ekim 2011
+- [GDV TIS, beyaz eşya taşıma bilgisi](https://www.tis-gdv.de/tis_e/ware/maschinen/haushalt/haushaltsgeraete.htm/), 2026 (sayfa okundu)
+- [TT Club, cargo packing malpractice](https://ttclub.com/news-and-resources/news/article/tt-talk-addressing-cargo-packing-malpractice), 6 Ekim 2020
+- [Resmî Gazete 31659, Tehlikeli Yüklerin Denizyoluyla Taşınması ve Yükleme Emniyeti Hakkında Yönetmelik](https://www.resmigazete.gov.tr/eskiler/2021/11/20211114-3.htm), 14 Kasım 2021
+- [Kolispak, FEFCO 0201 koli ölçüsü rehberi](https://www.kolispak.com/2026/08/20/fefco-0201-koli-olcusu-nasil-belirlenir-urun-palet-ve-sevkiyat-icin-teknik-rehber/), 20 Ağustos 2026
+
+## Yerleştirme yöntemleri
+
+- [Araya, "Beam search with pool-based repair for the single container loading problem — code and data"](https://doi.org/10.5281/zenodo.24161782)
+- [Guesser, dissertation, UNICAMP, 2025; article by Guesser, de Queiroz and Miyazawa, "A tree search-based heuristic for the three-dimensional single container loading problem", EJOR 333(2):337–348](https://zenodo.org/records/19247237)
+- [Araya, Metasolver (public repository)](https://github.com/rilianx/Metasolver)
+- [Guerrero and Núñez (supervisor Araya), thesis, Pontificia Universidad Católica de Valparaíso](http://opac.pucv.cl/pucv_txt/txt-4500/UCD4995_01.pdf)
+- [Fanslau and Bortfeldt, "A tree search algorithm for solving the container loading problem", preprint 426, FernUniversität Hagen (later INFORMS Journal on Computing 22(2), 2010)](https://www.fernuni-hagen.de/wirtschaftswissenschaft/forschung/download/beitraege/db426.pdf)
+- [Liu, Smith-Miles, Wauters and Costa, Computers & Operations Research 182, 107111](https://lirias.kuleuven.be/retrieve/eac257a3-7bff-47c0-8ab5-557899d88eca)
+- [António G. Ramos, PhD thesis, University of Porto](https://repositorio-aberto.up.pt/handle/10216/79464)
+- [Gonçalves and Resende, "A parallel multi-population biased random-key genetic algorithm for a container loading problem", preprint](https://optimization-online.org/wp-content/uploads/2010/07/2688.pdf)
+- [Saraiva and others, Algorithms 12(4), 67](https://www.mdpi.com/1999-4893/12/4/67)
+- [Kurpel, Schenekemberg, Scarpin, Pécora and Coelho, CIRRELT-2018-26 (later EJOR 284(1):87–107, 2020)](https://www.cirrelt.ca/documentstravail/cirrelt-2018-26.pdf)
+- [Jidong Ren, PhD thesis, Kyoto University](https://repository.kulib.kyoto-u.ac.jp/server/api/core/bitstreams/f7bd328d-7e98-45f7-a563-b29fd6403d7f/content)
+- [Bortfeldt and Wäscher, "Container loading problems – a state-of-the-art review", FEMM Working Paper 7/2012](https://journals.ub.ovgu.de/index.php/FEMM-WPS/article/download/331/325)
+- [Vega 3D v14.0, vendor report](https://doi.org/10.5281/zenodo.25452991)
+- [Araya, Moyano and Sanchez, "A beam search algorithm for the biobjective container loading problem", EJOR 286(2):417–431 (abstract)](https://ideas.repec.org/a/eee/ejores/v286y2020i2p417-431.html)
+- [Zhu and Lim, "A new iterative-doubling Greedy–Lookahead algorithm for the single container loading problem", EJOR 222(3):408–417 (abstract)](https://ideas.repec.org/a/eee/ejores/v222y2012i3p408-417.html)
+- [Zhu, Huang and Lim, "A prototype column generation strategy for the multiple container loading problem", EJOR 223(1):27–39 (abstract)](https://ideas.repec.org/a/eee/ejores/v223y2012i1p27-39.html)
+- [Wei, Zhu and Lim, "A goal-driven prototype column generation strategy for the multiple container loading cost minimization problem", EJOR 241(1):39–49 (abstract)](https://ideas.repec.org/a/eee/ejores/v241y2015i1p39-49.html)
+- [Rust standard library, `f64::powf`](https://doc.rust-lang.org/std/primitive.f64.html#method.powf)
+- [MDN Web Docs, pages `Math` and `SharedArrayBuffer`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math)
+- [V8 project, "Fast, parallel applications with WebAssembly SIMD"](https://v8.dev/features/simd)

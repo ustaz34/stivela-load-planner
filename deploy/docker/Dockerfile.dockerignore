@@ -1,0 +1,16 @@
+# Only what the build needs goes to Docker.
+*
+!Cargo.toml
+!Cargo.lock
+!.cargo
+!crates
+# A member of the workspace: cargo looks for it even when it builds something else.
+!bench/speed
+!web
+!deploy/pack.mjs
+!deploy/cloudflare
+!deploy/apache
+**/node_modules
+**/dist
+web/src/engine/pkg
+crates/*/target

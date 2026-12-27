@@ -1,0 +1,24 @@
+[package]
+name = "loadplan-wasm"
+description = "Browser bindings for the loading engine"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+# The page loads two modules: the planner first, everything else once there is a plan. See
+# web/build-engine.sh.
+[features]
+default = ["plan", "tools"]
+plan = []
+tools = []
+
+[dependencies]
+loadplan-core = { path = "../loadplan-core" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+wasm-bindgen = "=0.2.130"

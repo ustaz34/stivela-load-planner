@@ -1,0 +1,21 @@
+{
+  "vehicle": "semi-tente-136",
+  "name": { "tr": "Örnek sevkiyat", "en": "Sample shipment", "de": "Beispielsendung" },
+  "papers": {
+    "no": { "tr": "ÖRNEK-1", "en": "SAMPLE-1", "de": "MUSTER-1" },
+    "sender": { "tr": "Firmanızın adı", "en": "Your company name", "de": "Name Ihrer Firma" }
+  },
+  "securing": { "walls": "xl", "bar": 4000 },
+  "stops": [
+    { "tr": "Münih", "en": "Munich", "de": "München" },
+    { "tr": "Nürnberg", "en": "Nuremberg", "de": "Nürnberg" },
+    { "tr": "Frankfurt", "en": "Frankfurt", "de": "Frankfurt" }
+  ],
+  "items": [
+    { "name": { "tr": "Deterjan, paletli", "en": "Detergent on pallets", "de": "Waschmittel auf Paletten" }, "kind": "pallet", "size": [1200, 800, 2000], "weight": 640, "qty": 12, "stop": 2, "topLoad": 0, "floorOnly": true },
+    { "name": { "tr": "Konserve, paletli", "en": "Canned food on pallets", "de": "Konserven auf Paletten" }, "kind": "pallet", "size": [1200, 800, 1700], "weight": 600, "qty": 8, "stop": 1, "topLoad": 0, "floorOnly": true },
+    { "name": { "tr": "Temizlik malzemesi", "en": "Cleaning supplies", "de": "Reinigungsmittel" }, "kind": "carton", "size": [600, 400, 400], "weight": 11, "qty": 100, "stop": 1, "topLoad": null },
+    { "name": { "tr": "Ev tekstili", "en": "Home textiles", "de": "Heimtextilien" }, "kind": "carton", "size": [600, 400, 400], "weight": 14, "qty": 100, "stop": 0, "topLoad": null },
+    { "name": { "tr": "Küçük ev aletleri, paletli", "en": "Small appliances on pallets", "de": "Elektrokleingeräte auf Paletten" }, "kind": "pallet", "size": [1200, 800, 2000], "weight": 250, "qty": 4, "stop": 0, "topLoad": 0, "floorOnly": true }
+  ]
+}

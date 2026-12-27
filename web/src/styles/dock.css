@@ -1,0 +1,378 @@
+/* The loading dock: read in bright sun at arm's length, used with gloves. Large type, strong
+   lines, nothing smaller than 48 px to tap. */
+/* It fits itself to its own size, not to the window's: the opening page shows it in the frame
+   of a phone. */
+.dock { container: dock / size; position: fixed; inset: 0; z-index: 70; height: 100dvh; background: var(--paper); color: var(--ink); font-size: 17px; line-height: 1.3; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); overflow: hidden; -webkit-tap-highlight-color: transparent; }
+.dock:focus { outline: 0; }
+.dock h1 { font-size: 24px; font-weight: 780; line-height: 1.15; overflow-wrap: anywhere; }
+.dock h2 { font-size: 19px; font-weight: 750; line-height: 1.2; }
+.dock .hint { font-size: 15px; }
+/* A Latin name in an Arabic line stays with what it belongs to. */
+.dock[dir='rtl'] bdi { text-align: right; }
+
+/* ---- buttons */
+.dock-tap { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-width: 52px; min-height: 52px; padding: 4px 14px; border: 2px solid var(--rule); border-radius: var(--r); background: var(--paper); color: var(--accent); font-size: 17px; font-weight: 700; line-height: 1.15; text-align: center; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.dock-tap svg { flex: none; }
+.dock-tap span { min-width: 0; }
+.dock-tap:active, .dock-tap[aria-pressed='true'] { background: var(--accent-soft); }
+.dock-tap[aria-pressed='true'] { box-shadow: inset 0 0 0 2px var(--rule); }
+.dock-tap[disabled] { color: color-mix(in srgb, var(--accent) 45%, var(--paper)); border-color: var(--rule-2); cursor: default; }
+.dock-tap.bare { border-color: transparent; padding: 0; }
+.dock-tap.main { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-size: 25px; font-weight: 780; }
+.dock-tap.main:active { background: color-mix(in srgb, var(--accent) 78%, #000); }
+:root[data-theme='dark'] .dock-tap.main:active { background: color-mix(in srgb, var(--accent) 78%, #fff); }
+.dock-tap.side { flex-direction: column; gap: 3px; padding: 4px 2px; font-size: 15px; }
+.dock-tap.danger { border-color: var(--error); color: var(--error); }
+.dock-tap.over { min-height: 48px; border: 1.5px solid var(--stage-line); background: var(--stage-fill); color: var(--on-stage); font-size: 16px; }
+.dock-hands { display: grid; grid-auto-flow: column; grid-template-columns: 84px minmax(0, 1fr); grid-auto-columns: 84px; gap: 8px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); border-top: 1.5px solid var(--rule); background: var(--paper); }
+.dock-hands > .dock-tap { min-height: 76px; }
+.dock-hands > .main:first-child, .dock-hands > :only-child, .dock-hands > .danger, .danger + .main { grid-column: 1 / -1; }
+.dock-hands:has(> .danger) { grid-auto-flow: row; }
+/* The confirmation stays under the finger that asked for it; what is under it must not be "Continue". */
+.dock-hands > .danger { order: 1; }
+.dock-link { justify-self: start; min-height: 48px; padding: 0; border: 0; background: none; color: var(--accent); font-weight: 650; text-align: start; text-decoration: underline; text-underline-offset: 4px; }
+
+/* ---- a block */
+.dock-bar { grid-row: 1; display: grid; grid-template-columns: 52px minmax(0, 1fr) auto 52px; align-items: center; column-gap: 6px; padding: 4px 4px 0; }
+.dock-count { display: grid; line-height: 1.15; white-space: nowrap; min-width: 0; }
+.dock-count strong { font-size: 20px; font-weight: 750; }
+.dock-count span { font-size: 16px; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; }
+.dock-count.end { text-align: end; }
+.dock-strip { grid-column: 1 / -1; display: flex; gap: 1px; height: 12px; margin: 5px -4px 0; border-block: 1.5px solid var(--rule); background: var(--rule-2); }
+.dock-strip i { flex: 1 1 0; min-width: 1px; opacity: .3; }
+.dock-strip i.in { opacity: 1; }
+.dock-strip i.on { opacity: 1; box-shadow: inset 0 0 0 3px var(--ink); min-width: 9px; }
+.dock-strip.plain i:first-child { background: var(--accent); opacity: 1; }
+.dock-strip.plain i:last-child { opacity: 0; }
+.dock:has(> .dock-step) { grid-template-rows: auto minmax(0, 1fr); }
+.dock-step { min-height: 0; display: grid; grid-template-rows: minmax(210px, 1fr) minmax(0, auto) auto; }
+.dock-picture { position: relative; min-height: 0; overflow: hidden; background: var(--stage); color: var(--on-stage); }
+.dock-picture > canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+.dock-flat { position: absolute; inset: 0; }
+.dock-flat:has(+ .dock-over > *) { inset-inline-end: 60px; }
+.dock-flat svg { direction: ltr; }
+.dock-over { position: absolute; inset-inline-end: 8px; top: 8px; display: grid; gap: 8px; justify-items: end; }
+.dock-hold { fill: none; stroke: var(--on-stage); stroke-width: 1.5; }
+.dock-past rect { stroke: rgba(10, 20, 70, .5); }
+.dock-past path { stroke: rgba(10, 20, 70, .3); fill: none; }
+.dock-now rect { stroke: #fff; stroke-width: 3; }
+.dock-now path { stroke: rgba(10, 20, 70, .55); fill: none; }
+.dock-scale text { fill: var(--on-stage); font: 750 18px var(--narrow); }
+.dock-scale .dock-end { font-size: 15px; font-weight: 600; }
+.dock-scale path { stroke: var(--on-stage); stroke-width: 1.5; fill: none; }
+
+.dock-info { overflow: auto; overscroll-behavior: contain; padding: 8px 14px 10px; display: grid; gap: 8px; align-content: start; border-top: 1.5px solid var(--rule); }
+/* What to do, where to and how to handle it come first; the drawings that explain it may be
+   scrolled to. */
+.dock-info > :is(.dock-figures, .dock-on) { order: 1; }
+/* Says that the box goes on below. It takes no room of its own. */
+.dock-cue { order: 2; position: sticky; bottom: -10px; height: 0; margin-top: -8px; display: flex; justify-content: flex-end; align-items: flex-end; pointer-events: none; }
+.dock-cue svg { width: 30px; height: 30px; padding: 4px; background: var(--paper); color: var(--accent); border: 2px solid var(--rule); border-radius: var(--r); }
+.dock-goods { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: center; }
+.dock-amount { font-size: 82px; font-weight: 800; line-height: .82; letter-spacing: -.02em; padding-block: 5px; }
+.dock-noun { font-size: 18px; font-weight: 650; line-height: 1.1; color: var(--ink-2); }
+.dock-goods h2 { font-size: 21px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; }
+.dock-goods h2 bdi { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
+.dock-goods h2 i { width: 17px; height: 17px; margin-top: 4px; border: 1px solid color-mix(in srgb, var(--ink) 45%, transparent); }
+.dock-more { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 14px; font-size: 16.5px; color: var(--ink-2); }
+.dock-stop { display: inline-flex; align-items: center; gap: 6px; color: var(--ink); font-weight: 650; min-width: 0; max-width: 100%; }
+.dock-stop bdi { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dock-stop b { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border: 2px solid var(--rule); border-radius: 50%; color: var(--accent); font-size: 16px; line-height: 1; }
+.dock-short { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 9px; padding: 8px 11px; background: var(--warn-soft); font-size: 16px; font-weight: 600; overflow-wrap: anywhere; }
+.dock-short > svg { color: var(--warn); }
+.dock-figures { display: grid; grid-template-columns: 136px minmax(0, 1fr); gap: 12px; border-block: 1px solid var(--rule-2); padding: 8px 0; }
+.dock-figures figure { display: grid; gap: 4px; justify-items: start; align-content: start; min-width: 0; }
+.dock-figures.one { grid-template-columns: minmax(0, 1fr); }
+.dock-figures.one figure { grid-template-columns: 136px minmax(0, 1fr); align-items: center; gap: 12px; }
+.dock-figures figcaption { font-size: 15.5px; line-height: 1.25; }
+.dock-figures .dock-stack { font-size: 18.5px; font-weight: 750; }
+.dock-figure { max-width: 100%; direction: ltr; }
+.dock-face { stroke: rgba(10, 20, 70, .85); stroke-width: 1.2; stroke-linejoin: round; }
+.dock-cut { fill: none; stroke: rgba(10, 20, 70, .55); stroke-width: 1; }
+.dock-measure { fill: none; stroke: var(--ink); stroke-width: 1.4; }
+.dock-number { fill: var(--ink); font-family: var(--narrow); font-weight: 750; }
+.dock-place { display: grid; gap: 4px; font-size: 17.5px; font-weight: 600; line-height: 1.25; }
+.dock-place li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 9px; }
+.dock-place svg { width: 22px; height: 22px; fill: none; stroke: var(--accent); stroke-width: 2.2; }
+.dock-marks { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.dock-on { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 14px; align-items: center; padding-top: 8px; border-top: 1px solid var(--rule-2); }
+.dock-on .pile { display: block; width: 100%; height: 124px; }
+.dock-on ul { display: grid; gap: 4px; font-size: 17px; line-height: 1.25; }
+.dock-on li { display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: 8px; align-items: baseline; }
+.dock-on i { width: 13px; height: 13px; border: 1px solid color-mix(in srgb, var(--ink) 45%, transparent); align-self: center; }
+.dock-marks li { display: flex; align-items: center; gap: 9px; min-height: 36px; font-size: 16px; font-weight: 600; line-height: 1.2; }
+.dock-mark { flex: none; height: 38px; padding: 3px; background: #fff; border: 1px solid #9aa0b8; }
+.dock-mark path { fill: #000; }
+.dock-mark text { font: 800 25px var(--narrow); }
+
+/* ---- pages: start, list, pause, end */
+.dock-page { min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+.dock-head { display: flex; align-items: center; gap: 4px; min-height: 60px; padding: 4px 6px 4px 16px; border-bottom: 1.5px solid var(--rule); }
+[dir='rtl'] .dock-head { padding: 4px 16px 4px 6px; }
+.dock-head > :first-child { flex: 1; min-width: 0; }
+.dock-logo { color: var(--accent); }
+.dock-body { overflow: auto; overscroll-behavior: contain; padding: 16px; display: grid; gap: 18px; align-content: start; }
+.dock-body > * { width: 100%; max-width: 680px; margin-inline: auto; min-width: 0; }
+.dock-tongues > div { display: grid; grid-template-columns: repeat(auto-fill, minmax(102px, 1fr)); gap: 1px; border: 1.5px solid var(--rule); border-radius: var(--r); overflow: hidden; }
+.dock-tongues > div > button { min-height: 50px; padding: 0 4px; border: 0; box-shadow: 0 0 0 1px var(--rule-2); background: var(--paper); font-size: 17px; font-weight: 650; }
+.dock-tongues > div > button[aria-pressed='true'] { background: var(--accent); color: var(--on-accent); }
+.dock-tongue { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px; padding: 0 12px; border: 1.5px solid var(--rule); border-radius: var(--r); background: var(--paper); color: var(--accent); font-size: 18px; font-weight: 700; text-align: start; }
+.dock-tongue span { flex: 1; color: var(--ink); }
+.dock-cargo { display: grid; gap: 10px; }
+.dock-cargo ul { border: 1.5px solid var(--rule); border-radius: var(--r); }
+.dock-cargo.many ul { max-height: 46dvh; overflow: auto; overscroll-behavior: contain; }
+.dock-cargo li + li { border-top: 1px solid var(--rule-2); }
+.dock-cargo li button { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 12px; width: 100%; min-height: 60px; padding: 9px 12px; border: 0; background: none; color: inherit; text-align: start; }
+.dock-cargo li strong { font-size: 19px; font-weight: 750; }
+.dock-cargo li span { grid-column: 1; overflow-wrap: anywhere; }
+.dock-cargo li span.n { color: var(--ink-2); }
+.dock-cargo li em { grid-area: 1 / 2 / 4 / 3; align-self: center; display: flex; align-items: center; gap: 6px; font-style: normal; font-size: 19px; font-weight: 700; color: var(--accent); }
+.dock-cargo li em.done { color: var(--ok); }
+.dock-cargo li button[aria-pressed='true'] { background: var(--accent-soft); box-shadow: inset 0 0 0 2px var(--rule); }
+.dock-to-stacks { justify-content: flex-start; min-height: 64px; font-size: 19px; }
+.dock-to-stacks span { flex: 1; text-align: start; }
+.dock-to-stacks b { font-size: 19px; }
+.dock-stacks h1 { font-size: 22px; }
+.dock-stacks .dock-body > ol { border: 1.5px solid var(--rule); border-radius: var(--r); }
+.dock-stacks .dock-body > ol > li { padding: 12px; display: grid; gap: 12px; }
+.dock-stacks .dock-body > ol > li + li { border-top: 1.5px solid var(--rule); }
+.dock-stacks li > header { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; }
+.dock-stacks header .dock-amount { font-size: 44px; }
+.dock-stacks h2 { font-size: 18px; line-height: 1.2; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 7px; }
+.dock-stacks h2 bdi { overflow-wrap: anywhere; }
+.dock-stacks h2 i { width: 15px; height: 15px; margin-top: 3px; border: 1px solid color-mix(in srgb, var(--ink) 45%, transparent); }
+.dock-stacks header p { color: var(--ink-2); font-size: 16px; }
+.dock-stacks .ready header > :not(.dock-tap) { opacity: .5; }
+.dock-stacks .ready .dock-tap { background: var(--ok); border-color: var(--ok); color: var(--paper); box-shadow: none; }
+.dock-build { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: end; }
+.dock-build .pile { display: block; width: 100%; max-height: 210px; }
+.dock-build ul { display: grid; gap: 5px; margin-top: 10px; font-size: 16.5px; line-height: 1.25; }
+.dock-build ul li { display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: 7px; align-items: baseline; }
+.dock-build ul i { min-width: 20px; height: 20px; border: 1px solid color-mix(in srgb, var(--ink) 45%, transparent); font: 700 14px/18px var(--narrow); text-align: center; color: #10183f; align-self: center; }
+.dock-build ul bdi { overflow-wrap: anywhere; }
+.dock-build > ol { display: grid; gap: 6px; }
+.dock-build > ol li { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 6px; align-items: center; font-size: 17px; font-weight: 700; }
+.dock-build > ol span { text-align: end; }
+.dock-build svg text { font: 700 150px var(--narrow); fill: #10183f; }
+.dock-deck { fill: var(--accent-soft); stroke: var(--rule); stroke-width: 8; }
+.dock-piece { stroke: rgba(10, 20, 70, .85); stroke-width: 8; }
+.dock-before { display: grid; gap: 4px; }
+.dock .tick { min-height: 52px; font-size: 17.5px; gap: 12px; }
+.dock .tick input { width: 28px; height: 28px; }
+.dock-before p { padding: 9px 11px; margin-block: 4px 10px; background: var(--warn-soft); font-weight: 600; font-size: 16.5px; }
+.dock .field { padding-top: 7px; }
+.dock .field input, .dock .field textarea { font-size: 19px; }
+.dock .form .label { font-size: 14.5px; }
+/* A plate is written from the left in every script. */
+[dir='rtl'] .field input, [dir='rtl'] .field textarea { unicode-bidi: plaintext; text-align: right; }
+
+.dock-paused { grid-template-rows: minmax(0, 1fr) auto; }
+.dock-paused .dock-body { align-content: center; justify-items: center; text-align: center; gap: 10px; }
+.dock-paused .n { font-size: 20px; }
+.dock-paused .dock-amount { font-size: 120px; }
+.dock-paused .dock-hands { grid-template-columns: 128px minmax(0, 1fr); }
+.dock-list { overflow: auto; overscroll-behavior: contain; }
+.dock-list li { border-bottom: 1px solid var(--rule-2); content-visibility: auto; contain-intrinsic-size: auto 56px; }
+.dock-list li > button { display: grid; grid-template-columns: 40px 18px minmax(0, 1fr) auto; gap: 12px; align-items: center; width: 100%; min-height: 56px; padding: 6px 16px 6px 10px; border: 0; background: none; text-align: start; }
+[dir='rtl'] .dock-list li > button { padding: 6px 10px 6px 16px; }
+.dock-list li > button > .n:first-child { display: grid; place-items: center; font-size: 18px; color: var(--ink-2); }
+.dock-list li i { width: 18px; height: 30px; border: 1px solid color-mix(in srgb, var(--ink) 40%, transparent); }
+.dock-list li strong { font-size: 24px; font-weight: 750; }
+.dock-list .done > button > .n:first-child { color: var(--ok); }
+.dock-list .done .dock-name bdi { color: var(--ink-2); }
+.dock-list .now { background: var(--accent-soft); box-shadow: inset 0 0 0 2px var(--rule); }
+.dock-list .now > button > .n:first-child { color: var(--accent); font-weight: 800; font-size: 21px; }
+.dock-list li.more > button { grid-template-columns: 1fr; justify-items: center; color: var(--accent); font-weight: 700; }
+.dock-name { display: grid; font-weight: 650; min-width: 0; overflow-wrap: anywhere; }
+.dock-name em { font-style: normal; font-size: 15.5px; color: var(--warn); font-weight: 700; }
+.dock-detail { padding: 0 16px 14px; display: grid; gap: 10px; }
+.dock-detail > div { display: flex; flex-wrap: wrap; gap: 10px; }
+.dock-detail .btn { min-height: 50px; font-size: 16.5px; }
+.dock-tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--rule-2); border-top: 1.5px solid var(--rule); padding-bottom: env(safe-area-inset-bottom); }
+.dock-tools > * { flex-direction: column; gap: 3px; min-height: 64px; padding: 6px 4px; border: 0; font-size: 15px; font-weight: 650; }
+.dock-tools > .wide { grid-column: span 2; }
+.dock-tools > .wide:nth-last-of-type(1) { grid-column: 1 / -1; }
+.dock-tools > p { grid-column: 1 / -1; min-height: 0; padding: 6px 16px 8px; background: var(--paper); font-weight: 400; }
+.dock-tools select { position: absolute; inset: 0; width: 100%; opacity: 0; font-size: 17px; cursor: pointer; }
+.dock-tools label:focus-within { outline: 2px solid var(--accent); outline-offset: -3px; }
+
+.dock-for strong { font-size: 20px; font-weight: 750; overflow-wrap: anywhere; }
+.dock-end .cell { padding: 7px 12px 9px; }
+.dock-end .cell .value { font-size: 30px; }
+.dock-fine { display: flex; align-items: center; gap: 10px; padding: 11px 12px; background: var(--ok-soft); font-weight: 650; }
+.dock-fine svg { color: var(--ok); flex: none; }
+.dock-left { padding: 11px 12px; background: var(--error-soft); display: grid; gap: 6px; }
+.dock-left.plain { background: var(--sheet); }
+.dock-left ul { display: grid; gap: 5px 12px; overflow-wrap: anywhere; }
+.dock-left:not(.plain) ul { grid-template-columns: auto minmax(0, 1fr); }
+.dock-left:not(.plain) li { display: contents; }
+.dock-send { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+.dock-send .main { grid-column: 1 / -1; min-height: 68px; font-size: 21px; }
+.dock-send .main + :last-child { grid-column: 1 / -1; }
+.dock-plain { font: 15px/1.4 var(--sans); padding: 10px; border: 1.5px solid var(--rule); border-radius: var(--r); background: var(--paper); }
+.dock-fault .dock-body { align-content: center; text-align: center; }
+.dock-fault .dock-hands { grid-auto-flow: row; }
+.dock-fault .dock-hands > * { grid-column: 1 / -1; }
+
+/* ---- something is missing */
+.dock-veil { position: absolute; inset: 0; z-index: 5; background: var(--veil); display: grid; align-items: end; }
+.dock-sheet { max-height: 100%; min-height: 0; overflow: hidden; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; background: var(--paper); border-top: 2px solid var(--rule); }
+.dock-sheet > header { display: flex; align-items: center; justify-content: space-between; padding: 4px 6px 0 16px; }
+[dir='rtl'] .dock-sheet > header { padding: 4px 16px 0 6px; }
+.dock-sheet > header h2 { font-size: 22px; }
+.dock-sheet .dock-body { padding: 6px 16px 14px; gap: 12px; }
+.dock-stepper { display: grid; grid-template-columns: 84px minmax(0, 1fr) 84px; border: 2px solid var(--rule); border-radius: var(--r); }
+.dock-stepper button { height: 76px; border: 0; background: var(--accent-soft); color: var(--accent); font: 700 46px/1 var(--narrow); touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.dock-stepper button:active { background: var(--rule-2); }
+.dock-stepper button[disabled] { opacity: .4; }
+.dock-stepper input { width: 100%; border: 0; border-inline: 2px solid var(--rule); background: none; text-align: center; font-size: 52px; font-weight: 800; line-height: 1; outline: 0; }
+.dock-stepper input:focus { background: var(--accent-soft); }
+.dock-of { text-align: center; color: var(--ink-2); font-size: 18px; margin-top: -6px !important; }
+.dock-whys { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--rule); border: 2px solid var(--rule); border-radius: var(--r); }
+.dock-whys button { min-height: 58px; padding: 4px 2px; border: 0; background: var(--paper); font-size: clamp(14px, 4.5vw, 17px); font-weight: 650; line-height: 1.15; overflow-wrap: anywhere; }
+.dock-whys button[aria-pressed='true'] { background: var(--accent); color: var(--on-accent); }
+
+/* The marks at the end of a step stay in view on small phones. */
+@container dock (orientation: portrait) and (max-height: 780px) {
+  .dock-step { grid-template-rows: minmax(150px, 1fr) minmax(0, auto) auto; }
+  .dock-info { gap: 6px; }
+  .dock-amount { font-size: 68px; }
+  .dock-marks li { min-height: 32px; }
+  .dock-mark { height: 32px; }
+}
+@container dock (max-width: 420px) {
+  .dock-step > .dock-hands { grid-template-columns: 78px minmax(0, 1fr); grid-auto-columns: 78px; }
+  .dock-step > .dock-hands > .main, .dock-paused > .dock-hands > .main { flex-direction: column; gap: 1px; padding: 4px 2px; font-size: min(6.4vw, 25px); }
+}
+@media (max-width: 380px) { .dock-figures { gap: 8px; } .dock-figures .dock-stack { font-size: 16.5px; } }
+@media (max-width: 340px) { .dock-hands > .dock-tap.main { font-family: var(--narrow); font-size: 22px; } }
+/* Beside each other where there is width: what and where on one side, how on the other. */
+@container dock (min-width: 700px) {
+  .dock-info { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: repeat(3, auto) 1fr; }
+  .dock-info > * { grid-column: 1; }
+  .dock-info > :is(.dock-figures, .dock-on) { order: 0; }
+  .dock-info .dock-figures { grid-area: 1 / 2 / 5 / 3; grid-template-columns: 1fr; align-content: start; border: 0; border-inline-start: 1px solid var(--rule-2); padding: 0; padding-inline-start: 14px; }
+}
+/* ---- a block on a screen lying on its side: the picture stands beside the words, or neither
+   has the height it needs. */
+@container dock (orientation: landscape) and (max-height: 760px) {
+  .dock-step { grid-template: minmax(0, 1fr) auto / minmax(0, 41%) minmax(0, 1fr); }
+  .dock-picture { grid-row: 1 / 3; }
+  .dock-info { border-top: 0; border-inline-start: 1.5px solid var(--rule); }
+  .dock-step > .dock-hands { border-inline-start: 1.5px solid var(--rule); }
+}
+/* ---- a phone held sideways */
+@container dock (orientation: landscape) and (max-height: 560px) {
+  .dock-info { gap: 6px 14px; }
+  .dock-info .dock-figures { gap: 4px; }
+  .dock-info .dock-figures figcaption { max-width: 178px; }
+  .dock-marks { gap: 2px 12px; }
+  .dock-tools { display: flex; flex-wrap: wrap; }
+  .dock-tools > * { flex: 1 1 110px; min-height: 56px; }
+  .dock-tools > p { flex-basis: 100%; padding-block: 3px 5px; }
+  .dock-hands { padding-block: 6px; }
+  .dock-hands > .dock-tap { min-height: 60px; }
+  .dock-amount { font-size: 60px; }
+  .dock-paused .dock-amount { font-size: 72px; }
+  .dock-strip { height: 9px; }
+  .dock-head { min-height: 48px; }
+  .dock-head .dock-tap { min-height: 46px; }
+  .dock-start .dock-body { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dock-tongues > div > button { min-height: 44px; }
+  .dock-bar { padding-top: 0; }
+  .dock-bar .dock-tap { min-height: 46px; }
+  .dock-sheet { justify-self: center; width: min(100%, 560px); border-inline: 2px solid var(--rule); }
+  /* The words have only their half of the width: one column, drawings last. */
+  .dock-info { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 4px; padding-block: 6px; }
+  .dock-info > * { grid-column: 1; }
+  .dock-info > :is(.dock-figures, .dock-on) { order: 1; }
+  .dock-info .dock-figures { grid-area: auto; grid-template-columns: 136px minmax(0, 1fr); border: 0; border-block: 1px solid var(--rule-2); padding: 6px 0; }
+  .dock-info .dock-figures.one { grid-template-columns: minmax(0, 1fr); }
+  .dock-place { gap: 2px; font-size: 16.5px; }
+  .dock-marks li { min-height: 30px; font-size: 15px; }
+  .dock-mark { height: 30px; }
+  .dock-goods h2 { font-size: 19px; }
+  .dock-noun { font-size: 16px; }
+}
+/* The smallest of them: the words get more of the width and the side buttons less. */
+@container dock (orientation: landscape) and (max-height: 560px) and (max-width: 640px) {
+  .dock-step { grid-template-columns: minmax(0, 34%) minmax(0, 1fr); }
+  .dock-step > .dock-hands { grid-template-columns: 64px minmax(0, 1fr); grid-auto-columns: 64px; }
+  .dock-step > .dock-hands > .main { font-size: 20px; }
+  .dock-amount { font-size: 44px; }
+}
+/* ---- tablets */
+@container dock (min-width: 700px) and (min-height: 761px) {
+  :where(.dock) > * { font-size: 20px; }
+  .dock h1 { font-size: 32px; }
+  .dock .hint { font-size: 17px; }
+  .dock-bar { grid-template-columns: 64px minmax(0, 1fr) auto 64px; padding: 8px 8px 0; }
+  .dock-count strong { font-size: 27px; }
+  .dock-count span { font-size: 20px; }
+  .dock-strip { height: 18px; margin: 8px -8px 0; }
+  .dock-info { padding: 18px 24px 20px; gap: 16px 24px; }
+  .dock-goods { gap: 24px; }
+  .dock-amount { font-size: 136px; }
+  .dock-noun { font-size: 24px; }
+  .dock-goods h2 { font-size: 31px; }
+  .dock-goods h2 { gap: 11px; }
+  .dock-goods h2 i { width: 24px; height: 24px; margin-top: 7px; }
+  .dock-more { font-size: 21px; }
+  .dock-short { font-size: 19px; }
+  .dock-info .dock-figures { grid-template-columns: 264px; gap: 18px; padding-inline-start: 24px; }
+  .dock-figures .dock-figure { width: 100%; height: auto; }
+  .dock-figures figure:first-child .dock-figure { width: 78%; }
+  .dock-figures figcaption { font-size: 19px; }
+  .dock-figures .dock-stack { font-size: 23px; }
+  .dock-place { font-size: 22px; gap: 10px; }
+  .dock-place li { grid-template-columns: 28px minmax(0, 1fr); }
+  .dock-place svg { width: 28px; height: 28px; }
+  .dock-marks { gap: 8px 32px; }
+  .dock-marks li { font-size: 20px; }
+  .dock-mark { height: 54px; }
+  .dock-hands { grid-template-columns: 132px minmax(0, 1fr); grid-auto-columns: 132px; gap: 14px; padding: 16px 20px calc(16px + env(safe-area-inset-bottom)); }
+  .dock-hands > .dock-tap { min-height: 100px; }
+  .dock-tap.side { font-size: 19px; }
+  .dock-tap.main { font-size: 34px; }
+  .dock-body { padding: 28px; gap: 26px; }
+  .dock-tongues > div { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  .dock-tongues > div > button { min-height: 60px; }
+  .dock-sheet { justify-self: center; width: 620px; margin-bottom: 8vh; border: 2px solid var(--rule); border-radius: var(--r); }
+  .dock-veil { align-items: center; }
+  .dock-tools { display: flex; flex-wrap: wrap; }
+  .dock-tools > * { flex: 1 1 110px; font-size: 18px; min-height: 88px; }
+  .dock-tools > p { flex-basis: 100%; }
+  .dock-send .main { font-size: 25px; }
+}
+
+/* ---- the share dialog */
+.share-part { display: grid; gap: 9px; }
+.share-part + .share-part { padding-top: 16px; border-top: 1px solid var(--rule-2); }
+.share-part h3 { font-size: 16px; font-weight: 750; line-height: 1.25; }
+.share-copy { display: grid; gap: 8px; }
+.share-copy.line { grid-template-columns: minmax(0, 1fr) auto; }
+.share-copy > div { display: flex; flex-wrap: wrap; gap: 8px; }
+.share-copy input, .share-copy textarea { width: 100%; min-height: var(--tap); margin: 0; padding: 7px 10px; border: 1.5px solid var(--rule); border-radius: var(--r); background: var(--paper); font-size: 16px; line-height: 1.4; }
+.share-copy input { padding-block: 0; text-overflow: ellipsis; }
+.share-copy textarea { resize: vertical; }
+.share-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: center; }
+.share-code { grid-template-columns: auto minmax(0, 1fr); gap: 9px 22px; }
+.share-code > h3 { grid-column: 1 / -1; }
+.share-qr { max-width: 100%; height: auto; }
+.share-side { display: grid; gap: 12px; align-content: start; justify-items: start; }
+.share-side > .form { justify-self: stretch; --cols: 1; }
+.share-qr.wait { width: 351px; aspect-ratio: 1; background: var(--sheet); }
+.share-own { justify-self: stretch; display: grid; gap: 6px; }
+.share-again { border: 0; padding: 0; background: none; color: var(--accent); font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
+.share-wait { display: grid; gap: 14px; justify-items: start; }
+.dock-pick { cursor: pointer; }
+.dock-pick:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+label.dock-link { display: inline-flex; align-items: center; cursor: pointer; }
+label.dock-link:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 640px) {
+  .share-copy.line, .share-row, .share-code { grid-template-columns: minmax(0, 1fr); }
+  .share-copy .btn { flex: 1; }
+  .share-row .btn, .share-side .btn { justify-self: stretch; }
+  .share-side { justify-items: stretch; }
+  .share-qr { justify-self: center; }
+}

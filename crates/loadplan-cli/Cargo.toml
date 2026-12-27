@@ -1,0 +1,18 @@
+[package]
+name = "loadplan-cli"
+description = "Command line tools for the loading engine"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "loadplan"
+path = "src/main.rs"
+
+[dependencies]
+loadplan-core = { path = "../loadplan-core" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+cpu-time = "1"

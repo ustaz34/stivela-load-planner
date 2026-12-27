@@ -1,0 +1,16 @@
+/target
+node_modules
+dist
+dist-site
+*.log
+.wrangler
+/web/src/engine/pkg
+/bench/results/tmp
+
+# Private keys and passwords never belong here.
+*.pem
+*.key
+.env
+.env.local
+.env.*.local
+.dev.vars*

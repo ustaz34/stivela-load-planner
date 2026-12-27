@@ -1,0 +1,13 @@
+// Serves web/dist-site, the site with the program in it, from Cloudflare:
+//   npx wrangler deploy        in this folder, after "npm run site" in web/
+{
+  "name": "loadplan",
+  "compatibility_date": "2026-12-23",
+  // An address that does not exist gets the site's own page for that. Never "single-page-application":
+  // an open page that asks for a script an update has removed would get a page instead, and the
+  // browser would keep it under the name of the script for a year.
+  "assets": { "directory": "../../web/dist-site", "not_found_handling": "404-page" },
+  // The program promises not to watch its users, so nothing about them is stored here either.
+  "observability": { "enabled": false },
+  "send_metrics": false
+}

@@ -1,0 +1,8 @@
+/* How many cartons fit into a container: the sizes that fit better. */
+.better { display: grid; border: 1.5px solid var(--rule); border-radius: var(--r); }
+.better li + li { border-top: 1px solid var(--rule-2); }
+.better button { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 1px 14px; width: 100%; padding: 9px 12px; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; }
+.better button:hover { background: var(--accent-soft); }
+.better .n { font-size: 19px; white-space: nowrap; }
+.better b { color: var(--accent); }
+.better button > span:last-child { grid-column: 1 / -1; font-size: 15px; line-height: 1.35; color: var(--ink-2); }

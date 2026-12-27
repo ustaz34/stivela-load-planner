@@ -1,0 +1,106 @@
+/* ---- braking test */
+.brake { display: grid; gap: 14px; }
+.brake > * { min-width: 0; }
+.brake > .btn { justify-self: stretch; }
+.brake-intro { font-size: 15px; line-height: 1.45; }
+.brake-moves .seg { flex-wrap: wrap; }
+.brake-moves .seg > button { flex: 1 0 calc(50% - 1px); }
+
+/* ---- while it computes */
+.brake-work { display: grid; gap: 8px; }
+.brake-work-line { display: flex; justify-content: space-between; align-items: baseline; font-size: 16px; line-height: 24px; }
+.brake-work-line .n { font-size: 18px; font-weight: 650; }
+.brake-bar { height: 10px; border: 1.5px solid var(--rule); border-radius: var(--r); background: var(--paper); }
+.brake-bar i { display: block; height: 100%; background: var(--accent); transition: width .12s linear; }
+
+/* ---- result */
+.brake-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; font-size: 14.5px; color: var(--ink-2); }
+.brake-top .btn { margin-left: -1px; }
+.brake-top .n { font-size: 16px; }
+.brake-verdict { font-size: 19px; font-weight: 700; line-height: 1.28; text-wrap: pretty; }
+.brake-verdict span { font-weight: 400; }
+.brake-key { display: inline-block; width: 14px; height: 3px; margin-right: 6px; vertical-align: 4px; background: var(--accent); }
+.brake-key.tied { background: var(--strap); }
+.brake-key.held { background: var(--ink); }
+/* ---- the runs: one row each, a bar for the share of the load that moved */
+.brake-runs { border-bottom: 1.5px solid var(--rule); }
+.brake-runs p { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 4px; font-size: 14px; line-height: 1.25; color: var(--ink-2); }
+.brake-runs p span + span { text-align: right; }
+.brake-runs button { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; align-items: center; gap: 0 10px; width: 100%; min-height: max(46px, var(--tap)); padding: 7px 8px; border: 0; border-top: 1.5px solid var(--rule); background: none; text-align: left; font-size: 16px; line-height: 1.25; }
+.brake-runs button:hover:enabled { background: var(--sheet); }
+.brake-runs button[aria-pressed='true'] { background: var(--accent-soft); box-shadow: inset 0 0 0 1.5px var(--rule); }
+.brake-runs button:disabled { cursor: progress; }
+.brake-runs .brake-key { margin: 0; vertical-align: 0; }
+.brake-runs small { display: block; font-size: 14px; font-weight: 400; color: var(--ink-2); }
+.brake-runs b { font-size: 20px; }
+.brake-share { grid-column: 2 / -1; height: 5px; margin-top: 6px; background: var(--rule-2); }
+.brake-share i { display: block; height: 100%; background: var(--accent); }
+.brake-share.tied i { background: var(--strap); }
+.brake-share.held i { background: var(--ink); }
+.brake-why { font-size: 15px; line-height: 1.4; }
+.brake-also { display: flex; flex-wrap: wrap; gap: 8px; }
+.brake-also .hint { width: 100%; }
+.brake-also .btn { padding-block: 5px; white-space: normal; text-align: left; line-height: 1.25; }
+
+/* ---- film: curves that are the time line at the same time */
+.brake-film { display: grid; gap: 10px; }
+.brake-flat { display: block; width: 100%; max-height: 170px; background: var(--sheet); border-radius: var(--r); }
+.brake-line { position: relative; border: 1.5px solid var(--rule); border-radius: var(--r); cursor: ew-resize; touch-action: none; user-select: none; background: var(--paper); }
+.brake-line > b { position: absolute; top: -5px; bottom: -5px; width: 3px; margin-left: -1.5px; background: var(--ink); border-radius: 1px; pointer-events: none; }
+.brake-line span { position: absolute; top: 3px; left: 7px; z-index: 1; font-size: 13px; line-height: 1.2; color: var(--ink-2); pointer-events: none; }
+.brake-line span.n { left: auto; right: 7px; font-size: 14px; }
+.brake-line svg { width: 100%; height: 100%; overflow: visible; }
+.brake-pull, .brake-moved { position: relative; }
+.brake-pull { height: 40px; padding-top: 18px; border-bottom: 1px solid var(--rule-2); }
+.brake-pull .area { fill: var(--rule-2); }
+.brake-moved { height: 92px; padding-top: 22px; }
+.brake-moved path { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.brake-moved .tied { stroke: var(--strap); }
+.brake-moved .held { stroke: var(--ink); }
+.brake-tools { display: flex; align-items: center; gap: 8px; }
+.brake-tools > .n { margin-left: auto; font-size: 17px; }
+.brake-tools .btn[aria-pressed='true'] { background: var(--accent); color: var(--on-accent); }
+
+/* ---- counts: columns that do not jump while the numbers run */
+.brake-counts { table-layout: fixed; }
+.brake-counts thead th:first-child { width: 38%; }
+.brake-counts.three thead th:first-child { width: 31%; }
+.brake-counts thead th { border-top: 0; padding-top: 0; font-size: 14px; font-weight: 600; color: var(--ink-2); vertical-align: bottom; line-height: 1.2; }
+.brake-counts thead th + th { padding-left: 8px; color: var(--ink); }
+.brake-counts .brake-key { display: block; margin: 0 0 5px auto; }
+.brake-counts td { font-size: 19px; font-weight: 650; }
+.brake-counts .wall td, .brake-counts td .quiet { font-size: 16px; font-weight: 400; }
+.brake-counts .wall td { white-space: normal; line-height: 1.15; }
+
+/* ---- what went farthest, and other manoeuvres */
+.brake-others { display: grid; gap: 8px; }
+.brake-others > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.brake-others .btn { padding-inline: 6px; }
+.brake-others h3, .brake-far h3 { font-size: 15.5px; font-weight: 700; }
+.brake-far h3 { margin-bottom: 4px; }
+.brake-far li { border-top: 1px solid var(--rule-2); }
+.brake-far li:last-child { border-bottom: 1px solid var(--rule-2); }
+.brake-far button { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; align-items: center; gap: 10px; width: calc(100% + 16px); margin-inline: -8px; min-height: max(48px, var(--tap)); padding: 5px 8px; border: 0; background: none; text-align: left; }
+.brake-far button:hover { background: var(--sheet); }
+.brake-far button[aria-pressed='true'] { background: var(--accent-soft); }
+.brake-far button > .n { font-size: 17px; font-weight: 650; }
+.brake-far button > .brake-no { font-size: 15px; }
+.brake-no { display: inline-grid; place-items: center; width: 24px; height: 24px; background: var(--accent); color: var(--on-accent); border-radius: var(--r); font-weight: 700; line-height: 1; }
+.brake-name { font-weight: 650; line-height: 1.25; overflow-wrap: anywhere; }
+.brake-name small { display: block; font-size: 14.5px; font-weight: 400; color: var(--ink-2); }
+
+/* ---- what the test rests on */
+.brake-basis summary { display: flex; align-items: center; gap: 6px; min-height: max(36px, var(--tap)); list-style: none; color: var(--accent); font-weight: 650; cursor: pointer; }
+.brake-basis summary::-webkit-details-marker { display: none; }
+.brake-basis summary svg { transition: transform .15s; }
+.brake-basis[open] summary svg { transform: rotate(180deg); }
+.brake-basis dl { margin: 2px 0 0; font-size: 14.5px; line-height: 1.35; }
+.brake-basis dl > div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 12px; padding: 6px 0; border-top: 1px solid var(--rule-2); }
+.brake-basis dt { color: var(--ink-2); }
+.brake-basis dd { margin: 0; }
+.brake-link { border: 0; background: none; padding: 0; color: var(--accent); font-weight: 650; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+@media (pointer: coarse) { .brake-link { min-height: 32px; } }
+
+/* ---- numbers on the stage */
+.stage > .brake-pin { left: 0; top: 0; min-width: 22px; height: 22px; margin: -34px 0 0 -11px; display: grid; place-items: center; background: #fff; color: #101c4d; font-size: 15px; font-weight: 700; line-height: 1; border-radius: var(--r); pointer-events: none; }
+.stage > .brake-pin::after { content: ''; position: absolute; left: 50%; top: 100%; width: 1.5px; height: 12px; margin-left: -.75px; background: #fff; }

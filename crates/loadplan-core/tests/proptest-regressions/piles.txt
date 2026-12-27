@@ -1,0 +1,7 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc 761461e71bd7a275542c17e9e0ac32e15c3efa90d8809e44bf5fe7b3c424080a # shrinks to (load, plan) = (Load { name: "", items: [Item { id: "", name: "box", size: [1, 1, 2], weight: 0.0, qty: 60000, turn: Any, top_load: None, floor_only: false, stop: 0, kind: Carton }], stops: [Stop { name: "0" }], fleet: [FleetEntry { vehicle: Vehicle { id: "v", name: "v", kind: Rigid, inner: [14, 10, 12], door: None, payload: 1000000000.0, tare: 0.0, blocked: [], axles: None, body: Body { front: 0.4, side: 0.3, rear: 0.25, mu: 0.3 } }, count: None, cost: 0.0 }], rules: Rules { gap: 1, keep_order: false, use_axles: true } }, VehiclePlan { fleet: 0, groups: [Group { item: 0, pos: [0, 0, 0], unit: [3, 2, 1], n: [3, 1, 1] }, Group { item: 0, pos: [0, -1, 1], unit: [2, 3, 1], n: [1, 1, 1] }], stats: Stats { pieces: 0, volume: 0.0, fill: 0.0, weight: 0.0, weight_fill: 0.0, length: 0, cog: [0.0, 0.0, 0.0], axles: [], issues: [] } })

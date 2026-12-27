@@ -1,0 +1,173 @@
+// "CBM hesaplama" as a visitor uses it.
+import { expect, SITE, test } from './kit'
+
+test.use({ baseURL: SITE })
+const PAGE = '/cbm-hesaplama/'
+
+test('the answer stands in the page, before any script @desktop', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false }), page = await context.newPage()
+  await page.goto(SITE + PAGE)
+  await expect(page.locator('.tool-answer b')).toHaveText('32,16 m³')
+  await expect(page.locator('.cbm-room tbody tr').first()).toContainText('20’ konteyner%972%81')
+  await expect(page.locator('.sight svg')).toBeVisible()
+  await context.close()
+})
+
+test('every change gives new sums and a new plan', async ({ program, page }) => {
+  await page.goto(PAGE)
+  await page.waitForFunction(() => document.documentElement.dataset.ready)
+  const answer = page.locator('.tool-answer b'), first = page.locator('.cbm-room tbody tr').first()
+  await program.field('Adet').first().fill('100')
+  await expect(answer).toHaveText('16,80 m³')
+  // 9,6 and 7,2 m³ go into one 20’ container.
+  await expect(first).toContainText('20’ konteyner%511%51')
+  await expect(page.locator('.cbm-room')).toHaveAttribute('aria-busy', 'false')
+  await page.getByRole('button', { name: '2. satırı sil' }).click()
+  await expect(answer).toHaveText('9,60 m³')
+  await page.getByRole('button', { name: 'Satır ekle' }).click()
+  await program.field('Boy').nth(1).fill('100')
+  await program.field('En').nth(1).fill('100')
+  await program.field('Yükseklik').nth(1).fill('100')
+  await program.field('Adet').nth(1).fill('2')
+  await expect(answer).toHaveText('11,60 m³')
+  await program.field('Karayolunda 1 m³ kaç kg sayılır?').fill('500')
+  await expect(page.locator('.cbm-charged')).toContainText('5.800 kg')
+  await program.fitsWidth()
+})
+
+test('a table pasted from a spreadsheet becomes the rows', async ({ program, page }) => {
+  await page.goto(PAGE)
+  await page.waitForFunction(() => document.documentElement.dataset.ready)
+  await program.field('Boy').first().evaluate(input => {
+    const data = new DataTransfer()
+    data.setData('text/plain', 'Boy\tEn\tYükseklik\tAdet\tKg\n50\t40\t30\t100\t7\n60\t40\t40\t10\t12\n120\t80\t100\t2\t300')
+    input.dispatchEvent(new ClipboardEvent('paste', { clipboardData: data, bubbles: true, cancelable: true }))
+  })
+  await expect(program.field('Boy')).toHaveCount(3)
+  // 6 + 0,96 + 1,92
+  await expect(page.locator('.tool-answer b')).toHaveText('8,88 m³')
+  await expect(page.locator('.toast')).toContainText('3 satır')
+  await expect(page.locator('.cbm-room')).toHaveAttribute('aria-busy', 'false')
+  await expect(page.locator('.cbm-room tbody tr').first()).toContainText('20’ konteyner%271')
+})
+
+test('a weight that was not typed is called missing, not nothing', async ({ program, page }) => {
+  await page.goto(PAGE)
+  await page.waitForFunction(() => document.documentElement.dataset.ready)
+  const weight = page.locator('.tool-out .cell').filter({ hasText: 'Gerçek ağırlık' })
+  await program.field('Ağırlık').nth(1).fill('')
+  await expect(weight).toContainText(/en az\s3\.120\skg/)
+  await expect(page.locator('.tool-out')).toContainText('Ağırlığı yazılmayan satır var: ücrete esas ağırlık daha yüksek çıkabilir.')
+  await expect(page.locator('.cbm-room')).toContainText('gerçekte daha çok araç gerekebilir')
+  await program.field('Ağırlık').first().fill('')
+  await expect(weight).toContainText('girilmedi')
+  await program.fitsWidth()
+})
+
+test('a long list is added up and sent to the program', async ({ program, page }) => {
+  await page.goto(PAGE)
+  await page.waitForFunction(() => document.documentElement.dataset.ready)
+  await program.field('Adet').first().fill('6000')
+  await expect(page.locator('.tool-answer b')).toHaveText('583,20 m³')
+  await expect(page.locator('.tool-wide')).toContainText('en çok 5.000 parçanın')
+  await expect(page.locator('.tool-wide').getByRole('link', { name: 'listenizi programa yapıştırın' })).toHaveAttribute('href', /program\/#liste$/)
+  await expect(page.locator('.tool-wide .figures')).toHaveCount(0)
+})
+
+test('the program opens with the same goods and plan', async ({ program, page }) => {
+  await page.goto(PAGE)
+  await page.waitForFunction(() => document.documentElement.dataset.ready)
+  await page.getByRole('button', { name: '20’ konteyner' }).click()
+  await expect(page.locator('.cbm-room')).toContainText('2 araç gerekiyor')
+  await page.getByRole('button', { name: 'Bu planı programda aç' }).click()
+  await page.waitForURL(/\/program\//)
+  await page.waitForFunction(() => document.documentElement.dataset.ready)
+  await program.tab('Özet').click()
+  await expect(program.panel).toContainText('Doluluk')
+  const goods = await program.goods()
+  await expect(goods).toContainText('260')
+  await expect(goods).toContainText('80 × 60 × 50')
+})
+
+test('the figures of the rows before stay, dimmed, until the new ones are all there', async ({ program, page }) => {
+  let go = () => {}
+  const held = new Promise<void>(r => { go = r })
+  await page.route('**/*.wasm', async route => { await held; await route.continue() })
+  await page.goto(PAGE)
+  await page.waitForFunction(() => document.documentElement.dataset.ready)
+  const room = page.locator('.cbm-room'), first = room.locator('tbody tr').first()
+  await program.field('Adet').first().fill('1500')
+  await expect(page.locator('.tool-answer b')).toHaveText('151,20 m³')
+  await expect(room.locator('.tool-wait')).toHaveText('Hesaplanıyor…')
+  // Share of volume, vehicles and fill of the old rows: none of them new, none of them dots.
+  await expect(first).toContainText('20’ konteyner%972%81')
+  await expect(room).toHaveAttribute('aria-busy', 'true')
+  await expect(room.getByRole('button', { name: 'Bu planı programda aç' })).toBeDisabled()
+  go()
+  await expect(room).toHaveAttribute('aria-busy', 'false')
+  await expect(first).toContainText('20’ konteyner%458')
+  await expect(room.locator('.tool-wait')).toHaveCount(0)
+})
+
+test('a result is copied with a link that opens the same rows @desktop', async ({ program, page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+  await page.goto(PAGE)
+  await page.waitForFunction(() => document.documentElement.dataset.ready)
+  await page.getByRole('button', { name: 'Satır ekle' }).click()
+  await program.field('Boy').nth(2).fill('120')
+  await program.field('En').nth(2).fill('80')
+  await program.field('Yükseklik').nth(2).fill('100')
+  await program.field('Adet').nth(2).fill('4')
+  await expect(page.locator('.cbm-room')).toHaveAttribute('aria-busy', 'false')
+  await page.getByRole('button', { name: 'Sonucu kopyala' }).click()
+  await expect(page.locator('.toast')).toContainText('kopyalandı')
+  const text = await page.evaluate(() => navigator.clipboard.readText())
+  for (const part of ['36,00 m³, 294 parça, en az 3.870 kg', '4 adet 120 × 80 × 100 cm, ağırlığı yazılmadı.', 'havayolu', '40’ konteyner: 1 araç.']) expect(text).toContain(part)
+
+  await page.goto('about:blank')
+  await page.goto(text.split('\n').at(-1)!)
+  await page.waitForFunction(() => document.documentElement.dataset.ready)
+  await expect(program.field('Boy')).toHaveCount(3)
+  await expect(program.field('Boy').nth(2)).toHaveValue('120')
+  await expect(page.locator('.tool-answer b')).toHaveText('36,00 m³')
+  await expect(page.locator('.cbm-room')).toHaveAttribute('aria-busy', 'false')
+  await expect(page.locator('.cbm-room tbody tr').first()).toContainText('20’ konteyner%109')
+  // Its rows can be taken away one by one, as if typed.
+  await page.getByRole('button', { name: '1. satırı sil' }).click()
+  await expect(program.field('Boy').first()).toHaveValue('80')
+})
+
+test('what a m³ counts for is sent as it stands in the field @desktop', async ({ program, page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+  await page.goto(PAGE)
+  await page.waitForFunction(() => document.documentElement.dataset.ready)
+  // Nothing else is touched: the plans are still those the page came with.
+  await program.field('Karayolunda 1 m³ kaç kg sayılır?').fill('500')
+  await expect(page.locator('.cbm-charged')).toContainText('16.080 kg')
+  await page.getByRole('button', { name: 'Sonucu kopyala' }).click()
+  await expect(page.locator('.toast')).toContainText('kopyalandı')
+  const text = await page.evaluate(() => navigator.clipboard.readText())
+  expect(text).toContain('karayolu 16.080 kg (1 m³ = 500 kg)')
+  await page.goto('about:blank')
+  await page.goto(text.split('\n').at(-1)!)
+  await page.waitForFunction(() => document.documentElement.dataset.ready)
+  await expect(page.locator('.cbm-charged')).toContainText('16.080 kg')
+})
+
+test('a pasted piece that no field takes is sent without a link to another calculation @desktop', async ({ program, page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+  await page.goto(PAGE)
+  await page.waitForFunction(() => document.documentElement.dataset.ready)
+  await program.field('Boy').first().evaluate(input => {
+    const data = new DataTransfer()
+    data.setData('text/plain', 'Boy\tEn\tYükseklik\tAdet\tKg\n100\t100\t350\t2\t50')
+    input.dispatchEvent(new ClipboardEvent('paste', { clipboardData: data, bubbles: true, cancelable: true }))
+  })
+  await expect(page.locator('.tool-answer b')).toHaveText('7,00 m³')
+  await expect(page.locator('.cbm-room')).toHaveAttribute('aria-busy', 'false')
+  await page.getByRole('button', { name: 'Sonucu kopyala' }).click()
+  await expect(page.locator('.toast').last()).toContainText('Bağlantı eklenmedi')
+  const text = await page.evaluate(() => navigator.clipboard.readText())
+  expect(text).toContain('2 adet 100 × 100 × 350 cm')
+  expect(text).not.toContain('#h=')
+})

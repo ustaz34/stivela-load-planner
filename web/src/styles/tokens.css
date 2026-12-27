@@ -1,0 +1,58 @@
+/* Blueprint outside, paper forms inside. One blue does all the work; orange is kept for
+   lashing straps, kraft for the cartons in the mark, red and amber for findings. */
+:root {
+  color-scheme: light;
+  --paper: #ffffff;
+  --sheet: #eef2fd;
+  --ink: #101c4d;
+  --ink-2: #4a5688;
+  --rule: #1f3fc8;
+  --rule-2: #c6d0f3;
+  --accent: #1f3fc8;
+  --on-accent: #ffffff;
+  --accent-soft: #e3e9fc;
+  --strap: #e8480c;
+  --kraft: #c98a45;
+  --error: #c2201a;
+  --error-soft: #fdeae7;
+  --warn: #8f4c06;
+  --warn-soft: #fdf0dc;
+  --ok: #19703f;
+  --ok-soft: #e3f3e9;
+  --stage: #1f3fc8;
+  --on-stage: #ffffff;
+  --stage-ink: rgba(255, 255, 255, 0.82);
+  --stage-line: rgba(255, 255, 255, 0.34);
+  --stage-fill: rgba(13, 30, 112, 0.42);
+  --veil: rgba(10, 22, 80, 0.5);
+  --sans: 'Sofia Sans', 'Segoe UI', system-ui, sans-serif;
+  --narrow: 'Sofia Sans Condensed', 'Arial Narrow', 'Sofia Sans', sans-serif;
+  --r: 2px;
+  --tap: 36px;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #0d1231;
+  --sheet: #151d49;
+  --ink: #e4e9ff;
+  --ink-2: #a7b4e8;
+  --rule: #5b78f5;
+  --rule-2: #2a3572;
+  --accent: #8199ff;
+  --on-accent: #0a1033;
+  --accent-soft: #1d2860;
+  --strap: #ff7a45;
+  --kraft: #e2ad6d;
+  --error: #ff8d80;
+  --error-soft: #3c1626;
+  --warn: #ffbe6b;
+  --warn-soft: #37270f;
+  --ok: #7fd6a2;
+  --ok-soft: #10332a;
+  --stage: #0a1650;
+  --stage-ink: rgba(220, 229, 255, 0.86);
+  --stage-line: rgba(157, 180, 255, 0.34);
+  --stage-fill: rgba(5, 10, 42, 0.5);
+  --veil: rgba(2, 5, 24, 0.66);
+}
+@media (pointer: coarse) { :root { --tap: 44px; } }

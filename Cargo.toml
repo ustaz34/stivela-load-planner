@@ -1,0 +1,56 @@
+[workspace]
+resolver = "3"
+members = ["crates/*", "bench/speed"]
+# The server brings its own dependencies; build it with -p loadplan-server.
+default-members = ["crates/loadplan-core", "crates/loadplan-cli", "crates/loadplan-wasm"]
+
+[workspace.package]
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.90"
+license = "LicenseRef-PolyForm-Strict-1.0.0"
+publish = false
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+debug = false
+
+# A fault in one plan must not end the server, so panics unwind there.
+[profile.server]
+inherits = "release"
+panic = "unwind"
+
+# What browsers load (web/build-engine.sh). The bindings and serde make up a third of the code
+# and a blink of the time, so they are compiled for size; the engine itself is not.
+[profile.web]
+inherits = "release"
+
+[profile.web.package.loadplan-wasm]
+opt-level = "s"
+
+[profile.web.package."*"]
+opt-level = "s"
+
+[profile.release-debug]
+inherits = "release"
+debug = true
+
+# For `loadplan fuzz`: nearly as fast as a release, but overflows are caught and a panic can be
+# reported with the load that caused it.
+[profile.fuzz]
+inherits = "release"
+panic = "unwind"
+overflow-checks = true
+debug-assertions = true
+lto = "off"
+codegen-units = 16
+
+[profile.test]
+opt-level = 2

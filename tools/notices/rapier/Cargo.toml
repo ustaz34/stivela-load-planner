@@ -1,0 +1,26 @@
+# What is compiled into web/node_modules/@dimforge/rapier3d/rapier_wasm3d_bg.wasm, for the
+# open source notices only; nothing is ever built from this. The list follows
+# bindings/typescript/builds/prepare_builds/templates/Cargo.toml.tera of github.com/dimforge/rapier.
+# After an update of @dimforge/rapier3d, ../notices.mjs names the versions that have changed:
+#   cargo update --manifest-path tools/notices/rapier/Cargo.toml -p <name> --precise <version>
+[package]
+name = "inside-rapier"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[lib]
+path = "nothing.rs"
+
+[workspace]
+
+[dependencies]
+rapier3d = { version = "0.36", features = ["serde-serialize", "debug-render", "profiler", "fem"] }
+parry3d = { version = "0.31", default-features = false, features = ["required-features"] }
+ref-cast = "1"
+wasm-bindgen = "0.2"
+js-sys = "0.3"
+nalgebra = "0.35"
+serde = { version = "1", features = ["derive", "rc"] }
+bincode = "1"
+palette = "0.7"

@@ -1,0 +1,1231 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Load planning",
+    "version": "1.0.0",
+    "summary": "Plans how goods stand in trucks, trailers, containers and vans.",
+    "description": "All lengths are whole millimetres and all weights are kilograms. Inside a vehicle x runs from the front wall to the doors, y from left to right as seen by the driver, and z from the floor upwards. A position names the corner of a piece with the smallest coordinates.\n\nFields that are not named here are ignored. In a file saved with the web app `doc` has the form of a load, with two things that are for the web app alone: `legal`, for which it lowers the limits of the axles to those of the law before it plans, and `loaded`, the blocks placed by hand, which name goods and vehicle by their ids. Send the limits that are to hold, and such blocks as `loaded` beside `load`.\n\nThe results are a calculation aid. They do not replace the judgement of the person who is responsible for loading and securing."
+  },
+  "servers": [{ "url": "/", "description": "The server that sent this document" }],
+  "security": [{ "key": [] }],
+  "tags": [
+    { "name": "Planning", "description": "Plans, their figures and an independent check" },
+    { "name": "Securing", "description": "What keeps the load in its place on the road" },
+    { "name": "Cartons", "description": "How many cartons of one kind fill a vehicle, and which small change of their size lets more of them fit. The cartons keep their weight and what they carry on top (`topLoad`): whether the contents fit the new size and the board is still strong enough is for the maker of the carton to say." },
+    { "name": "Server", "description": "The server itself. These addresses ask for no key." }
+  ],
+  "paths": {
+    "/v1/plan": {
+      "post": {
+        "operationId": "plan",
+        "tags": ["Planning"],
+        "summary": "Load goods into vehicles",
+        "description": "Searches for the time given, or less when nothing is left to improve, and answers with the best plan found. The answer arrives when the search is over. A large load may need longer than the time given for its first plan; then the first one is the answer. When all places are taken, a request waits up to 20 seconds for one before its search begins. Closing the connection ends the search.\n\nVehicles in `loaded` are the first ones of the plan. Their blocks stay where they are, and the other goods go around them.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/PlanRequest" },
+              "example": {
+                "seconds": 2,
+                "load": {
+                  "name": "Textiles to Germany",
+                  "items": [
+                    { "id": "A-100", "name": "T-shirts", "size": [600, 400, 350], "weight": 15, "qty": 180, "turn": "upright", "topLoad": 86, "stop": 1 },
+                    { "id": "A-200", "name": "Bed linen", "size": [600, 400, 300], "weight": 10, "qty": 120, "turn": "upright", "topLoad": 86, "stop": 0 },
+                    { "id": "P-300", "name": "Fabric on pallets", "size": [1200, 800, 1500], "weight": 420, "qty": 6, "turn": "upright", "topLoad": 0, "floorOnly": true, "stop": 1, "kind": "pallet" }
+                  ],
+                  "stops": [{ "name": "Nürnberg" }, { "name": "Hamburg" }],
+                  "fleet": [
+                    {
+                      "count": null,
+                      "cost": 4200,
+                      "vehicle": {
+                        "id": "semi-136",
+                        "name": "Curtainsider 13.6 m",
+                        "kind": "semi",
+                        "inner": [13610, 2480, 2600],
+                        "door": null,
+                        "payload": 24750,
+                        "tare": 6610,
+                        "blocked": [],
+                        "axles": {
+                          "type": "semi", "kingpin": 1668, "group": 9298, "wheelbase": 3800, "fifth": 770,
+                          "tareSteer": 5322, "tareDrive": 3497, "tareGroup": 4830, "tareKingpin": 1780,
+                          "maxSteer": 8000, "maxDrive": 11500, "maxGroup": 24000, "maxKingpin": 12000, "maxGross": 40000,
+                          "groupAxles": 3, "driveAxles": 1, "leastDrive": 0.25
+                        },
+                        "body": { "front": 0.4, "side": 0, "rear": 0.25, "mu": 0.3 }
+                      }
+                    }
+                  ],
+                  "rules": { "gap": 0, "keepOrder": true, "useAxles": true }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The best plan found",
+            "headers": { "X-Request-Id": { "$ref": "#/components/headers/RequestId" } },
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/PlanAnswer" } } }
+          },
+          "4XX": { "$ref": "#/components/responses/Refused" },
+          "5XX": { "$ref": "#/components/responses/Failed" }
+        }
+      }
+    },
+    "/v1/check": {
+      "post": {
+        "operationId": "check",
+        "tags": ["Planning"],
+        "summary": "What is wrong with a plan",
+        "description": "Looks at every single piece without trusting whoever made the plan, this server included: whether it has room, stands on something, carries no more than it can, passes the doors and gets out at its stop; whether weights and axle loads are within the limits; and whether every piece ordered is on exactly one vehicle or listed in `left`. Use it for plans that were changed by hand or made elsewhere.\n\nBlocks that take the same room are named pair by pair; a plan with more than 20,000 such pairs is refused with `limit`.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/CheckRequest" },
+              "example": {
+                "load": {
+                  "items": [{ "name": "Washing machine", "size": [650, 600, 880], "weight": 71, "qty": 24, "topLoad": 71 }],
+                  "fleet": [
+                    {
+                      "count": 1,
+                      "vehicle": {
+                        "id": "truck-12t", "name": "Truck 12 t", "kind": "rigid", "inner": [7280, 2480, 2440], "door": [2450, 2360], "payload": 6777, "tare": 5223,
+                        "axles": { "type": "rigid", "front": -540, "rear": 4460, "tareFront": 2882, "tareRear": 2340, "maxFront": 4500, "maxRear": 8500, "maxGross": 12000 }
+                      }
+                    }
+                  ]
+                },
+                "plan": {
+                  "vehicles": [{ "fleet": 0, "groups": [{ "item": 0, "pos": [0, 0, 0], "unit": [650, 600, 880], "n": [3, 4, 2] }] }],
+                  "left": []
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "What was found",
+            "headers": { "X-Request-Id": { "$ref": "#/components/headers/RequestId" } },
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/CheckAnswer" } } }
+          },
+          "4XX": { "$ref": "#/components/responses/Refused" },
+          "5XX": { "$ref": "#/components/responses/Failed" }
+        }
+      }
+    },
+    "/v1/figures": {
+      "post": {
+        "operationId": "figures",
+        "tags": ["Planning"],
+        "summary": "Weight, room and axle loads of one loaded vehicle, and what is wrong with it",
+        "description": "For an arrangement that was changed by hand. `issues` names everything that can be found out about one vehicle by itself; `/v1/check` looks at a whole plan.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/VehicleRequest" },
+              "example": {
+                "load": {
+                  "items": [{ "name": "Washing machine", "size": [650, 600, 880], "weight": 71, "qty": 12, "topLoad": 142 }],
+                  "fleet": [
+                    {
+                      "vehicle": {
+                        "id": "truck-12t", "name": "Truck 12 t", "kind": "rigid", "inner": [7280, 2480, 2440], "door": [2450, 2360], "payload": 6777, "tare": 5223,
+                        "axles": { "type": "rigid", "front": -540, "rear": 4460, "tareFront": 2882, "tareRear": 2340, "maxFront": 4500, "maxRear": 8500, "maxGross": 12000 }
+                      }
+                    }
+                  ]
+                },
+                "vehicle": {
+                  "fleet": 0,
+                  "groups": [{ "item": 0, "pos": [0, 0, 0], "unit": [650, 600, 880], "n": [2, 3, 2] }]
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The figures",
+            "headers": { "X-Request-Id": { "$ref": "#/components/headers/RequestId" } },
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Stats" } } }
+          },
+          "4XX": { "$ref": "#/components/responses/Refused" },
+          "5XX": { "$ref": "#/components/responses/Failed" }
+        }
+      }
+    },
+    "/v1/arrange": {
+      "post": {
+        "operationId": "arrange",
+        "tags": ["Planning"],
+        "summary": "Loading order for a vehicle arranged by hand",
+        "description": "The same blocks in an order in which they can be loaded, with all figures and with everything that is wrong with them. Blocks that make one larger block are joined.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/VehicleRequest" },
+              "example": {
+                "load": {
+                  "items": [{ "name": "Washing machine", "size": [650, 600, 880], "weight": 71, "qty": 12, "topLoad": 142 }],
+                  "fleet": [
+                    {
+                      "count": 1,
+                      "vehicle": {
+                        "id": "truck-12t", "name": "Truck 12 t", "kind": "rigid", "inner": [7280, 2480, 2440], "door": [2450, 2360], "payload": 6777, "tare": 5223,
+                        "axles": { "type": "rigid", "front": -540, "rear": 4460, "tareFront": 2882, "tareRear": 2340, "maxFront": 4500, "maxRear": 8500, "maxGross": 12000 }
+                      }
+                    }
+                  ]
+                },
+                "vehicle": {
+                  "fleet": 0,
+                  "groups": [
+                    { "item": 0, "pos": [650, 0, 0], "unit": [650, 600, 880], "n": [1, 3, 2] },
+                    { "item": 0, "pos": [0, 0, 0], "unit": [650, 600, 880], "n": [1, 3, 2] }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The vehicle in loading order",
+            "headers": { "X-Request-Id": { "$ref": "#/components/headers/RequestId" } },
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/VehiclePlan" } } }
+          },
+          "4XX": { "$ref": "#/components/responses/Refused" },
+          "5XX": { "$ref": "#/components/responses/Failed" }
+        }
+      }
+    },
+    "/v1/fill-up": {
+      "post": {
+        "operationId": "fillUp",
+        "tags": ["Planning"],
+        "summary": "What still fits into a loaded vehicle",
+        "description": "Nothing that is loaded moves. New goods stand on the floor or on what is there, neither in the way of goods that leave earlier nor behind goods that leave later, and within all limits. The quantities in `load` play no part.\n\nTo take a suggestion, add its blocks to the vehicle and its pieces to the quantity of the goods; `/v1/arrange` puts them in loading order.\n\nThe vehicle may have 1,000 blocks at most.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/VehicleRequest" },
+              "example": {
+                "load": {
+                  "items": [
+                    { "name": "Washing machine", "size": [650, 600, 880], "weight": 71, "qty": 12, "topLoad": 142 },
+                    { "name": "Extractor hood", "size": [640, 420, 380], "weight": 14, "qty": 0, "topLoad": 60 }
+                  ],
+                  "fleet": [
+                    {
+                      "count": 1,
+                      "vehicle": {
+                        "id": "truck-12t", "name": "Truck 12 t", "kind": "rigid", "inner": [7280, 2480, 2440], "door": [2450, 2360], "payload": 6777, "tare": 5223,
+                        "axles": { "type": "rigid", "front": -540, "rear": 4460, "tareFront": 2882, "tareRear": 2340, "maxFront": 4500, "maxRear": 8500, "maxGross": 12000 }
+                      }
+                    }
+                  ]
+                },
+                "vehicle": {
+                  "fleet": 0,
+                  "groups": [{ "item": 0, "pos": [0, 0, 0], "unit": [650, 600, 880], "n": [2, 3, 2] }]
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "What fits in addition",
+            "headers": { "X-Request-Id": { "$ref": "#/components/headers/RequestId" } },
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/FillUp" } } }
+          },
+          "4XX": { "$ref": "#/components/responses/Refused" },
+          "5XX": { "$ref": "#/components/responses/Failed" }
+        }
+      }
+    },
+    "/v1/secure": {
+      "post": {
+        "operationId": "secure",
+        "tags": ["Securing"],
+        "summary": "Straps for one loaded vehicle",
+        "description": "What the walls hold, how many top-over straps the rest needs and where they go: as loaded, and again after every stop. Calculated after EN 12195-1, the CTU Code or VDI 2700. Every requirement is part of the answer, so that the calculation can be followed by hand.\n\nThe answer holds for the walls, surfaces and equipment named in `options` only. Whoever is responsible for securing has to compare them with the vehicle at hand.\n\nBlocks times stops may be 200,000 at most.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/SecureRequest" },
+              "example": {
+                "load": {
+                  "items": [
+                    { "name": "Machine parts", "size": [1200, 800, 1000], "weight": 900, "qty": 6, "stop": 1, "topLoad": 0, "floorOnly": true, "kind": "pallet" },
+                    { "name": "Tiles", "size": [1200, 800, 900], "weight": 1100, "qty": 4, "stop": 0, "topLoad": 0, "floorOnly": true, "kind": "pallet" }
+                  ],
+                  "stops": [{ "name": "Bursa" }, { "name": "Izmir" }],
+                  "fleet": [{ "vehicle": { "id": "curtain", "name": "Curtainsider 13.6 m", "kind": "semi", "inner": [13610, 2480, 2700], "payload": 24000, "tare": 7000 } }]
+                },
+                "vehicle": {
+                  "fleet": 0,
+                  "groups": [
+                    { "item": 0, "pos": [0, 0, 0], "unit": [1200, 800, 1000], "n": [2, 3, 1] },
+                    { "item": 1, "pos": [2400, 0, 0], "unit": [1200, 800, 900], "n": [1, 3, 1] },
+                    { "item": 1, "pos": [3600, 0, 0], "unit": [1200, 800, 900], "n": [1, 1, 1] }
+                  ]
+                },
+                "options": { "walls": "tiltL", "pair": "sawn_wood__plywood", "stf": 500, "lc": 2500 }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The calculation",
+            "headers": { "X-Request-Id": { "$ref": "#/components/headers/RequestId" } },
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Securing" } } }
+          },
+          "4XX": { "$ref": "#/components/responses/Refused" },
+          "5XX": { "$ref": "#/components/responses/Failed" }
+        }
+      }
+    },
+    "/v1/capacity": {
+      "post": {
+        "operationId": "capacity",
+        "tags": ["Cartons"],
+        "summary": "How many cartons of one kind fill a vehicle",
+        "description": "With its door, wheel arches, payload and axle limits, and with one arrangement that holds this many.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/CapacityRequest" },
+              "example": {
+                "vehicle": { "id": "cnt-40", "name": "40 ft container", "kind": "container", "inner": [12032, 2352, 2393], "door": [2340, 2280], "payload": 26680, "tare": 3800 },
+                "carton": { "size": [600, 400, 350], "weight": 9.5 }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The number and one arrangement",
+            "headers": { "X-Request-Id": { "$ref": "#/components/headers/RequestId" } },
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Capacity" } } }
+          },
+          "4XX": { "$ref": "#/components/responses/Refused" },
+          "5XX": { "$ref": "#/components/responses/Failed" }
+        }
+      }
+    },
+    "/v1/best-changes": {
+      "post": {
+        "operationId": "bestChanges",
+        "tags": ["Cartons"],
+        "summary": "Which other size lets more cartons fit",
+        "description": "Tries every combination of a new length, width and height and names those that bring most. The sizes to look at are described by `sweep`. The answer is for a vehicle filled with this carton only. Where the weight sets the limit no size helps, and the list is empty.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/ChangesRequest" },
+              "example": {
+                "vehicle": { "id": "cnt-40", "name": "40 ft container", "kind": "container", "inner": [12032, 2352, 2393], "door": [2340, 2280], "payload": 26680, "tare": 3800 },
+                "carton": { "size": [600, 400, 350], "weight": 9.5 },
+                "sweep": { "range": 40, "step": 5, "volume": [-0.02, 0.05] },
+                "top": 3
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Today’s number and the changes that bring most",
+            "headers": { "X-Request-Id": { "$ref": "#/components/headers/RequestId" } },
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Changes" } } }
+          },
+          "4XX": { "$ref": "#/components/responses/Refused" },
+          "5XX": { "$ref": "#/components/responses/Failed" }
+        }
+      }
+    },
+    "/v1/carton-map": {
+      "post": {
+        "operationId": "cartonMap",
+        "tags": ["Cartons"],
+        "summary": "Cartons per vehicle for other lengths and widths",
+        "description": "One number for every combination of a new length and a new width, for one height. The sizes to look at are described by `sweep`. The answer is for a vehicle filled with this carton only.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/MapRequest" },
+              "example": {
+                "vehicle": { "id": "cnt-40", "name": "40 ft container", "kind": "container", "inner": [12032, 2352, 2393], "door": [2340, 2280], "payload": 26680, "tare": 3800 },
+                "carton": { "size": [600, 400, 350], "weight": 9.5 },
+                "sweep": { "range": 20, "step": 10 }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The map, row by row",
+            "headers": { "X-Request-Id": { "$ref": "#/components/headers/RequestId" } },
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/CartonMap" } } }
+          },
+          "4XX": { "$ref": "#/components/responses/Refused" },
+          "5XX": { "$ref": "#/components/responses/Failed" }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "operationId": "health",
+        "tags": ["Server"],
+        "summary": "Whether the server is well, and what it accepts",
+        "security": [],
+        "responses": {
+          "200": { "description": "The server is running", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Health" } } } }
+        }
+      }
+    },
+    "/openapi.json": {
+      "get": {
+        "operationId": "openapi",
+        "tags": ["Server"],
+        "summary": "This document",
+        "security": [],
+        "responses": {
+          "200": { "description": "OpenAPI 3.1", "content": { "application/json": { "schema": { "type": "object" } } } }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "key": { "type": "http", "scheme": "bearer", "description": "A key the operator of the server handed out" }
+    },
+    "headers": {
+      "RequestId": { "description": "Names this request in the log of the server", "schema": { "type": "string" } }
+    },
+    "responses": {
+      "Refused": { "description": "The request cannot be answered as it is", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } } },
+      "Failed": { "description": "The server is busy or has a fault. With 503 the header Retry-After says when to try again.", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } } }
+    },
+    "schemas": {
+      "PlanRequest": {
+        "type": "object",
+        "required": ["load"],
+        "properties": {
+          "load": { "$ref": "#/components/schemas/Load" },
+          "loaded": { "type": "array", "default": [], "description": "Vehicles that are loaded already, completely or in part. Their pieces count towards the quantities in `load`.", "items": { "$ref": "#/components/schemas/Arrangement" } },
+          "seconds": { "type": "number", "exclusiveMinimum": 0, "default": 5, "description": "How long to search. Cut to the limit of the server, see `/health`." }
+        }
+      },
+      "PlanAnswer": {
+        "type": "object",
+        "required": ["plan", "search", "engine"],
+        "properties": {
+          "plan": { "$ref": "#/components/schemas/Plan" },
+          "search": {
+            "type": "object",
+            "required": ["seconds", "finished", "rollouts", "threads"],
+            "properties": {
+              "seconds": { "type": "number", "minimum": 0, "description": "Time really spent" },
+              "finished": { "type": "boolean", "description": "The search ran out of ideas before the time was up. More time would not help." },
+              "rollouts": { "type": "integer", "minimum": 0, "description": "Arrangements tried" },
+              "threads": { "type": "integer", "minimum": 1 }
+            }
+          },
+          "engine": { "type": "string", "description": "Version of the engine" }
+        }
+      },
+      "CheckRequest": {
+        "type": "object",
+        "required": ["load", "plan"],
+        "properties": {
+          "load": { "$ref": "#/components/schemas/Load" },
+          "plan": {
+            "type": "object",
+            "required": ["vehicles"],
+            "properties": {
+              "vehicles": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["fleet", "groups"],
+                  "properties": {
+                    "fleet": { "type": "integer", "minimum": 0, "description": "Index into `load.fleet`" },
+                    "groups": { "type": "array", "description": "In loading order", "items": { "$ref": "#/components/schemas/Group" } },
+                    "stats": { "$ref": "#/components/schemas/Stats", "description": "If given, the figures are compared with the goods" }
+                  }
+                }
+              },
+              "left": { "type": "array", "default": [], "description": "Pieces that are on no vehicle", "items": { "$ref": "#/components/schemas/Leftover" } }
+            }
+          }
+        }
+      },
+      "CheckAnswer": {
+        "type": "object",
+        "required": ["ok", "vehicles", "counts", "faults", "engine"],
+        "properties": {
+          "ok": { "type": "boolean", "description": "There are no errors and no `faults`. There may be warnings and notes." },
+          "vehicles": { "type": "array", "description": "For every vehicle what is wrong with it, worst first", "items": { "type": "array", "items": { "$ref": "#/components/schemas/Issue" } } },
+          "counts": { "type": "array", "description": "Where the pieces of every item went, in the order of `load.items`", "items": { "$ref": "#/components/schemas/Count" } },
+          "faults": { "type": "array", "description": "What is wrong with the plan as a whole", "items": { "$ref": "#/components/schemas/Fault" } },
+          "engine": { "type": "string", "description": "Version of the engine" }
+        }
+      },
+      "Count": {
+        "type": "object",
+        "description": "In a complete plan `loaded` and `left` make `ordered`",
+        "required": ["item", "ordered", "loaded", "left"],
+        "properties": {
+          "item": { "type": "integer", "minimum": 0, "description": "Index into `load.items`" },
+          "ordered": { "type": "integer", "minimum": 0 },
+          "loaded": { "type": "integer", "minimum": 0 },
+          "left": { "type": "integer", "minimum": 0 }
+        }
+      },
+      "Fault": {
+        "discriminator": { "propertyName": "type" },
+        "oneOf": [{ "$ref": "#/components/schemas/count" }, { "$ref": "#/components/schemas/fleet" }, { "$ref": "#/components/schemas/reason" }, { "$ref": "#/components/schemas/figure" }]
+      },
+      "count": {
+        "type": "object",
+        "description": "The pieces of an item do not add up",
+        "required": ["type", "item", "ordered", "loaded", "left"],
+        "properties": {
+          "type": { "const": "count" },
+          "item": { "type": "integer", "minimum": 0 },
+          "ordered": { "type": "integer", "minimum": 0 },
+          "loaded": { "type": "integer", "minimum": 0 },
+          "left": { "type": "integer", "minimum": 0 }
+        }
+      },
+      "fleet": {
+        "type": "object",
+        "description": "More vehicles of one kind are used than there are",
+        "required": ["type", "fleet", "used", "count"],
+        "properties": {
+          "type": { "const": "fleet" },
+          "fleet": { "type": "integer", "minimum": 0, "description": "Index into `load.fleet`" },
+          "used": { "type": "integer", "minimum": 0 },
+          "count": { "type": "integer", "minimum": 0 }
+        }
+      },
+      "reason": {
+        "type": "object",
+        "description": "Goods were left behind for a reason that is not true",
+        "required": ["type", "item", "reason"],
+        "properties": {
+          "type": { "const": "reason" },
+          "item": { "type": "integer", "minimum": 0 },
+          "reason": { "type": "string", "enum": ["tooBig", "tooHeavy", "noRoom"] }
+        }
+      },
+      "figure": {
+        "type": "object",
+        "description": "A figure in `stats` of a vehicle is not what its goods add up to",
+        "required": ["type", "vehicle", "name", "stored", "real"],
+        "properties": {
+          "type": { "const": "figure" },
+          "vehicle": { "type": "integer", "minimum": 0, "description": "Index into `plan.vehicles`" },
+          "name": { "type": "string" },
+          "stored": { "type": "number" },
+          "real": { "type": "number" }
+        }
+      },
+      "FillUp": {
+        "type": "object",
+        "required": ["kinds", "mixed", "engine"],
+        "properties": {
+          "kinds": { "type": "array", "description": "Most pieces of each kind of goods that fit, one kind at a time. Kinds that do not fit are missing.", "items": { "$ref": "#/components/schemas/Extra" } },
+          "mixed": { "type": "array", "description": "The largest volume of goods found, of all kinds together", "items": { "$ref": "#/components/schemas/Extra" } },
+          "engine": { "type": "string", "description": "Version of the engine" }
+        }
+      },
+      "Extra": {
+        "type": "object",
+        "description": "More pieces of one kind, and where they go",
+        "required": ["item", "qty", "groups"],
+        "properties": {
+          "item": { "type": "integer", "minimum": 0, "description": "Index into `load.items`" },
+          "qty": { "type": "integer", "minimum": 1 },
+          "groups": { "type": "array", "items": { "$ref": "#/components/schemas/Group" } }
+        }
+      },
+      "CapacityRequest": {
+        "type": "object",
+        "required": ["vehicle", "carton"],
+        "properties": {
+          "vehicle": { "$ref": "#/components/schemas/Vehicle" },
+          "rules": { "$ref": "#/components/schemas/Rules" },
+          "carton": { "$ref": "#/components/schemas/Carton" }
+        }
+      },
+      "Capacity": {
+        "type": "object",
+        "required": ["count", "limitedByWeight", "layout"],
+        "properties": {
+          "count": { "type": "integer", "minimum": 0, "description": "0: the carton does not fit" },
+          "limitedByWeight": { "type": "boolean", "description": "More cartons would have room, but the vehicle may not carry them" },
+          "layout": { "type": "array", "description": "One arrangement of `count` cartons; `item` is always 0", "items": { "$ref": "#/components/schemas/Block" } }
+        }
+      },
+      "Block": {
+        "type": "object",
+        "description": "Like `Group`, without a limit for the number of pieces",
+        "required": ["item", "pos", "unit", "n"],
+        "properties": {
+          "item": { "type": "integer", "minimum": 0 },
+          "pos": { "$ref": "#/components/schemas/Place" },
+          "unit": { "$ref": "#/components/schemas/Size" },
+          "n": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "integer", "minimum": 1 } }
+        }
+      },
+      "ChangesRequest": {
+        "type": "object",
+        "required": ["vehicle", "carton"],
+        "properties": {
+          "vehicle": { "$ref": "#/components/schemas/Vehicle" },
+          "rules": { "$ref": "#/components/schemas/Rules" },
+          "carton": { "$ref": "#/components/schemas/Carton" },
+          "sweep": { "$ref": "#/components/schemas/Sweep" },
+          "top": { "type": "integer", "minimum": 1, "maximum": 50, "default": 6, "description": "Most changes to name" }
+        }
+      },
+      "Changes": {
+        "type": "object",
+        "required": ["count", "limitedByWeight", "changes", "engine"],
+        "properties": {
+          "count": { "type": "integer", "minimum": 0, "description": "Cartons of the present size per vehicle" },
+          "limitedByWeight": { "type": "boolean", "description": "More cartons would have room, but the vehicle may not carry them" },
+          "changes": { "type": "array", "description": "Most gained cartons first. A change is only listed when no other gains as much by changing less.", "items": { "$ref": "#/components/schemas/Change" } },
+          "engine": { "type": "string", "description": "Version of the engine" }
+        }
+      },
+      "Change": {
+        "type": "object",
+        "required": ["size", "by", "count", "gain", "gainShare", "volume"],
+        "properties": {
+          "size": { "$ref": "#/components/schemas/Size", "description": "The new size" },
+          "by": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "integer" }, "description": "Change of length, width and height in millimetres" },
+          "count": { "type": "integer", "minimum": 1, "description": "Cartons per vehicle with the new size" },
+          "gain": { "type": "integer", "minimum": 1, "description": "More cartons per vehicle than today" },
+          "gainShare": { "type": "number", "exclusiveMinimum": 0, "description": "The gain as a fraction of today’s number" },
+          "volume": { "type": "number", "description": "Change of the carton’s volume as a fraction" }
+        }
+      },
+      "MapRequest": {
+        "type": "object",
+        "required": ["vehicle", "carton"],
+        "properties": {
+          "vehicle": { "$ref": "#/components/schemas/Vehicle" },
+          "rules": { "$ref": "#/components/schemas/Rules" },
+          "carton": { "$ref": "#/components/schemas/Carton" },
+          "sweep": { "$ref": "#/components/schemas/Sweep" }
+        }
+      },
+      "CartonMap": {
+        "type": "object",
+        "required": ["side", "cells", "engine"],
+        "properties": {
+          "side": { "type": "integer", "minimum": 1, "maximum": 41, "description": "Rows, and cells per row" },
+          "cells": { "type": "array", "description": "Row by row. From row to row the length grows by one step, from cell to cell the width.", "items": { "$ref": "#/components/schemas/Cell" } },
+          "engine": { "type": "string", "description": "Version of the engine" }
+        }
+      },
+      "Cell": {
+        "type": "object",
+        "required": ["size", "volume", "count"],
+        "properties": {
+          "size": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "integer", "minimum": 0 }, "description": "The new size; zeros where nothing would be left of the carton" },
+          "volume": { "type": "number", "description": "Change of the carton’s volume as a fraction" },
+          "count": { "type": ["integer", "null"], "minimum": 0, "description": "Cartons per vehicle. Null: the volume changes more than `sweep.volume` allows." }
+        }
+      },
+      "Carton": {
+        "type": "object",
+        "required": ["size", "weight"],
+        "properties": {
+          "size": { "$ref": "#/components/schemas/Size", "description": "Outside length, width and height" },
+          "weight": { "type": "number", "minimum": 0, "maximum": 1000000, "description": "Of one full carton" },
+          "turn": { "type": "string", "enum": ["any", "upright", "fixed"], "default": "upright", "description": "`any`: every side may face down. `upright`: may only be turned on the floor. `fixed`: length stays along the vehicle." },
+          "topLoad": { "type": ["number", "null"], "minimum": 0, "maximum": 1000000, "default": null, "description": "Heaviest load one carton can carry on its top. Null: no limit known, so cartons are stacked up to the roof." },
+          "floorOnly": { "type": "boolean", "default": false, "description": "Must stand on the floor" },
+          "pallet": { "type": "boolean", "default": false, "description": "A pallet: pallets that stand on one another are counted no higher than the door" }
+        }
+      },
+      "Sweep": {
+        "type": "object",
+        "description": "Sizes to look at. `2 * range / step + 1` of them along each side may be 41 at most.",
+        "default": { "range": 60, "step": 5, "height": 0, "volume": [-0.02, 0.05] },
+        "properties": {
+          "range": { "type": "integer", "minimum": 0, "maximum": 1000, "default": 60, "description": "Largest change of a side, up and down" },
+          "step": { "type": "integer", "minimum": 1, "maximum": 1000, "default": 5, "description": "Distance between two sizes" },
+          "height": { "type": "integer", "minimum": -1000, "maximum": 1000, "default": 0, "description": "Change of the height in a map; the search for the best changes tries all heights" },
+          "volume": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number", "minimum": -1, "maximum": 10 }, "default": [-0.02, 0.05], "description": "Smallest and largest change of the carton’s volume as a fraction: the contents have to fit, and empty room inside is paid for on every trip" }
+        }
+      },
+      "VehicleRequest": {
+        "type": "object",
+        "required": ["load", "vehicle"],
+        "properties": {
+          "load": { "$ref": "#/components/schemas/Load" },
+          "vehicle": { "$ref": "#/components/schemas/Arrangement" }
+        }
+      },
+      "Arrangement": {
+        "type": "object",
+        "description": "One entry of `plan.vehicles`, as it came or changed since",
+        "required": ["fleet", "groups"],
+        "properties": {
+          "fleet": { "type": "integer", "minimum": 0, "description": "Index into `load.fleet`" },
+          "groups": { "type": "array", "items": { "$ref": "#/components/schemas/Group" } }
+        }
+      },
+      "SecureRequest": {
+        "type": "object",
+        "required": ["load", "vehicle"],
+        "properties": {
+          "load": { "$ref": "#/components/schemas/Load" },
+          "vehicle": { "$ref": "#/components/schemas/Arrangement" },
+          "options": { "$ref": "#/components/schemas/SecureOptions" }
+        }
+      },
+      "SecureOptions": {
+        "type": "object",
+        "description": "Vehicle, journey and equipment. What is left out is taken carefully: a swept plywood floor, the walls of the vehicle, and the weakest strap in common use.",
+        "properties": {
+          "rules": {
+            "type": ["string", "null"], "enum": ["en", "ctu", "vdi", null], "default": null,
+            "description": "`en`: EN 12195-1. `ctu`: CTU Code. `vdi`: VDI 2700. Null: EN 12195-1 above 3.5 t, the CTU Code for containers, VDI 2700 up to 3.5 t."
+          },
+          "legs": { "type": "array", "maxItems": 5, "default": [], "items": { "$ref": "#/components/schemas/Leg" }, "description": "Parts of the journey. Empty: the road; for containers also the open sea." },
+          "walls": {
+            "type": "string", "default": "", "enum": ["", "own", "xl", "boxL", "dropL", "tiltL", "tiltL16", "container", "swap", "van", "none"],
+            "description": "Strength of the body: EN 12642 code XL, code L as box, drop side or curtainsider (`tiltL16` only when its certificate names the 2016 edition), container, swap body, panel van with a partition behind the driver, or nothing. `own`: the shares below. Empty, or a name that does not belong to this kind of vehicle: `body` of the vehicle. The answer says what was used."
+          },
+          "front": { "$ref": "#/components/schemas/Share", "description": "For `own`: part of the test load the front wall carries" },
+          "side": { "$ref": "#/components/schemas/Share" },
+          "rear": { "$ref": "#/components/schemas/Share" },
+          "lowFront": { "$ref": "#/components/schemas/Share", "description": "Part the certificate of the body states for goods only 800 mm high" },
+          "lowSide": { "$ref": "#/components/schemas/Share" },
+          "old": { "type": "boolean", "default": false, "description": "Certificate after the 2006 edition of EN 12642: walls of code L count only for goods as high as the walls" },
+          "testLoad": { "type": "number", "minimum": 0, "maximum": 1000000, "default": 0, "description": "Test load of the certificate in kilograms. 0, or a figure below half or above one and a half times the payload, as if from another vehicle: the payload." },
+          "pair": {
+            "type": "string", "default": "",
+            "enum": [
+              "", "own", "sawn_wood__plywood", "sawn_wood__grooved_aluminium", "sawn_wood__shrink_film", "sawn_wood__stainless_steel", "planed_wood__plywood", "planed_wood__grooved_aluminium",
+              "planed_wood__stainless_steel", "pressed_wood__plywood", "plastic_pallet__plywood", "plastic_pallet__grooved_aluminium", "plastic_pallet__stainless_steel", "steel_crate__plywood", "steel_crate__grooved_aluminium",
+              "steel_crate__stainless_steel", "concrete_rough__sawn_wood", "concrete_smooth__sawn_wood", "rubber_mat__any", "cardboard__cardboard", "cardboard__wood_pallet", "big_bag__wood_pallet",
+              "metal_rough__metal_rough", "painted_rough__painted_rough", "painted_smooth__painted_smooth", "metal_smooth__metal_smooth"
+            ],
+            "description": "Surfaces under the goods, for the friction factor. `own`: the number in `mu`. Empty: by the kind of goods and `floor`."
+          },
+          "mu": { "type": "number", "minimum": 0.01, "maximum": 1, "default": 0.3, "description": "For `pair` `own`" },
+          "floor": { "$ref": "#/components/schemas/Floor", "default": "plywood", "description": "Left out for a refrigerated body (see `look` of the vehicle) it is grooved aluminium, as in the web app" },
+          "clean": { "type": "boolean", "default": true, "description": "Swept, and free of ice, snow and grease" },
+          "mats": { "type": "string", "enum": ["none", "floor", "all"], "default": "none", "description": "Rubber mats: `floor` under the goods, `all` between the tiers too" },
+          "stf": { "type": "number", "minimum": 1, "maximum": 100000, "default": 250, "description": "Standard tension force of one strap in daN, from its label" },
+          "lc": { "type": "number", "minimum": 1, "maximum": 100000, "default": 1600, "description": "Lashing capacity of one strap in daN, from its label" },
+          "point": { "type": "number", "minimum": 0, "maximum": 100000, "default": 0, "description": "Strength of a lashing point in daN, counted up to twice what the standard asks for. 0: just what it asks for (EN 12640, for panel vans DIN 75410-3)." },
+          "frame": { "type": "boolean", "default": false, "description": "The straps hook into a perforated side frame instead of into the rings of EN 12640: at most 2,000 daN a hole and three straps a metre on each side. For semi-trailers and trucks; ignored for a closed or refrigerated body (see `look` of the vehicle)." },
+          "bar": { "type": "number", "minimum": 0, "maximum": 100000, "default": 0, "description": "Certified force of load bars or a net behind the goods in daN" },
+          "loops": { "type": "integer", "minimum": 0, "maximum": 2, "default": 0, "description": "Straps around the front of goods that the front wall does not hold" },
+          "fillFront": { "type": "boolean", "default": false, "description": "Voids to the front are closed with pallets, timber or dunnage bags" },
+          "fillSide": { "type": "boolean", "default": false },
+          "fillRear": { "type": "boolean", "default": false }
+        }
+      },
+      "Share": { "type": "number", "minimum": 0, "maximum": 1, "default": 0 },
+      "Floor": { "type": "string", "enum": ["plywood", "aluminium", "steel"] },
+      "Leg": { "type": "string", "enum": ["road", "rail", "seaA", "seaB", "seaC"], "description": "Sea areas of the CTU Code by the height of the waves: `seaA` up to 8 m, `seaB` 8 to 12 m, `seaC` above. EN 12195-1 counts the Mediterranean as area B." },
+      "Direction": { "type": "string", "enum": ["front", "side", "rear"] },
+      "Reason": {
+        "type": "string", "enum": ["front", "side", "rear", "tiltFront", "tiltSide", "tiltRear", "spread", "least", "pair", "none"],
+        "description": "What asks for the most straps: sliding or tilting in one direction, `spread` a strap for every second row, `least` a strap for every 4 t that is not blocked all round, `pair` two on goods that stand free"
+      },
+      "Securing": {
+        "type": "object",
+        "description": "Lengths in millimetres, weights in kilograms, angles in degrees, forces in kN; tension and everything about straps in daN",
+        "required": ["rules", "legs", "walls", "floor", "testLoad", "ft", "half", "point", "pairs", "frame", "states", "most", "advice"],
+        "properties": {
+          "most": { "type": "integer", "minimum": 0, "description": "Straps that have to be on board: the most any state needs" },
+          "states": { "type": "array", "items": { "$ref": "#/components/schemas/State" }, "description": "As loaded, then after every stop that takes goods from this vehicle" },
+          "advice": { "type": "array", "items": { "$ref": "#/components/schemas/Advice" }, "description": "Changes that save straps, cheapest first" },
+          "rules": { "type": "string", "enum": ["en", "ctu", "vdi"], "description": "What was used" },
+          "legs": { "type": "array", "items": { "$ref": "#/components/schemas/Leg" } },
+          "walls": {
+            "type": "object",
+            "description": "Strength of the body that was used: part of the test load each wall carries, and the most in kN",
+            "required": ["id", "front", "side", "rear", "frontMost", "rearMost", "tall"],
+            "properties": {
+              "id": { "type": "string" },
+              "front": { "type": "number" }, "side": { "type": "number" }, "rear": { "type": "number" },
+              "frontMost": { "type": ["number", "null"] }, "rearMost": { "type": ["number", "null"] },
+              "tall": { "type": "boolean", "description": "Counts only for goods as high as in the test of EN 12642" }
+            }
+          },
+          "floor": { "$ref": "#/components/schemas/Floor" },
+          "testLoad": { "type": "number", "description": "Load the shares of the walls refer to" },
+          "ft": { "type": "number", "description": "Tension of one strap in the calculation" },
+          "half": { "type": "number", "description": "Half of the lashing capacity, which counts against tilting at 0.6 g" },
+          "point": { "type": "number", "description": "Strength of a lashing point" },
+          "pairs": { "type": "integer", "minimum": 0, "description": "Pairs of lashing points a vehicle built to EN 12640 has at least, or the straps a perforated side frame takes on each side" },
+          "frame": { "type": "boolean", "description": "Whether `pairs` is that of a side frame" }
+        }
+      },
+      "State": {
+        "type": "object",
+        "required": ["after", "groups", "kg", "count", "by", "counts", "bearable", "enclosed", "front", "rear", "sections", "checks", "straps", "tension", "bar", "loops", "cross", "notes"],
+        "properties": {
+          "after": { "type": "integer", "minimum": 0, "description": "Stops already unloaded" },
+          "count": { "type": "integer", "minimum": 0, "description": "Straps needed" },
+          "by": { "$ref": "#/components/schemas/Reason" },
+          "counts": {
+            "type": "array", "description": "Straps each reason would ask for by itself",
+            "items": { "type": "array", "minItems": 2, "maxItems": 2, "prefixItems": [{ "$ref": "#/components/schemas/Reason" }, { "type": "integer", "minimum": 0 }] }
+          },
+          "bearable": { "type": "boolean", "description": "False: the goods do not bear this number of straps. Then the plan cannot be secured this way." },
+          "enclosed": { "type": "boolean", "description": "Walls hold the goods on all four sides" },
+          "straps": { "type": "array", "items": { "$ref": "#/components/schemas/Strap" } },
+          "tension": { "type": "number", "description": "Tension every strap must keep on the road" },
+          "notes": { "type": "array", "items": { "$ref": "#/components/schemas/Note" } },
+          "groups": { "type": "array", "items": { "type": "integer", "minimum": 0 }, "description": "What is still on board, as indices into `vehicle.groups`" },
+          "kg": { "type": "number", "minimum": 0 },
+          "front": { "$ref": "#/components/schemas/Wall" },
+          "rear": { "$ref": "#/components/schemas/Wall" },
+          "sections": { "type": "array", "items": { "$ref": "#/components/schemas/Section" } },
+          "checks": { "type": "array", "items": { "$ref": "#/components/schemas/Check" } },
+          "bar": { "type": "number", "description": "Force a bar or net behind the last goods would have to take, instead of straps" },
+          "loops": { "type": "array", "items": { "$ref": "#/components/schemas/Loop" } },
+          "cross": { "type": "array", "items": { "$ref": "#/components/schemas/Cross" } }
+        }
+      },
+      "Strap": {
+        "type": "object",
+        "description": "One top-over strap",
+        "required": ["x", "section", "alpha", "path"],
+        "properties": {
+          "x": { "type": "integer", "description": "Distance from the front wall" },
+          "section": { "type": "integer", "minimum": 0, "description": "Index into `sections`" },
+          "alpha": { "type": "number", "description": "Angle to the floor" },
+          "path": { "type": "array", "description": "y and z from the left rail over the goods to the right rail", "items": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "integer" } } }
+        }
+      },
+      "Wall": {
+        "type": "object",
+        "description": "A wall, and what the goods can expect from it",
+        "required": ["why", "share", "force", "gap", "height", "least", "width"],
+        "properties": {
+          "why": {
+            "type": "string", "enum": ["holds", "part", "weak", "gap", "narrow", "low"],
+            "description": "`part`: goods lower than in the test, the certificate states a share for them. `weak`: no strength of its own. `gap`: the goods do not touch it. `narrow`: contact on less than half of its width. `low`: goods lower than in the test."
+          },
+          "share": { "type": "number", "description": "Part of the test load that counts" },
+          "force": { "type": "number" },
+          "gap": { "type": "integer", "description": "Void to the wall; at the sides all voids across together" },
+          "height": { "type": "integer", "description": "Height up to which goods touch it" },
+          "least": { "type": "integer", "description": "Height its strength is tested with" },
+          "width": { "type": "number", "description": "Part of its width in contact" }
+        }
+      },
+      "Section": {
+        "type": "object",
+        "description": "Goods that are secured together",
+        "required": ["from", "to", "kg", "top", "rows", "items", "side", "enclosed", "mu", "alpha", "count", "by", "bear", "profile"],
+        "properties": {
+          "from": { "type": "integer" }, "to": { "type": "integer" },
+          "kg": { "type": "number", "minimum": 0 },
+          "top": { "type": "integer", "description": "Highest point" },
+          "rows": { "type": "integer", "minimum": 0 },
+          "items": { "type": "array", "items": { "type": "integer", "minimum": 0 }, "description": "Indices into `load.items`" },
+          "side": { "$ref": "#/components/schemas/Wall" },
+          "enclosed": { "type": "boolean" },
+          "mu": { "type": "number", "description": "Friction factor on the floor" },
+          "alpha": { "type": "number", "description": "Angle of the straps" },
+          "count": { "type": "integer", "minimum": 0, "description": "Straps over it" },
+          "by": { "$ref": "#/components/schemas/Reason" },
+          "bear": { "type": ["integer", "null"], "minimum": 0, "description": "Straps the goods can bear, when `topLoad` says so" },
+          "profile": { "type": "integer", "minimum": 0, "description": "Length of the edge profile that spreads a strap over enough pieces. 0: none." }
+        }
+      },
+      "Check": {
+        "type": "object",
+        "description": "One requirement with everything needed to repeat it by hand",
+        "required": ["kind", "dir", "leg", "c", "cz", "fs", "transfer", "second", "z", "members", "need", "by", "wall", "count", "hold"],
+        "properties": {
+          "kind": { "type": "string", "enum": ["slide", "upper", "tilt"], "description": "`slide`: all goods on the floor. `upper`: goods from `z` upwards on those below." },
+          "dir": { "$ref": "#/components/schemas/Direction" },
+          "leg": { "$ref": "#/components/schemas/Leg" },
+          "c": { "type": "number", "description": "Acceleration along the floor in g" },
+          "cz": { "type": "number", "description": "Acceleration downwards in g" },
+          "fs": { "type": ["number", "null"], "description": "Safety factor, only in EN 12195-1" },
+          "transfer": { "type": "number", "description": "How many times the tension of a strap presses the goods down" },
+          "second": { "type": "boolean", "description": "Tilting to the side, counted with 0.6 g and half of the lashing capacity" },
+          "z": { "type": "integer", "description": "Lowest goods it is about; for tilting the height of the centre of gravity" },
+          "members": { "type": "array", "items": { "$ref": "#/components/schemas/Member" }, "description": "Sections that push together, the one at the wall first" },
+          "need": { "type": "number", "description": "Force left after friction" },
+          "by": { "type": "string", "enum": ["none", "wall", "bar", "loops"], "description": "What takes the first part of it" },
+          "wall": { "type": "number", "description": "Force that takes" },
+          "count": { "type": "integer", "minimum": 0, "description": "Straps this check asks for by itself" },
+          "hold": { "type": "number", "description": "Force the planned straps hold" }
+        }
+      },
+      "Member": {
+        "type": "object",
+        "required": ["section", "kg", "mu", "alpha", "slender", "rows", "need", "grip"],
+        "properties": {
+          "section": { "type": "integer", "minimum": 0 },
+          "kg": { "type": "number" },
+          "mu": { "type": "number" },
+          "alpha": { "type": "number" },
+          "slender": { "type": "number", "description": "Tilting: height of the centre of gravity over its distance from the edge, in the worst stack" },
+          "rows": { "type": "integer", "minimum": 0, "description": "Stacks side by side" },
+          "need": { "type": "number" },
+          "grip": { "type": "number", "description": "Force one strap in this section holds" }
+        }
+      },
+      "Loop": {
+        "type": "object",
+        "description": "Straps around the front of goods, both ends drawn back to the rails",
+        "required": ["n", "section", "alpha", "beta", "lc", "fMu", "path"],
+        "properties": {
+          "n": { "type": "integer", "minimum": 0 },
+          "section": { "type": "integer", "minimum": 0 },
+          "alpha": { "type": "number" }, "beta": { "type": "number" },
+          "lc": { "type": "number", "description": "Capacity of one leg that counts" },
+          "fMu": { "type": "number", "description": "Part of the friction factor that counts" },
+          "path": { "type": "array", "items": { "$ref": "#/components/schemas/Place" } }
+        }
+      },
+      "Cross": {
+        "type": "object",
+        "description": "Diagonal lashings as another way to hold goods that stand free",
+        "required": ["section", "kg", "dir", "leg", "tilts", "c", "cz", "mu", "slender", "alpha", "beta", "lashings", "lc", "fMu"],
+        "properties": {
+          "section": { "type": "integer", "minimum": 0 },
+          "kg": { "type": "number" },
+          "dir": { "$ref": "#/components/schemas/Direction" },
+          "leg": { "$ref": "#/components/schemas/Leg" },
+          "tilts": { "type": "boolean" },
+          "c": { "type": "number" }, "cz": { "type": "number" }, "mu": { "type": "number" }, "slender": { "type": "number" },
+          "alpha": { "type": "number" }, "beta": { "type": "number" },
+          "lashings": { "type": "integer", "enum": [0, 4, 8], "description": "Four, one at each corner; eight, two at each corner, when one of four would ask more of a lashing point than it holds; 0 when eight would too, and `lc` is that of four" },
+          "lc": { "type": "number", "description": "Capacity each of them needs" },
+          "fMu": { "type": "number", "description": "Part of the friction factor that counts" }
+        }
+      },
+      "Note": {
+        "type": "object",
+        "required": ["code", "sections", "value"],
+        "properties": {
+          "code": {
+            "type": "string", "enum": ["flat", "crush", "soft", "nearTilt", "assumed", "hollow", "points", "beside", "tension"],
+            "description": "`flat`: straps run flatter than 30 degrees and hardly press down. `crush`: the goods do not bear the straps. `soft`: loose cartons give way under straps. `nearTilt`: stable at 0.5 g, not at 0.6 g. `assumed`: no table lists these surfaces. `hollow`: voids between the goods, in millimetres. `points`: more straps than pairs of lashing points. `beside`: there are enough in the vehicle, but only `value` pairs lie beside a part of the load that `need` straps go over. `tension`: tension above half of the lashing capacity."
+          },
+          "sections": { "type": "array", "items": { "type": "integer", "minimum": 0 } },
+          "value": { "type": "number" },
+          "need": { "type": "integer", "minimum": 1, "description": "Only with `beside`" }
+        }
+      },
+      "Advice": {
+        "type": "object",
+        "required": ["id", "most", "bearable", "fits", "value"],
+        "properties": {
+          "id": {
+            "type": "string", "enum": ["sweep", "fillFront", "fillRear", "fillSide", "mats", "matsAll", "loops", "bar", "ratchet", "xl"],
+            "description": "Sweep the floor, close a void, put rubber mats under the goods or between the tiers too, straps around the front, bars behind, straps with a tension of 500 daN, a body of code XL"
+          },
+          "most": { "type": "integer", "minimum": 0, "description": "Straps on board after this change" },
+          "bearable": { "type": "boolean" },
+          "fits": { "type": "boolean", "description": "Whether the vehicle has lashing points for these straps, beside the goods they go over" },
+          "value": { "type": "number", "description": "Force of the bars in daN, or number of loops" }
+        }
+      },
+      "Load": {
+        "type": "object",
+        "description": "Goods, places and vehicles",
+        "required": ["items", "fleet"],
+        "properties": {
+          "name": { "type": "string", "default": "" },
+          "items": { "type": "array", "minItems": 1, "items": { "$ref": "#/components/schemas/Item" } },
+          "stops": { "type": "array", "default": [], "description": "Places in driving order: the first one is unloaded first", "items": { "$ref": "#/components/schemas/Stop" } },
+          "fleet": { "type": "array", "minItems": 1, "description": "Vehicles to choose from", "items": { "$ref": "#/components/schemas/FleetEntry" } },
+          "rules": { "$ref": "#/components/schemas/Rules" }
+        }
+      },
+      "Item": {
+        "type": "object",
+        "description": "Equal pieces",
+        "required": ["name", "size", "weight", "qty"],
+        "properties": {
+          "id": { "type": "string", "default": "", "description": "Yours; not used for planning" },
+          "name": { "type": "string" },
+          "size": { "$ref": "#/components/schemas/Size", "description": "Length, width and height of one piece as delivered" },
+          "weight": { "type": "number", "minimum": 0, "maximum": 1000000, "description": "Of one piece" },
+          "qty": { "type": "integer", "minimum": 0, "maximum": 60000 },
+          "turn": {
+            "type": "string", "enum": ["any", "upright", "fixed"], "default": "upright",
+            "description": "`any`: every side may face down. `upright`: may only be turned on the floor. `fixed`: length stays along the vehicle."
+          },
+          "topLoad": { "type": ["number", "null"], "minimum": 0, "maximum": 1000000, "default": null, "description": "Heaviest load one piece can carry on its top. Null: no limit known." },
+          "floorOnly": { "type": "boolean", "default": false, "description": "Must stand on the floor" },
+          "stop": { "type": "integer", "minimum": 0, "default": 0, "description": "Index into `stops`" },
+          "kind": { "type": "string", "enum": ["carton", "pallet", "crate", "drum"], "default": "carton", "description": "A `pallet` is moved by forklift: the planner sets it on the floor or wholly on other pallets, never on other goods, and stacks pallets no higher than the door." }
+        }
+      },
+      "Size": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "integer", "minimum": 1, "maximum": 100000 }, "description": "Length, width, height in millimetres" },
+      "Place": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "integer" }, "description": "x, y, z in millimetres" },
+      "Stop": { "type": "object", "required": ["name"], "properties": { "name": { "type": "string" } } },
+      "FleetEntry": {
+        "type": "object",
+        "required": ["vehicle"],
+        "properties": {
+          "vehicle": { "$ref": "#/components/schemas/Vehicle" },
+          "count": { "type": ["integer", "null"], "minimum": 0, "default": null, "description": "How many there are. Null: as many as needed." },
+          "cost": { "type": "number", "minimum": 0, "default": 0, "description": "Cost of sending one, in any currency. The cheapest plan that takes everything wins." }
+        }
+      },
+      "Vehicle": {
+        "type": "object",
+        "required": ["id", "name", "kind", "inner", "payload"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "kind": { "type": "string", "enum": ["semi", "container", "rigid", "van"] },
+          "inner": { "$ref": "#/components/schemas/Size", "description": "Inside length, width and height" },
+          "door": {
+            "type": ["array", "null"], "minItems": 2, "maxItems": 2, "default": null, "items": { "type": "integer", "minimum": 1, "maximum": 100000 },
+            "description": "Clear width and height of the doors. Null: as large as the inside."
+          },
+          "payload": { "type": "number", "minimum": 1, "maximum": 1000000 },
+          "tare": { "type": "number", "minimum": 0, "maximum": 1000000, "default": 0, "description": "Empty weight of the body, trailer or container" },
+          "blocked": {
+            "type": "array", "default": [], "description": "Parts that cannot be used, such as wheel arches: x, y, z, length, width, height",
+            "items": { "type": "array", "minItems": 6, "maxItems": 6, "items": { "type": "integer", "minimum": 0, "maximum": 100000 } }
+          },
+          "axles": { "$ref": "#/components/schemas/Axles" },
+          "body": { "$ref": "#/components/schemas/Body" },
+          "look": { "type": "string", "description": "Only `reefer` has a meaning here, and only for securing: refrigerated bodies have a floor of grooved aluminium. So have containers whose `id` begins with `cnt-` and ends with `rf`." }
+        }
+      },
+      "Axles": {
+        "description": "Where the wheels are and what they may carry. Distances count from the front wall, positive towards the doors.",
+        "default": { "type": "none" },
+        "discriminator": { "propertyName": "type" },
+        "oneOf": [{ "$ref": "#/components/schemas/none" }, { "$ref": "#/components/schemas/semi" }, { "$ref": "#/components/schemas/rigid" }]
+      },
+      "none": { "type": "object", "description": "Axle loads are not calculated", "required": ["type"], "properties": { "type": { "const": "none" } } },
+      "semi": {
+        "type": "object",
+        "description": "Tractor with semi-trailer or container chassis",
+        "required": ["type", "kingpin", "group", "wheelbase", "fifth", "tareSteer", "tareDrive", "tareGroup", "maxSteer", "maxDrive", "maxGroup", "maxGross"],
+        "properties": {
+          "type": { "const": "semi" },
+          "kingpin": { "type": "number" },
+          "group": { "type": "number", "description": "Centre of the trailer axles" },
+          "wheelbase": { "type": "number", "description": "Of the tractor, front axle to drive axle" },
+          "fifth": { "type": "number", "description": "Fifth wheel ahead of the drive axle" },
+          "tareSteer": { "type": "number", "minimum": 0, "description": "On the steering axle with the empty trailer" },
+          "tareDrive": { "type": "number", "minimum": 0 },
+          "tareGroup": { "type": "number", "minimum": 0 },
+          "tareKingpin": { "type": "number", "minimum": 0, "default": 0, "description": "Share of the empty trailer on the kingpin. Counts towards `maxKingpin` only." },
+          "maxSteer": { "type": "number", "minimum": 0 },
+          "maxDrive": { "type": "number", "minimum": 0 },
+          "maxGroup": { "type": "number", "minimum": 0 },
+          "maxKingpin": { "type": ["number", "null"], "minimum": 0, "default": null },
+          "maxGross": { "type": "number", "minimum": 0 },
+          "groupAxles": { "type": "integer", "minimum": 1, "maximum": 9, "default": 3 },
+          "driveAxles": { "type": "integer", "minimum": 1, "maximum": 9, "default": 1 },
+          "leastDrive": { "$ref": "#/components/schemas/leastDrive" }
+        }
+      },
+      "rigid": {
+        "type": "object",
+        "description": "Truck or van without trailer",
+        "required": ["type", "front", "rear", "tareFront", "tareRear", "maxFront", "maxRear", "maxGross"],
+        "properties": {
+          "type": { "const": "rigid" },
+          "front": { "type": "number", "description": "Front axle; negative, as it stands ahead of the front wall" },
+          "rear": { "type": "number", "description": "Centre of the rear axles" },
+          "tareFront": { "type": "number", "minimum": 0 },
+          "tareRear": { "type": "number", "minimum": 0 },
+          "maxFront": { "type": "number", "minimum": 0 },
+          "maxRear": { "type": "number", "minimum": 0 },
+          "maxGross": { "type": "number", "minimum": 0 },
+          "frontAxles": { "type": "integer", "minimum": 1, "maximum": 9, "default": 1 },
+          "rearAxles": { "type": "integer", "minimum": 1, "maximum": 9, "default": 1 },
+          "leastDrive": { "$ref": "#/components/schemas/leastDrive" }
+        }
+      },
+      "leastDrive": { "type": "number", "minimum": 0, "maximum": 1, "default": 0, "description": "Least share of the total weight that has to rest on the driven axles. 0: no rule." },
+      "Body": {
+        "type": "object",
+        "description": "Strength of the walls as a fraction of the payload (EN 12642) and grip of the floor",
+        "default": { "front": 0.4, "side": 0.3, "rear": 0.25, "mu": 0.3 },
+        "properties": {
+          "front": { "type": "number", "minimum": 0, "default": 0.4 },
+          "side": { "type": "number", "minimum": 0, "default": 0.3 },
+          "rear": { "type": "number", "minimum": 0, "default": 0.25 },
+          "mu": { "type": "number", "minimum": 0, "default": 0.3, "description": "Friction factor between cargo and floor" }
+        }
+      },
+      "Rules": {
+        "type": "object",
+        "default": { "gap": 0, "keepOrder": true, "useAxles": true, "support": 1, "level": 0 },
+        "properties": {
+          "gap": { "type": "integer", "minimum": 0, "maximum": 1000, "default": 0, "description": "Extra room around every piece along and across the vehicle" },
+          "keepOrder": { "type": "boolean", "default": true, "description": "Goods for a later stop never stand in the way of an earlier one" },
+          "useAxles": { "type": "boolean", "default": true, "description": "Keep axle loads inside their limits" },
+          "support": { "type": "number", "minimum": 0.5, "maximum": 1, "default": 1, "description": "Fraction of its base that every piece needs under it. The rest may hang over, as long as the centre of the piece stands on something. 1: fully supported" },
+          "level": { "type": "integer", "minimum": 0, "maximum": 100, "default": 0, "description": "Tops whose heights differ by no more than this (mm) count as one level surface; a piece on it rests on the highest of them" }
+        }
+      },
+      "Plan": {
+        "type": "object",
+        "required": ["vehicles", "left"],
+        "properties": {
+          "vehicles": { "type": "array", "items": { "$ref": "#/components/schemas/VehiclePlan" } },
+          "left": { "type": "array", "description": "Pieces that are on no vehicle", "items": { "$ref": "#/components/schemas/Leftover" } }
+        }
+      },
+      "VehiclePlan": {
+        "type": "object",
+        "required": ["fleet", "groups", "stats"],
+        "properties": {
+          "fleet": { "type": "integer", "minimum": 0, "description": "Index into `load.fleet`" },
+          "groups": { "type": "array", "description": "In loading order", "items": { "$ref": "#/components/schemas/Group" } },
+          "stats": { "$ref": "#/components/schemas/Stats" }
+        }
+      },
+      "Group": {
+        "type": "object",
+        "description": "A tight block of equal pieces that is loaded in one go",
+        "required": ["item", "pos", "unit", "n"],
+        "properties": {
+          "item": { "type": "integer", "minimum": 0, "description": "Index into `load.items`" },
+          "pos": { "$ref": "#/components/schemas/Place" },
+          "unit": { "$ref": "#/components/schemas/Size", "description": "Room one piece takes the way it lies in the vehicle, `rules.gap` included" },
+          "n": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "integer", "minimum": 1, "maximum": 1000 }, "description": "Pieces along the vehicle, across it and on top of each other" }
+        }
+      },
+      "Leftover": {
+        "type": "object",
+        "required": ["item", "qty", "reason"],
+        "properties": {
+          "item": { "type": "integer", "minimum": 0, "description": "Index into `load.items`" },
+          "qty": { "type": "integer", "minimum": 1 },
+          "reason": {
+            "type": "string", "enum": ["tooBig", "tooHeavy", "noRoom"],
+            "description": "`tooBig`: fits no vehicle. `tooHeavy`: one piece alone exceeds every payload. `noRoom`: the vehicles are full."
+          }
+        }
+      },
+      "Stats": {
+        "type": "object",
+        "required": ["pieces", "volume", "fill", "weight", "weightFill", "length", "cog", "axles", "issues"],
+        "properties": {
+          "pieces": { "type": "integer", "minimum": 0 },
+          "volume": { "type": "number", "minimum": 0, "description": "Cubic metres of goods" },
+          "fill": { "type": "number", "minimum": 0, "description": "Fraction of the room filled with goods" },
+          "weight": { "type": "number", "minimum": 0 },
+          "weightFill": { "type": "number", "minimum": 0, "description": "Fraction of the payload used" },
+          "length": { "type": "integer", "description": "From the front wall to the end of the last piece" },
+          "cog": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" }, "description": "Centre of gravity of the goods: x, y, z in millimetres" },
+          "axles": { "type": "array", "items": { "$ref": "#/components/schemas/AxleLoad" } },
+          "issues": { "type": "array", "items": { "$ref": "#/components/schemas/Issue" } }
+        }
+      },
+      "AxleGroup": { "type": "string", "enum": ["steer", "drive", "trailer", "kingpin", "front", "rear", "gross"] },
+      "AxleLoad": {
+        "type": "object",
+        "required": ["group", "x", "axles", "empty", "load", "max"],
+        "properties": {
+          "group": { "$ref": "#/components/schemas/AxleGroup" },
+          "x": { "type": "number", "description": "Distance from the front wall" },
+          "axles": { "type": "integer", "minimum": 0 },
+          "empty": { "type": "number" },
+          "load": { "type": "number", "description": "Empty weight and goods together" },
+          "max": { "type": "number" }
+        }
+      },
+      "Issue": {
+        "type": "object",
+        "description": "Something a person has to know before the vehicle leaves",
+        "required": ["code", "severity", "groups", "value", "limit"],
+        "properties": {
+          "code": {
+            "type": "string",
+            "enum": ["outside", "overlap", "blocked", "tooMany", "orientation", "door", "support", "crushed", "floor", "palletBase", "stackDoor", "stopOrder", "loadOrder", "weight", "axle", "axleLight", "sideBalance", "lengthBalance"],
+            "description": "`outside`: sticks out of the hold. `overlap`: two blocks take the same room, or as a warning stand closer than `rules.gap`. `blocked`: stands in a part of the hold that is not free. `tooMany`: more pieces than ordered. `orientation`: lies on a side it must not lie on. `door`: does not pass the doors. `support`: too little under it, `value` is the supported fraction. `crushed`: carries more than it can. `floor`: has to stand on the floor and does not. `palletBase`: a pallet stands on goods that are no pallet, `value` is the share of its base on them; a warning, the planner never does this itself. `stackDoor`: pallets stacked higher than the door, `value` is the top of the stack and `limit` the door in millimetres; a warning, the planner never does this itself. `stopOrder`: something is in its way at its stop. `loadOrder`: cannot be loaded in its turn. `weight`: more than the payload. `axle`: over the limit of an axle. `axleLight`: too little on an axle. `sideBalance`, `lengthBalance`: centre of gravity too far off the middle."
+          },
+          "severity": { "type": "string", "enum": ["note", "warning", "error"] },
+          "groups": { "type": "array", "items": { "type": "integer", "minimum": 0 }, "description": "Indices into `groups` of the vehicle: the block it is about first, then those that have to do with it" },
+          "value": { "type": "number", "description": "Measured, in kilograms, millimetres or as a fraction, whichever suits the code" },
+          "limit": { "type": "number" },
+          "axle": { "$ref": "#/components/schemas/AxleGroup" }
+        }
+      },
+      "Health": {
+        "type": "object",
+        "required": ["status", "version", "plans", "limits"],
+        "properties": {
+          "status": { "const": "ok" },
+          "version": { "type": "string" },
+          "plans": {
+            "type": "object",
+            "required": ["parallel", "running", "free"],
+            "properties": {
+              "parallel": { "type": "integer", "minimum": 1, "description": "Plans the server makes at the same time. `/v1/fill-up`, `/v1/best-changes` and `/v1/carton-map` take a place like a plan." },
+              "running": { "type": "integer", "minimum": 0 },
+              "free": { "type": "integer", "minimum": 0, "description": "Requests it would still take, places to wait included" }
+            }
+          },
+          "limits": {
+            "type": "object",
+            "required": ["seconds", "items", "pieces", "vehicles", "body"],
+            "properties": {
+              "seconds": { "type": "number", "description": "Longest search" },
+              "items": { "type": "integer", "description": "Rows in `load.items`" },
+              "pieces": { "type": "integer", "description": "Pieces in one load" },
+              "vehicles": { "type": "integer", "description": "Vehicles one load may need, going by volume and weight" },
+              "body": { "type": "integer", "description": "Largest request in bytes" }
+            }
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "required": ["error"],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": ["code", "message"],
+            "properties": {
+              "code": {
+                "type": "string",
+                "enum": ["busy", "closed", "input", "internal", "json", "key", "limit", "mediaType", "method", "notFound", "timeout", "tooLarge", "unfinished"],
+                "description": "`busy` 503: all places are taken, or the server is restarting. `closed` 403: the server has no keys. `input` 422: a value makes no sense, see `path`. `internal` 500: a fault of the server. `json` 400: not JSON. `key` 401: key missing or wrong. `limit` 422: more than the server is set up for. `mediaType` 415: not sent as JSON. `method` 405. `notFound` 404. `timeout` 408: the request came too slowly. `tooLarge` 413: too many bytes. `unfinished` 422: no complete answer in the longest time the server allows."
+              },
+              "message": { "type": "string", "description": "For people, in English. May change; rely on `code`." },
+              "path": { "type": "string", "description": "Place in the request, like `load.items[3].size`" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

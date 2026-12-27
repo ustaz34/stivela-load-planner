@@ -1,0 +1,40 @@
+# Runs loadplan-server as a system service on any Linux with systemd:
+#   install -m 755 loadplan-server /usr/local/bin/
+#   install -m 644 loadplan-server.service /etc/systemd/system/
+#   install -m 600 loadplan-server.env /etc/
+#   systemctl daemon-reload && systemctl enable --now loadplan-server
+#   journalctl -u loadplan-server -f
+[Unit]
+Description=Load planning server
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+ExecStart=/usr/local/bin/loadplan-server
+EnvironmentFile=/etc/loadplan-server.env
+Restart=on-failure
+RestartSec=2
+
+# It needs the network and nothing else: no user account, no files, no rights.
+DynamicUser=yes
+CapabilityBoundingSet=
+NoNewPrivileges=yes
+MemoryDenyWriteExecute=yes
+PrivateDevices=yes
+PrivateTmp=yes
+ProtectClock=yes
+ProtectControlGroups=yes
+ProtectHome=yes
+ProtectHostname=yes
+ProtectKernelLogs=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+ProtectSystem=strict
+RestrictAddressFamilies=AF_INET AF_INET6
+RestrictNamespaces=yes
+RestrictRealtime=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+
+[Install]
+WantedBy=multi-user.target

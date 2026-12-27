@@ -1,0 +1,23 @@
+/* The loading order as a video. */
+.film { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 262px); gap: 22px; align-items: start; }
+.film.tall { grid-template-columns: minmax(0, 300px) minmax(0, 1fr); }
+.film-picture { background: var(--stage); border-radius: var(--r); overflow: hidden; aspect-ratio: 16 / 9; }
+.film.tall .film-picture { aspect-ratio: 9 / 16; max-height: calc(100dvh - 190px); }
+.film-picture > * { display: block; width: 100%; height: 100%; object-fit: contain; }
+.film-side { display: grid; gap: 16px; align-content: start; min-width: 0; }
+.film-side fieldset { display: grid; gap: 14px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.film-side fieldset:disabled { opacity: .5; }
+.film-side .label { display: block; margin-bottom: 5px; font-size: 14px; color: var(--ink-2); }
+.film-side .field .label { margin: 0; }
+.film-long { font-size: 17px; font-weight: 600; }
+.film-work { display: grid; gap: 6px; }
+.film-work progress { width: 100%; height: 6px; accent-color: var(--accent); }
+.film-work p { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; font-variant-numeric: tabular-nums; }
+.film-work span { color: var(--ink-2); }
+.film-ready { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 9px; font-size: 17px; line-height: 1.35; }
+.film-ready svg { color: var(--ok); margin-top: 2px; }
+.film-wait { display: grid; gap: 14px; justify-items: start; }
+@media (max-width: 760px) {
+  .film, .film.tall { grid-template-columns: minmax(0, 1fr); }
+  .film.tall .film-picture { width: auto; height: min(44dvh, 440px); justify-self: center; max-width: 100%; }
+}

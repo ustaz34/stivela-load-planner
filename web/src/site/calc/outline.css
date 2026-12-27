@@ -1,0 +1,25 @@
+/* Drawings to scale and tables across vehicles (outline.tsx). */
+/* Shades at the sides and the column that stays are those of every table (sub.css). */
+.across { --first: 108px; border: 1.5px solid var(--rule); border-radius: var(--r); }
+.across .figures { border: 0; }
+.across .figures :is(th, td) { padding: 7px 10px; }
+.across .figures :is(tbody th, thead td) { font-size: 15px; line-height: 1.25; }
+.across .figures thead th { white-space: nowrap; }
+.across .figures .n { font-size: 17px; }
+.across .figures td { white-space: nowrap; }
+.outlines { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); gap: 22px 32px; }
+.outline figcaption { margin-bottom: 8px; font-weight: 700; line-height: 1.25; }
+.outline svg { display: block; width: 100%; max-width: 560px; height: auto; font: 500 13px var(--narrow); font-variant-numeric: tabular-nums; fill: var(--ink); }
+.outline-hold { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.5; }
+.outline-door { fill: var(--paper); stroke: var(--ink); stroke-width: 1; stroke-dasharray: 4 3; }
+.outline-blocked { fill: var(--ink-2); opacity: .55; }
+.outline-line { fill: none; stroke: var(--ink-2); stroke-width: 1; }
+.facts-head > .sheet-in { padding-block: 24px 20px; }
+.facts-head p { margin-top: 8px; font-size: 17px; }
+.facts-table { padding-block: 16px 8px; }
+.facts-table > p { margin-top: 10px; font-size: 15px; line-height: 1.4; color: var(--ink-2); }
+.facts-table .tool-do { margin-top: 14px; }
+.facts-table .tool-do .btn { min-height: 46px; font-size: 16px; }
+@media (max-width: 420px) { .across .figures :is(th, td) { padding-inline: 7px; } }
+/* The text of a drawing is 11 px or more on the narrowest phone. */
+@media (max-width: 360px) { .outline svg { font-size: 14px; } }

@@ -1,0 +1,4 @@
+# Cloudflare packs files itself, and .htaccess is for Apache.
+*.br
+*.gz
+.htaccess

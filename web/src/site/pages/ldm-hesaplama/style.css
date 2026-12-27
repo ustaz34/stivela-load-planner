@@ -1,0 +1,10 @@
+/* Loading metres: rows of goods, the real length, and what is charged. */
+.ldm-row { display: grid; gap: 6px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.ldm-row legend { display: flex; align-items: baseline; justify-content: space-between; width: 100%; padding: 0 0 6px; font-weight: 700; }
+.ldm-row legend button { min-width: var(--tap); min-height: var(--tap); border: 0; background: none; color: var(--accent); font: inherit; text-decoration: underline; cursor: pointer; }
+.ldm-cut { padding: 9px 12px; border-radius: var(--r); background: var(--warn-soft); color: var(--warn); }
+.ldm-real { display: grid; gap: 2px; padding: 9px 12px; border: 1.5px solid var(--rule); border-radius: var(--r); background: var(--accent-soft); font-size: 16px; line-height: 1.35; }
+.ldm-real b { font: 800 34px/1.05 var(--narrow); font-variant-numeric: tabular-nums; }
+.ldm-charge { display: grid; }
+.ldm-charge caption b { color: var(--ink); font-size: 19px; }
+.tool[aria-busy='true'] :is(.ldm-real, .ldm-cut) { opacity: .5; }

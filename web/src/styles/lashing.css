@@ -1,0 +1,155 @@
+/* ---- cargo securing */
+.lashing { position: relative; display: grid; gap: 20px; overflow-wrap: break-word; }
+.lashing > * { min-width: 0; }
+.lashing h3 { margin-bottom: 7px; font-size: 15.5px; font-weight: 700; line-height: 1.25; }
+.lashing .hint { margin-top: 7px; }
+.lashing-link { padding: 4px 0; border: 0; background: none; color: var(--accent); font-size: 14.5px; font-weight: 650; text-align: left; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.lashing-legs.many { display: grid; grid-template-columns: repeat(var(--legs), minmax(0, 1fr)); }
+.lashing-legs.many > :first-child { grid-column: span 2; }
+.lashing-legs.many > button { padding-inline: 2px; }
+.lashing-legs.many .n { font-size: 16px; }
+.lashing-legs.many > i { background: var(--paper); }
+.lashing-legs > button { display: flex; align-items: center; justify-content: center; gap: 5px; }
+.lashing-legs svg { flex: none; color: var(--error); }
+.lashing-legs > button[aria-pressed='true'] svg { color: inherit; }
+
+/* ---- the answer */
+.lashing-verdict { display: grid; gap: 9px; }
+.lashing-verdict > p { font-size: 15px; line-height: 1.4; }
+.lashing-verdict .result .n { font-size: 16.5px; }
+.lashing-verdict .findings > ul:empty { display: none; }
+.lashing-verdict li button, .lashing-wall button { position: relative; color: var(--accent); font-weight: 650; }
+.lashing-wall button { border: 0; background: none; padding: 0; text-align: left; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+/* Large enough for a thumb without pushing the lines apart. */
+.lashing-verdict li button::after, .lashing-wall button::after { content: ''; position: absolute; inset: -12px -10px; }
+.lashing-verdict li .lashing-fold { margin: 2px 0 -9px; }
+.lashing-verdict li .lashing-fold[open] { margin-bottom: 0; }
+.lashing-verdict li .lashing-fold > p + p { margin-top: 9px; }
+.lashing-verdict li .lashing-fold svg { color: inherit; }
+/* One bar for the whole push: what friction holds, what the wall holds, what is left for the
+   straps. */
+.lashing-push { display: grid; gap: 7px; }
+.lashing-push > div { display: flex; gap: 2px; height: 12px; }
+.lashing-push > div > i { flex-basis: 0; min-width: 3px; transition: flex-grow .3s; }
+.lashing-push .own { background: color-mix(in srgb, var(--accent) 42%, var(--paper)); }
+.lashing-push .block { background: var(--accent); }
+.lashing-push .straps { background: var(--strap); }
+.lashing-push ul { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 14.5px; line-height: 1.35; }
+.lashing-push li > i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; }
+.lashing-push li b { margin-left: 2px; font-size: 16px; font-weight: 700; white-space: nowrap; }
+
+/* ---- what it rests on */
+.lashing-basis > h3 { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.lashing-basis > h3 small { font-size: 14px; font-weight: 500; color: var(--ink-2); white-space: nowrap; }
+.lashing-basis .form > .cell { justify-content: start; }
+.lashing-basis .form > .cell > .value { font-size: 20px; }
+.lashing-walls { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--rule-2); }
+.lashing-walls > .cell { justify-content: start; padding-right: 6px; }
+.lashing .lashing-walls > .cell > .value { font-size: 17px; font-weight: 650; line-height: 1.15; }
+.lashing-basis > .tick { margin-top: 4px; }
+.lashing-basis > .findings-line { margin-top: 7px; }
+.lashing-fold > summary, .lashing-block > summary { display: flex; align-items: center; gap: 6px; min-height: max(36px, var(--tap)); list-style: none; color: var(--accent); font-weight: 650; cursor: pointer; }
+.lashing-fold > summary { margin-left: -4px; }
+.lashing-fold > summary::-webkit-details-marker, .lashing-block > summary::-webkit-details-marker { display: none; }
+.lashing-fold > summary svg, .lashing-block > summary svg { flex: none; transition: transform .15s; }
+.lashing-fold[open] > summary > svg, .lashing-block[open] > summary > svg { transform: rotate(180deg); }
+.lashing-fold > summary .n { display: grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: var(--r); background: var(--accent); color: var(--on-accent); font-size: 14px; font-weight: 700; line-height: 1; }
+.lashing-basis .lashing-fold > .tick:first-of-type { margin-top: 4px; }
+.lashing-basis .lashing-fold > .hint { margin-bottom: 4px; }
+
+/* ---- where the straps go */
+.lashing-sketch { position: relative; margin: 4px 0 26px; }
+.lashing-sketch svg { width: 100%; height: auto; overflow: visible; }
+.lashing-sketch rect, .lashing-sketch path { fill: none; vector-effect: non-scaling-stroke; }
+.lashing-sketch .goods { fill: var(--rule-2); stroke: var(--paper); stroke-width: 1; }
+.lashing-sketch .on { fill: var(--accent); fill-opacity: .22; }
+.lashing-sketch .hold { stroke: var(--rule); stroke-width: 1.5; }
+.lashing-sketch .strap { stroke: var(--strap); stroke-width: 2; }
+.lashing-sketch .strap.off { opacity: .35; }
+.lashing-sketch .hit { fill: transparent; cursor: pointer; }
+.lashing-sketch > b { position: absolute; top: calc(50% - 10px); min-width: 20px; height: 20px; padding: 0 5px; transform: translate(-50%, 0); display: grid; place-items: center; border-radius: var(--r); background: var(--paper); font: 700 14px/1 var(--narrow); pointer-events: none; }
+.lashing-sketch > b.on { background: var(--accent); color: var(--on-accent); }
+.lashing-rule { position: absolute; inset: calc(100% + 3px) 0 auto; height: 18px; font-size: 13px; color: var(--ink-2); }
+.lashing-rule span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+.lashing-rule span:first-child { transform: none; }
+.lashing-rule .end { transform: translateX(-100%); }
+.lashing-table th, .lashing-table td { vertical-align: top; line-height: 1.3; }
+.lashing-table thead th { border-top: 0; padding: 0 0 5px; font-size: 14px; font-weight: 600; color: var(--ink-2); vertical-align: bottom; }
+.lashing-table :is(td, th):first-child, .lashing-places .lashing-table :is(thead, tbody) :is(td, th):nth-child(2) { text-align: left; }
+.lashing-table :is(td, th):first-child { padding-left: 6px; }
+.lashing-table :is(td, th):last-child { padding-right: 6px; }
+.lashing-table th + th { padding-left: 12px; }
+.lashing-table td:last-child { font-size: 18px; font-weight: 700; line-height: 1.15; }
+.lashing-table td:last-child svg { display: inline-block; vertical-align: -3px; }
+.lashing-table .bad { color: var(--error); }
+.lashing-table small { display: block; font: 400 14px/1.3 var(--sans); color: var(--ink-2); white-space: normal; }
+.lashing-table tbody tr { cursor: pointer; }
+.lashing-table tbody tr:hover { background: var(--sheet); }
+.lashing-table tbody tr.on { background: var(--accent-soft); }
+.lashing-table tbody button { min-width: 24px; min-height: 24px; padding: 0; border: 0; border-radius: var(--r); background: none; color: var(--accent); font-weight: 650; text-align: left; }
+.lashing-places .lashing-table tbody button { display: grid; place-items: center; background: var(--accent-soft); font: 700 15px/1 var(--narrow); }
+.lashing-places .lashing-table tr.on button { background: var(--accent); color: var(--on-accent); }
+.lashing-table tfoot > tr > * { font-weight: 700; }
+.lashing-table .lashing-open, .lashing-table .lashing-open:hover { background: var(--sheet); cursor: default; }
+.lashing-table .lashing-open > td { padding: 9px 10px 11px; border-top: 0; white-space: normal; font: 400 14.5px/1.35 var(--sans); text-align: left; }
+.lashing-detail { display: grid; gap: 9px; }
+.lashing-detail ol { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 4px 8px; font-size: 16px; }
+.lashing-detail ol b { display: inline-grid; place-items: center; min-width: 22px; height: 20px; padding: 0 3px; margin-right: 4px; border: 1.5px solid var(--strap); border-radius: var(--r); background: var(--paper); font-size: 14px; line-height: 1; }
+.lashing-detail dl { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 16px; margin: 0; }
+.lashing-detail dl > div { display: flex; justify-content: space-between; gap: 8px; }
+.lashing-detail dt { color: var(--ink-2); }
+.lashing-detail dd { margin: 0; font-size: 16px; text-align: right; }
+
+/* ---- straps at hand, lists, the end */
+.lashing-hand { display: grid; grid-template-columns: 132px minmax(0, 1fr); align-items: center; gap: 12px; }
+.lashing-hand .form { --cols: 1; }
+.lashing-hand > p { font-size: 14.5px; line-height: 1.35; }
+.lashing-hand .ok { color: var(--ok); font-weight: 650; }
+.lashing-hand .warning { color: var(--warn); }
+.lashing-hand .error { color: var(--error); }
+.lashing-list { display: grid; gap: 6px; font-size: 14.5px; line-height: 1.4; }
+.lashing-list li { position: relative; padding-left: 15px; }
+.lashing-list li::before { content: ''; position: absolute; left: 1px; top: .52em; width: 5px; height: 5px; background: var(--accent); }
+.lashing-foot { display: grid; gap: 10px; }
+.lashing-foot .name { white-space: nowrap; }
+.lashing-foot > p + p { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 9px; font-size: 14.5px; line-height: 1.4; }
+.lashing-foot svg { color: var(--accent); }
+
+/* ---- the calculation line by line */
+.lashing-full { border-block: 1px solid var(--rule-2); }
+.lashing-block { border-top: 1px solid var(--rule-2); }
+.lashing-block > summary { justify-content: space-between; padding: 6px 0; color: var(--ink); line-height: 1.25; }
+.lashing-block > summary svg { color: var(--accent); }
+.lashing-block small { display: block; margin-top: 1px; font-size: 14px; font-weight: 400; color: var(--ink-2); }
+.lashing-block small.bad { color: var(--error); }
+.lashing-block[open] { padding-bottom: 12px; }
+.lashing-block > p { font-size: 15px; line-height: 1.35; }
+.lashing-step { padding-top: 8px; font-size: 14.5px; line-height: 1.35; }
+.lashing-step .eq { font-size: 15.5px; color: var(--ink-2); }
+.lashing-step .sum { font-size: 16px; line-height: 1.4; }
+.lashing-step .sum > span { display: block; font: 400 13.5px/1.3 var(--sans); color: var(--ink-2); }
+.lashing-step .sum b { font-weight: 750; white-space: nowrap; }
+.lashing-block sub { font-size: .75em; line-height: 0; }
+.lashing-symbols { display: grid; gap: 3px; margin: 0; padding: 10px 0 12px; border-top: 1px solid var(--rule-2); font-size: 14px; line-height: 1.3; color: var(--ink-2); }
+.lashing-symbols > div { display: grid; grid-template-columns: 34px minmax(0, 1fr); }
+.lashing-symbols dt { font-size: 15.5px; line-height: 1.2; color: var(--ink); }
+.lashing-symbols dd { margin: 0; }
+.lashing-symbols sub { font-size: .75em; line-height: 0; }
+.lashing-block cite { display: block; margin-top: 8px; font-style: normal; font-size: 14px; color: var(--ink-2); }
+
+/* ---- on the stage */
+.stage > .lashing-marks { inset: 0; overflow: hidden; pointer-events: none; }
+.lashing-mark { position: absolute; left: 0; top: 0; visibility: hidden; }
+.lashing-mark > span { position: absolute; transform: translate(-50%, -100%); min-width: 20px; padding: 2px 4px 1px; border-bottom: 2.5px solid var(--strap); border-radius: var(--r); background: var(--paper); color: var(--ink); font: 700 14px/1.15 var(--narrow); font-variant-numeric: tabular-nums; text-align: center; }
+.lashing-mark.on > span { border-color: color-mix(in srgb, var(--strap) 80%, #000); background: color-mix(in srgb, var(--strap) 80%, #000); color: #fff; }
+.lashing-flat { pointer-events: none; }
+.lashing-flat path { fill: none; stroke: var(--strap); }
+.lashing-flat .off { opacity: .35; }
+.lashing-flat rect { fill: var(--paper); stroke: var(--strap); stroke-width: 1.5; }
+.drawing .lashing-flat text { fill: var(--ink); font: 700 13.5px var(--narrow); text-anchor: middle; }
+
+/* Fingers: the words that are links, and the numbers in the tables that are buttons. */
+@media (pointer: coarse) {
+  .lashing-link { min-height: var(--tap); }
+  .lashing-table tbody button { min-width: var(--tap); min-height: var(--tap); }
+}

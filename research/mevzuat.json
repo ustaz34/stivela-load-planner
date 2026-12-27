@@ -1,0 +1,3523 @@
+{
+  "schema_version": "1.1",
+  "topic": "legal weight and dimension limits, overload fines, liability, cargo securing",
+  "as_of": "2026-12-22",
+  "second_review": {
+    "done_on": "2026-12-23",
+    "method_tr": "Kaynaklar ikinci kez indirildi. Alıntılar, sınır değerleri, dingil aralığı koşulları, 2026 ceza tutarları ve yürürlük durumu asıl metinle yeniden karşılaştırıldı.",
+    "result_tr": "Ağırlık ve boyut sınırlarında ve 2026 ceza tutarlarında yanlış sayı bulunmadı. Düzeltilenler: birden çok ihlalde ceza hesabı, araç tutma eşiğinin açıklaması, AB'deki bazı şartlar ve kapsam, eksik kalan hükümler. En önemli eksik araç yapım yönetmeliğiydi (AİTM Ek I): tahrikli dingile en az %25 yük kuralı Türkiye'de de var; 19 t'lik ikili grup ile 32 t'lik 4 dingilli kamyonun şartları da orada.",
+    "in_force_check_tr": "1/8/2026 – 23/12/2026 arasındaki Resmî Gazete günlük fihristleri tarandı (145 gün): KTK m.65'i değiştiren kanun veya Anayasa Mahkemesi kararı yok. AİTM'nin on bir değişikliğinin (sonuncusu RG 27/8/2026-33353) hiçbiri Ek I'e dokunmuyor.",
+    "not_checked_tr": [
+      "Resmî Gazete'nin mükerrer sayıları (günlük fihristlerde görünmüyor).",
+      "Konsey'in 16/12/2026 tarihli basın açıklaması ve 16992/26 sayılı uzlaşma metni (açılamadı).",
+      "KGM'nin uygulaması ve AB ülkelerinin ulusal sınırları ile cezaları."
+    ]
+  },
+  "language": "tr",
+  "how_to_read_tr": [
+    "Bütün ağırlıklar kg, uzunluklar metre, tutarlar Türk lirasıdır.",
+    "Alıntılarda ' … ' atlanan metni gösterir; tablo satırlarında başlık, satır ve değeri ayırır.",
+    "spacing_min_inclusive / spacing_max_inclusive sınırın dahil olup olmadığını söyler. null = kural bu alanı ayırt etmiyor veya üst sınır yok.",
+    "is_default=false satırlar yalnız condition_tr sağlanıyorsa kullanılır; aksi halde aynı aralığın is_default=true satırı geçerlidir. Böyle bir satır yoksa (örneğin EU-GR-M4) metinde değer yoktur: ürün değer uydurmamalı, kullanıcıdan belgedeki değeri istemeli.",
+    "driven=null: metin tahrikli/tahriksiz ayrımı yapmıyor.",
+    "Uygulanacak sınır = yasal toplam, yasal dingil grubu sınırları, tescil belgesindeki değer ve fabrikanın verdiği dingil kapasitesinin en küçüğü.",
+    "status alanı 'draft', 'provisional' veya 'calculated' olan hiçbir değer yürürlükteki hukuk değildir.",
+    "vehicle_held=null: kaynaklar çelişiyor veya cevap tartılan ağırlığa bağlı. Bu durumda TR.vehicle_hold_rule kullanılır.",
+    "AİTM = Araçların İmal, Tadil ve Montajı Hakkında Yönetmelik (araç yapım ve onay kuralları)."
+  ],
+  "TR": {
+    "scope": [
+      {
+        "id": "TR-SC-1",
+        "rule_tr": "Uluslararası taşımada ikili ve çok taraflı anlaşmaların hükümleri saklı. Bir anlaşma buradaki sınırları değiştiriyor olabilir; anlaşmalar okunmadı.",
+        "article": "KTK m.65/10",
+        "quote": "Uluslararası yük ve yolcu taşımacılığına ilişkin konularda ikili ve çok taraflı anlaşma hükümleri saklıdır.",
+        "source_id": "TR_KTK",
+        "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2918.pdf"
+      }
+    ],
+    "axle_limits": [
+      {
+        "id": "TR-AX-1-ND",
+        "group": "single",
+        "vehicle_side": "any",
+        "axle_count": 1,
+        "driven": false,
+        "spacing_min_m": null,
+        "spacing_max_m": null,
+        "spacing_min_inclusive": null,
+        "spacing_max_inclusive": null,
+        "limit_kg": 10000,
+        "is_default": true,
+        "condition_code": null,
+        "condition_tr": null,
+        "article": "KTY m.128/1-d/1",
+        "quote": "Tahriksiz tek dingilde … 10 ton",
+        "source_id": "TR_KTY",
+        "url": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.8182.pdf"
+      },
+      {
+        "id": "TR-AX-1-D",
+        "group": "single",
+        "vehicle_side": "any",
+        "axle_count": 1,
+        "driven": true,
+        "spacing_min_m": null,
+        "spacing_max_m": null,
+        "spacing_min_inclusive": null,
+        "spacing_max_inclusive": null,
+        "limit_kg": 11500,
+        "is_default": true,
+        "condition_code": null,
+        "condition_tr": null,
+        "article": "KTY m.128/1-d/1",
+        "quote": "Tahrikli tek dingilde … 11,5 ton",
+        "source_id": "TR_KTY",
+        "url": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.8182.pdf"
+      },
+      {
+        "id": "TR-AX-2M-A",
+        "group": "tandem",
+        "vehicle_side": "motor_vehicle",
+        "axle_count": 2,
+        "driven": null,
+        "spacing_min_m": 0.0,
+        "spacing_max_m": 1.0,
+        "spacing_min_inclusive": true,
+        "spacing_max_inclusive": false,
+        "limit_kg": 11500,
+        "is_default": true,
+        "condition_code": null,
+        "condition_tr": null,
+        "article": "KTY m.128/1-d/1",
+        "quote": "İki dingilli motorlu araçlarda aks grubu ağırlığı en çok; … Dingiller arası mesafe 1m’den az ise (d<1m) … 11,5 ton",
+        "source_id": "TR_KTY",
+        "url": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.8182.pdf"
+      },
+      {
+        "id": "TR-AX-2M-B",
+        "group": "tandem",
+        "vehicle_side": "motor_vehicle",
+        "axle_count": 2,
+        "driven": null,
+        "spacing_min_m": 1.0,
+        "spacing_max_m": 1.3,
+        "spacing_min_inclusive": true,
+        "spacing_max_inclusive": false,
+        "limit_kg": 16000,
+        "is_default": true,
+        "condition_code": null,
+        "condition_tr": null,
+        "article": "KTY m.128/1-d/1",
+        "quote": "İki dingilli motorlu araçlarda aks grubu ağırlığı en çok; … Dingiller arası mesafe 1 m ile 1.3 m arası ise (1 m ≤ d< 1.3 m) … 16 ton",
+        "source_id": "TR_KTY",
+        "url": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.8182.pdf"
+      },
+      {
+        "id": "TR-AX-2M-C",
+        "group": "tandem",
+        "vehicle_side": "motor_vehicle",
+        "axle_count": 2,
+        "driven": null,
+        "spacing_min_m": 1.3,
+        "spacing_max_m": 1.8,
+        "spacing_min_inclusive": true,
+        "spacing_max_inclusive": false,
+        "limit_kg": 18000,
+        "is_default": true,
+        "condition_code": null,
+        "condition_tr": null,
+        "article": "KTY m.128/1-d/1",
+        "quote": "İki dingilli motorlu araçlarda aks grubu ağırlığı en çok; … Dingiller arası mesafe 1.3 ile 1.8 m arası ise (1.3 m ≤ d< 1.8 m) … 18 ton",
+        "source_id": "TR_KTY",
+        "url": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.8182.pdf"
+      },
+      {
+        "id": "TR-AX-2M-C19",
+        "group": "tandem",
+        "vehicle_side": "motor_vehicle",
+        "axle_count": 2,
+        "driven": null,
+        "spacing_min_m": 1.3,
+        "spacing_max_m": 1.8,
+        "spacing_min_inclusive": true,
+        "spacing_max_inclusive": false,
+        "limit_kg": 19000,
+        "is_default": false,
+        "condition_code": "TWIN_TYRE_AIR_SUSP_OR_9500KG",
+        "condition_tr": "Tahrikli dingilde çift lastik ve havalı (veya eşdeğer sayılan) süspansiyon; ya da her tahrikli dingil çift lastikli ve hiçbir dingil 9,5 tonu aşmıyor.",
+        "note_tr": "KTY şart için tip onay yönetmeliğine veya AİTM'ye yollama yapıyor; buradaki şart AİTM'den. Araç belgesinde 19 t yazmıyorsa 18 t kullanın.",
+        "article": "KTY m.128/1-d/1",
+        "quote": "İki dingilli motorlu araçlarda aks grubu ağırlığı en çok; … Dingiller arası mesafe 1.3 m ile 1.8 m arası ise (1.3 m ≤ d< 1.8 m) (Motorlu … 19 ton … Araçlar ve Römorkları Tip Onay Yönetmeliği veya Araçların İmal, Tadil ve Montajı Hakkında Yönetmelikte belirtilen şartlarla)",
+        "source_id": "TR_KTY",
+        "url": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.8182.pdf",
+        "condition": {
+          "article": "AİTM Ek I, 3.4.3",
+          "quote": "tahrikli dingilin, çift lastikle ve havalı süspansiyon sistemi ile … donatılmış olduğu veya her bir tahrikli dingilin çift lastikli olduğu ve her bir dingilin azami ağırlığının 9,5 tonu aşmadığı durumlarda 19 tondur.",
+          "source_id": "TR_AITM_EK",
+          "url": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.22969-Ek.docx"
+        }
+      },
+      {
+        "id": "TR-AX-2T-A",
+        "group": "tandem",
+        "vehicle_side": "trailer_semitrailer",
+        "axle_count": 2,
+        "driven": false,
+        "spacing_min_m": 0.0,
+        "spacing_max_m": 1.0,
+        "spacing_min_inclusive": true,
+        "spacing_max_inclusive": false,
+        "limit_kg": 11000,
+        "is_default": true,
+        "condition_code": null,
+        "condition_tr": null,
+        "article": "KTY m.128/1-d/1",
+        "quote": "İki dingilli römork ve yarı römorklarda aks grubu ağırlığı en çok; … Dingiller arası mesafe 1m’den az ise (d<1m) … 11 ton",
+        "source_id": "TR_KTY",
+        "url": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.8182.pdf"
+      },
+      {
+        "id": "TR-AX-2T-B",
+        "group": "tandem",
+        "vehicle_side": "trailer_semitrailer",
+        "axle_count": 2,
+        "driven": false,
+        "spacing_min_m": 1.0,
+        "spacing_max_m": 1.3,
+        "spacing_min_inclusive": true,
+        "spacing_max_inclusive": false,
+        "limit_kg": 16000,
+        "is_default": true,
+        "condition_code": null,
+        "condition_tr": null,
+        "article": "KTY m.128/1-d/1",
+        "quote": "İki dingilli römork ve yarı römorklarda aks grubu ağırlığı en çok; … Dingiller arası mesafe 1 m ile 1.3 m arası ise (1 m ≤ d< 1.3 m) … 16 ton",
+        "source_id": "TR_KTY",
+        "url": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.8182.pdf"
+      },
+      {
+        "id": "TR-AX-2T-C",
+        "group": "tandem",
+        "vehicle_side": "trailer_semitrailer",
+        "axle_count": 2,
+        "driven": false,
+        "spacing_min_m": 1.3,
+        "spacing_max_m": 1.8,
+        "spacing_min_inclusive": true,
+        "spacing_max_inclusive": false,
+        "limit_kg": 18000,
+        "is_default": true,
+        "condition_code": null,
+        "condition_tr": null,
+        "article": "KTY m.128/1-d/1",
+        "quote": "İki dingilli römork ve yarı römorklarda aks grubu ağırlığı en çok; … Dingiller arası mesafe 1.3 ile 1.8 m arası ise (1.3 m ≤ d< 1.8 m) … 18 ton",
+        "source_id": "TR_KTY",
+        "url": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.8182.pdf"
+      },
+      {
+        "id": "TR-AX-2T-D",
+        "group": "tandem",
+        "vehicle_side": "trailer_semitrailer",
+        "axle_count": 2,
+        "driven": false,
+        "spacing_min_m": 1.8,
+        "spacing_max_m": null,
+        "spacing_min_inclusive": true,
+        "spacing_max_inclusive": null,
+        "limit_kg": 20000,
+        "is_default": true,
+        "condition_code": null,
+        "condition_tr": null,
+        "article": "KTY m.128/1-d/1",
+        "quote": "İki dingilli römork ve yarı römorklarda aks grubu ağırlığı en çok; … Dingiller arası mesafe 1.8 m veya daha büyük ise (1.8 m ≤ d) … 20 ton",
+        "source_id": "TR_KTY",
+        "url": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.8182.pdf"
+      },
+      {
+        "id": "TR-AX-3-A",
+        "group": "tridem",
+        "vehicle_side": "any",
+        "axle_count": 3,
+        "driven": null,
+        "spacing_min_m": 0.0,
+        "spacing_max_m": 1.3,
+        "spacing_min_inclusive": true,
+        "spacing_max_inclusive": true,
+        "limit_kg": 21000,
+        "is_default": true,
+        "condition_code": null,
+        "condition_tr": null,
+        "note_tr": "Üst sınır dahil: tam 1,30 m'de 21 t geçerli. KTY üç dingilli grupta araç türü ayırmıyor; AİTM Ek I 3.3.3 aynı değerleri yalnız römork ve yarı römork için yazıyor.",
+        "article": "KTY m.128/1-d/1",
+        "quote": "Üç dingilli aks grubu ağırlığı en çok; … Dingiller arası mesafe 1.3 m veya daha az ise ( d ≤ 1.3 m) … 21 ton",
+        "source_id": "TR_KTY",
+        "url": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.8182.pdf"
+      },
+      {
+        "id": "TR-AX-3-B",
+        "group": "tridem",
+        "vehicle_side": "any",
+        "axle_count": 3,
+        "driven": null,
+        "spacing_min_m": 1.3,
+        "spacing_max_m": 1.4,
+        "spacing_min_inclusive": false,
+        "spacing_max_inclusive": true,
+        "limit_kg": 24000,
+        "is_default": true,
+        "condition_code": null,
+        "condition_tr": null,
+        "note_tr": "1,30 m hariç, 1,40 m dahil. 1,40 m'den büyük aralık için metinde değer yok (undefined_ranges).",
+        "article": "KTY m.128/1-d/1",
+        "quote": "Üç dingilli aks grubu ağırlığı en çok; … Dingiller arası mesafe 1.3 m ile 1.4 m arası ise (1.3 m < d ≤ 1.4 m) … 24 ton",
+        "source_id": "TR_KTY",
+        "url": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.8182.pdf"
+      }
+    ],
+    "axle_limits_undefined_ranges": [
+      {
+        "group": "tridem",
+        "vehicle_side": "any",
+        "spacing_min_m": 1.4,
+        "spacing_min_inclusive": false,
+        "spacing_max_m": null,
+        "note_tr": "KTY m.128, 16744 sayılı Yönetmelik m.5 ve AİTM Ek I, 1,4 m'den büyük aralıklı üç dingilli grup için sınır vermiyor. Ürün değer uydurmamalı; kullanıcıdan tescil belgesindeki değeri istemeli.",
+        "article": "KTY m.128/1-d/1",
+        "url": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.8182.pdf"
+      },
+      {
+        "group": "tandem",
+        "vehicle_side": "motor_vehicle",
+        "spacing_min_m": 1.8,
+        "spacing_min_inclusive": true,
+        "spacing_max_m": null,
+        "note_tr": "Motorlu araçta aralığı 1,8 m ve üstü olan iki dingilli grup için KTY'de ve AİTM'de değer yok (römorkta 20 t satırı var).",
+        "article": "KTY m.128/1-d/1",
+        "url": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.8182.pdf"
+      }
+    ],
+    "axle_rules": [
+      {
+        "id": "TR-AXR-1",
+        "rule_tr": "Çekicinin dingil kapasitesi yasal sınırdan en çok %20 yüksek olabilir ama yolda yine tablo sınırı geçerlidir. Üretici kataloğundaki yüksek dingil kapasitesi ek yük hakkı vermez.",
+        "article": "KTY m.128/3-a/1",
+        "quote": "Bu araçlar karayolunda seyrederken azami dingil ağırlıkları ile azami yüklü ağırlık değerleri aşılamaz.",
+        "source_id": "TR_KTY",
+        "url": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.8182.pdf"
+      },
+      {
+        "id": "TR-AXR-2",
+        "rule_tr": "Geçerli sınır = tescil belgesindeki azami yüklü ağırlık ile yasal sınırın küçüğü; toplam uygun olsa bile her dingil grubu ayrıca denetlenir. Kamyonet ve panelvan için bağlayıcı değer tescil belgesindeki değerdir.",
+        "article": "16744 sayılı Yön. m.6/1-b",
+        "quote": "Taşıtların tescil belgelerinde belirtilen azami yüklü ağırlıklar aşılamaz, bu ağırlıklar aşılmamış olsa bile azami dingil ağırlıkları aşılacak şekilde yükleme yapılamaz.",
+        "source_id": "TR_YUKLEME",
+        "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=16744&MevzuatTur=7&MevzuatTertip=5"
+      },
+      {
+        "id": "TR-AXR-3",
+        "rule_tr": "Denetimde fabrikanın verdiği teknik kapasite de esas alınır. Aracın dingil kapasitesi tablo sınırından düşükse düşük olanı kullanın (bu bizim güvenli yorumumuz).",
+        "article": "KTY m.128/3",
+        "quote": "Ağırlıkların ve boyutların tetkikinde, araçların imal ve monte edilmiş oldukları fabrikaca verilen orijinal teknik kapasite değerleri esas alınır.",
+        "source_id": "TR_KTY",
+        "url": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.8182.pdf"
+      }
+    ],
+    "gross_limits": [
+      {
+        "id": "TR-GR-2",
+        "vehicle_types": [
+          "motor_vehicle",
+          "trailer"
+        ],
+        "axles_total": 2,
+        "axles_total_min": null,
+        "motor_axles": null,
+        "trailer_axles": null,
+        "limit_kg": 18000,
+        "is_default": true,
+        "condition_code": null,
+        "condition_tr": null,
+        "article": "KTY m.128/1-d/2",
+        "quote": "İki dingilli motorlu araçlar ve römorklarda … 18 ton",
+        "source_id": "TR_KTY",
+        "url": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.8182.pdf"
+      },
+      {
+        "id": "TR-GR-T3",
+        "vehicle_types": [
+          "trailer"
+        ],
+        "axles_total": 3,
+        "axles_total_min": null,
+        "motor_axles": 0,
+        "trailer_axles": 3,
+        "limit_kg": 24000,
+        "is_default": true,
+        "condition_code": null,
+        "condition_tr": null,
+        "note_tr": "KTY m.128'de satır yok; değer AİTM'den. Yarı römorka uygulamayın: orada yükün bir kısmını çekici taşır, sınır dingil grubu ile katar toplamıdır (bu bizim yorumumuz).",
+        "article": "AİTM Ek I, 3.1.2",
+        "quote": "Üç dingilli römorklar … 24 ton",
+        "source_id": "TR_AITM_EK",
+        "url": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.22969-Ek.docx"
+      },
+      {
+        "id": "TR-GR-3",
+        "vehicle_types": [
+          "motor_vehicle"
+        ],
+        "axles_total": 3,
+        "axles_total_min": null,
+        "motor_axles": 3,
+        "trailer_axles": 0,
+        "limit_kg": 25000,
+        "is_default": true,
+        "condition_code": null,
+        "condition_tr": null,
+        "article": "KTY m.128/1-d/2",
+        "quote": "Üç dingilli motorlu araçlarda … 25 ton",
+        "source_id": "TR_KTY",
+        "url": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.8182.pdf"
+      },
+      {
+        "id": "TR-GR-3-26",
+        "vehicle_types": [
+          "motor_vehicle"
+        ],
+        "axles_total": 3,
+        "axles_total_min": null,
+        "motor_axles": 3,
+        "trailer_axles": 0,
+        "limit_kg": 26000,
+        "is_default": false,
+        "condition_code": "TWIN_TYRE_AIR_SUSP_OR_9500KG",
+        "condition_tr": "Tahrikli dingilde çift lastik ve havalı (veya eşdeğer sayılan) süspansiyon; ya da her tahrikli dingil çift lastikli ve hiçbir dingil 9,5 tonu aşmıyor.",
+        "article": "KTY m.128/1-d/2 (aynı satır: 16744 sayılı Yön. m.5/1-ç/2)",
+        "quote": "her bir tahrikli dingilin çift lastikli olduğu ve her bir dingilin azami ağırlığının 9,5 tonu aşmadığı durumlarda 26 tondur",
+        "source_id": "TR_YUKLEME",
+        "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=16744&MevzuatTur=7&MevzuatTertip=5"
+      },
+      {
+        "id": "TR-GR-ART3",
+        "vehicle_types": [
+          "articulated",
+          "articulated_bus"
+        ],
+        "axles_total": 3,
+        "axles_total_min": null,
+        "motor_axles": null,
+        "trailer_axles": null,
+        "limit_kg": 28000,
+        "is_default": true,
+        "condition_code": null,
+        "condition_tr": null,
+        "article": "KTY m.128/1-d/2",
+        "quote": "Üç dingilli yarı römorklu araçlarla mafsallı otobüslerde … 28 ton",
+        "source_id": "TR_KTY",
+        "url": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.8182.pdf"
+      },
+      {
+        "id": "TR-GR-4",
+        "vehicle_types": [
+          "motor_vehicle"
+        ],
+        "axles_total": 4,
+        "axles_total_min": null,
+        "motor_axles": 4,
+        "trailer_axles": 0,
+        "limit_kg": 32000,
+        "is_default": true,
+        "condition_code": null,
+        "condition_tr": null,
+        "note_tr": "KTY m.128 şart yazmıyor. Araç onayında ise AİTM, AB ile aynı şartları arıyor ve ağırlığı ilk ve son dingil arasındaki mesafeye bağlıyor (TR-REQ-2). Bu yüzden tescil belgesindeki ağırlık 32 t'den düşük olabilir; belgedeki değeri isteyin.",
+        "article": "KTY m.128/1-d/2",
+        "quote": "Dört dingilli motorlu araçlarda … 32 ton",
+        "source_id": "TR_KTY",
+        "url": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.8182.pdf",
+        "approval_condition": {
+          "article": "AİTM Ek I, 3.2.3",
+          "quote": "İki dümenlenebilir dingile sahip dört dingilli motorlu araçlarda azami yüklü kütle, tahrikli dingilin, çift lastikle ve havalı süspansiyon sistemi ile … donatılmış olduğu veya her bir tahrikli dingilin çift lastikli olduğu ve her bir dingilin azami ağırlığının 9,5 tonu aşmadığı durumlarda 32 tondur.",
+          "source_id": "TR_AITM_EK",
+          "url": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.22969-Ek.docx"
+        }
+      },
+      {
+        "id": "TR-GR-COMB4",
+        "vehicle_types": [
+          "articulated",
+          "road_train"
+        ],
+        "axles_total": 4,
+        "axles_total_min": null,
+        "motor_axles": null,
+        "trailer_axles": null,
+        "limit_kg": 36000,
+        "is_default": true,
+        "condition_code": null,
+        "condition_tr": null,
+        "article": "KTY m.128/1-d/2",
+        "quote": "Dört dingilli römorklu ve yarı römorklu araçlarda … 36 ton",
+        "source_id": "TR_KTY",
+        "url": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.8182.pdf"
+      },
+      {
+        "id": "TR-GR-ART4-38",
+        "vehicle_types": [
+          "articulated"
+        ],
+        "axles_total": 4,
+        "axles_total_min": null,
+        "motor_axles": null,
+        "trailer_axles": 2,
+        "limit_kg": 38000,
+        "is_default": false,
+        "condition_code": "SEMITRAILER_GROUP_20T",
+        "condition_tr": "Yarı römork dingil grubu ağırlığı 20 ton olan araçlarda.",
+        "article": "KTY m.128/1-d/2",
+        "quote": "Dört dingilli yarı römorklu araçlarda yarı römork dingil grubu ağırlığı 20 ton … 38 ton",
+        "source_id": "TR_KTY",
+        "url": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.8182.pdf"
+      },
+      {
+        "id": "TR-GR-COMB5",
+        "vehicle_types": [
+          "articulated",
+          "road_train"
+        ],
+        "axles_total": null,
+        "axles_total_min": 5,
+        "motor_axles": null,
+        "trailer_axles": null,
+        "limit_kg": 40000,
+        "is_default": true,
+        "condition_code": null,
+        "condition_tr": null,
+        "note_tr": "Standart TIR (2 dingilli çekici + 3 dingilli yarı römork) bu satıra girer.",
+        "article": "KTY m.128/1-d/2",
+        "quote": "Beş veya daha çok dingilli yarı römorklu veya römorklu katarlarda … 40 ton",
+        "source_id": "TR_KTY",
+        "url": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.8182.pdf"
+      },
+      {
+        "id": "TR-GR-ISO40",
+        "vehicle_types": [
+          "articulated"
+        ],
+        "axles_total": null,
+        "axles_total_min": null,
+        "motor_axles": 3,
+        "trailer_axles": [
+          2,
+          3
+        ],
+        "limit_kg": 44000,
+        "is_default": false,
+        "condition_code": "ISO_40FT_CONTAINER_AND_3AXLE_TRACTOR",
+        "condition_tr": "Yalnız 40 ft ISO konteyner taşınırken VE çekici 3 dingilli iken.",
+        "note_tr": "2 dingilli çekiciyle 44 t hakkı yok; tabloda 42 t satırı da yok. Metin 20 ft, 45 ft ve swap body için bu hakkı yazmıyor.",
+        "article": "KTY m.128/1-d/2",
+        "quote": "40 ft. boyutunda ISO Konteyner taşıyan iki veya üç dingilli yarı-römorka … 44 ton … sahip üç dingilli motorlu araçlarda",
+        "source_id": "TR_KTY",
+        "url": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.8182.pdf"
+      }
+    ],
+    "gross_limits_not_in_text_tr": [
+      "2 dingilli çekici + 3 dingilli yarı römork ile konteyner için 42 t (AB'de var, Türkiye'de satır yok)",
+      "Beş veya daha çok dingilli römorksuz kamyon (KTY m.128'de satır yok)",
+      "2 dingilli kamyon + tek dingilli römork (KTY m.128'de satır yok)"
+    ],
+    "alternative_fuel_extra": [
+      {
+        "id": "TR-ALT-1",
+        "alt_fuel_extra_max_kg": 1000,
+        "zero_emission_extra_max_kg": 1000,
+        "motor_vehicle_only": true,
+        "rule_tr": "AİTM, alternatif yakıtlı 2 ve 3 dingilli motorlu araçta en çok 1 t ek ağırlığa izin veriyor. Elektrikli araç da alternatif yakıtlı sayılıyor; onun için ayrı bir değer yok. KTY m.128'de bu ek hiç yok (conflicts: C8). Eki yalnız tescil belgesinde yazıyorsa kullanın.",
+        "applies_to_rows": [
+          "TR-GR-2",
+          "TR-GR-3",
+          "TR-GR-3-26"
+        ],
+        "article": "AİTM Ek I, 3.2.1 ve 3.2.2",
+        "quote": "Alternatif yakıt teknolojisinden kaynaklanan ek ağırlık nedeniyle izin verilen azami yüklü kütlenin 1 tona kadar artırılmasına izin verilir.",
+        "source_id": "TR_AITM_EK",
+        "url": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.22969-Ek.docx",
+        "definition": {
+          "article": "AİTM m.4/1-h",
+          "quote": "potansiyeli olan aşağıdaki yakıtları veya güç kaynaklarını, 1) Elektrik,",
+          "source_id": "TR_AITM",
+          "url": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.22969.pdf"
+        }
+      }
+    ],
+    "other_requirements": [
+      {
+        "id": "TR-REQ-1",
+        "code": "DRIVE_AXLE_MIN_25PCT",
+        "value": 0.25,
+        "rule_tr": "Yük taşıyan motorlu araçta ve katarda tahrikli dingil(ler) toplam yüklü ağırlığın en az %25'ini taşımalı. 40 t'lik TIR'da en az 10 t demektir (hesap).",
+        "article": "AİTM Ek I, 13",
+        "quote": "M2, M3 ve N kategorisi araç veya araç katarının tahrikli dingili veya tahrikli dingilleri üzerine gelen ağırlık, araç veya katarın toplam yüklü ağırlığının %25’ inden az olamaz.",
+        "source_id": "TR_AITM_EK",
+        "url": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.22969-Ek.docx"
+      },
+      {
+        "id": "TR-REQ-2",
+        "code": "FOUR_AXLE_5X_WHEELBASE",
+        "value": 5,
+        "rule_tr": "4 dingilli kamyonda azami ağırlık (t) ≤ 5 × ilk ve son dingil arası mesafe (m). 32 t için en az 6,40 m gerekir (hesap).",
+        "article": "AİTM Ek I, 2.13",
+        "quote": "Dört dingilli bir motorlu aracın izin verilen azami ağırlığı, aracın en ön ve en arka dingillerinin arasındaki mesafenin her metresi için beş ton olarak hesaplanan değeri aşamaz.",
+        "source_id": "TR_AITM_EK",
+        "url": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.22969-Ek.docx"
+      },
+      {
+        "id": "TR-REQ-3",
+        "code": "ROAD_TRAIN_AXLE_GAP",
+        "value": 3.0,
+        "rule_tr": "Kamyon arka dingili ile römork ön dingili arası en az 3,00 m (kamyonet ve yarı römork hariç).",
+        "article": "AİTM Ek I, 2.12",
+        "quote": "Bir motorlu aracın (M1, N1 hariç) arka dingili ve bir römorkun (yarı römork hariç) ön dingili arasındaki mesafe 3,00 metreden az olamaz.",
+        "source_id": "TR_AITM_EK",
+        "url": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.22969-Ek.docx"
+      },
+      {
+        "id": "TR-REQ-4",
+        "code": "KINGPIN_FRONT_RADIUS",
+        "value": 2.04,
+        "rule_tr": "King pin ile yarı römorkun ön noktaları arası en çok 2,04 m.",
+        "article": "AİTM Ek I, 2.14",
+        "quote": "Yarı-römorklarda king pin ekseni ile yarı römorkun önündeki herhangi bir nokta arasında ölçülen yatay mesafe 2,04 metreyi aşamaz.",
+        "source_id": "TR_AITM_EK",
+        "url": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.22969-Ek.docx"
+      },
+      {
+        "id": "TR-REQ-5",
+        "code": "KINGPIN_REAR",
+        "value": 12.0,
+        "rule_tr": "King pin ile yarı römork arkası arası en çok 12,00 m.",
+        "article": "AİTM Ek I, 2.9",
+        "quote": "Beşinci teker king pin ekseni ile yarı-römork arkası arasındaki en fazla uzunluk 12,00 metredir.",
+        "source_id": "TR_AITM_EK",
+        "url": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.22969-Ek.docx"
+      }
+    ],
+    "other_requirements_basis": {
+      "id": "TR-REQ-0",
+      "rule_tr": "Bu şartlar araç yapım ve onay yönetmeliğinden (AİTM) geliyor. KTY m.63, araçların kullanma bakımından da bu yönetmeliğe uymasını istiyor. KTK m.65'te bunlara özel ceza satırı yok; üründe ceza değil, uygunluk uyarısı olarak gösterin.",
+      "article": "KTY m.63/1",
+      "quote": "Araçların; yapım, kullanma, karayoluna uygunluk ve trafik güvenliği bakımından … Araçların İmal, Tadil ve Montajı Hakkındaki Yönetmelik ve buna paralel olarak çıkarılacak diğer yönetmelik hükümlerine uygun durumda olması mecburidir.",
+      "source_id": "TR_KTY",
+      "url": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.8182.pdf"
+    },
+    "dimensions": {
+      "applies_note_tr": "Sınırlar yüklü ve yüksüz araç için geçerlidir; taşan yük de toplam ölçüye girer.",
+      "applies_quote": "Karayollarında seyreden araçların yüklü ve yüksüz olarak uyacakları boyutların",
+      "applies_url": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.8182.pdf",
+      "width": [
+        {
+          "id": "TR-D-W1",
+          "applies_to": "genel",
+          "max_m": 2.55,
+          "article": "KTY m.128/1-a",
+          "quote": "Araçların azami genişliği … 2,55 metre",
+          "source_id": "TR_KTY",
+          "url": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.8182.pdf"
+        },
+        {
+          "id": "TR-D-W2",
+          "applies_to": "frigorifik taşıtın yalnız frigorifik yapısı (yan duvarları yalıtım dahil en az 45 mm)",
+          "max_m": 2.6,
+          "article": "KTY m.128/1-a",
+          "quote": "Frigorifik taşıtların yalnız frigorifik yapılarında … 2,60 metre",
+          "source_id": "TR_KTY",
+          "url": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.8182.pdf",
+          "condition": {
+            "article": "AİTM Ek I, 2.2.1",
+            "quote": "Frigorifik araç üst yapıları, yan duvar kalınlıklarının izolasyonlu olarak en az 45 mm olması koşulu ile 2,60 metre genişlik istisnasından yararlanabilirler.",
+            "source_id": "TR_AITM_EK",
+            "url": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.22969-Ek.docx"
+          }
+        }
+      ],
+      "height": [
+        {
+          "id": "TR-D-H1",
+          "applies_to": "genel",
+          "max_m": 4.0,
+          "article": "KTY m.128/1-b",
+          "quote": "Araçların azami yüksekliği … 4,00 metre",
+          "source_id": "TR_KTY",
+          "url": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.8182.pdf"
+        }
+      ],
+      "length": [
+        {
+          "id": "TR-D-L1",
+          "applies_to": "otobüs dışındaki motorlu araç (kamyon, kamyonet, çekici)",
+          "max_m": 12.0,
+          "article": "KTY m.128/1-c",
+          "quote": "Otobüs dışındaki motorlu araçlarda … 12,00 metre",
+          "source_id": "TR_KTY",
+          "url": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.8182.pdf"
+        },
+        {
+          "id": "TR-D-L2",
+          "applies_to": "römork",
+          "max_m": 12.0,
+          "article": "KTY m.128/1-c",
+          "quote": "Römorklarda … 12,00 metre",
+          "source_id": "TR_KTY",
+          "url": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.8182.pdf"
+        },
+        {
+          "id": "TR-D-L3",
+          "applies_to": "çekici + yarı römork",
+          "max_m": 16.5,
+          "article": "KTY m.128/1-c",
+          "quote": "Yarı römorklu araçlarda … 16,50 metre",
+          "source_id": "TR_KTY",
+          "url": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.8182.pdf"
+        },
+        {
+          "id": "TR-D-L4",
+          "applies_to": "kamyon + römork",
+          "max_m": 18.75,
+          "note_tr": "16744 sayılı Yönetmelik'in listesinde bu satır yok; KTY m.128'de var.",
+          "article": "KTY m.128/1-c",
+          "quote": "Römorklu kamyonlarda … 18,75 metre",
+          "source_id": "TR_KTY",
+          "url": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.8182.pdf"
+        },
+        {
+          "id": "TR-D-L5",
+          "applies_to": "iki römorklu katar",
+          "max_m": 22.0,
+          "article": "KTY m.128/1-c",
+          "quote": "İki römorklu katarlarda … 22,00 metre",
+          "source_id": "TR_KTY",
+          "url": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.8182.pdf"
+        },
+        {
+          "id": "TR-D-L6",
+          "applies_to": "kamyon + römork: yükleme alanı (ara boşluk hariç)",
+          "max_m": 15.65,
+          "article": "AİTM Ek I, 2.10",
+          "quote": "kamyonun en arkası ile römorkun en önü arasındaki mesafe düşülerek bulunan en fazla mesafe 15,65 metredir.",
+          "source_id": "TR_AITM_EK",
+          "url": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.22969-Ek.docx"
+        },
+        {
+          "id": "TR-D-L7",
+          "applies_to": "kamyon + römork: yükleme alanı (ara boşluk dahil)",
+          "max_m": 16.4,
+          "article": "AİTM Ek I, 2.11",
+          "quote": "kamyonun kasasının kabinin arkasında kalan en ön dış noktası ile römork kasasının en dış arka noktası arasındaki en fazla mesafe 16,40 metredir.",
+          "source_id": "TR_AITM_EK",
+          "url": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.22969-Ek.docx"
+        }
+      ],
+      "container_height": {
+        "id": "TR-D-CONT",
+        "max_m": 4.0,
+        "rule_tr": "Konteyner ve araç taşıyan araçlar da gabari sınırına tabi. Onlara tanınan geçiş süresi 1/7/2014'te bitti; yüksek (high cube) konteynerde de yükseklik sınırı 4,00 m.",
+        "article": "16744 sayılı Yön. geçici m.1",
+        "quote": "konteyner taşıyan araçlar ile araç taşımak amacıyla özel olarak imal edilmiş araçların yaptıkları taşımalar için söz konusu taşımaları yapan araçların gerekli teknik dönüşümüne imkan vermek üzere 1/7/2014 tarihinden itibaren uygulanır.",
+        "source_id": "TR_YUKLEME",
+        "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=16744&MevzuatTur=7&MevzuatTertip=5"
+      },
+      "containers_count": {
+        "id": "TR-D-CNT",
+        "rule_tr": "Konteyner araç uzunluğuna, yükleme alanına ve king pin – arka mesafesine dahildir. 45 ft konteyner için AB'deki 15 cm'lik ek Türk metinlerinde yok.",
+        "article": "AİTM Ek I, 2.6",
+        "quote": "Sökülebilen üstyapılar ve standartlaştırılmış yük elemanları, örneğin konteynerler, bu Ekin madde 2.1, madde 2.8, madde 2.9, madde 2.10 ve madde 2.11’de tanımlanan boyutlara dâhil edilir.",
+        "source_id": "TR_AITM_EK",
+        "url": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.22969-Ek.docx"
+      },
+      "load_overhang": {
+        "id": "TR-D-OH",
+        "front_max_m": 1.0,
+        "rear_max_m": 2.0,
+        "side_max_m": 0.0,
+        "note_tr": "Taşma payı toplam uzunluk sınırını (örneğin 16,50 m) büyütmez.",
+        "article": "16744 sayılı Yön. m.6/1-h",
+        "quote": "Aracın boyunu önden 1 metre, arkadan 2 metre aşacak, kasanın sağ ve sol yanından taşacak şekilde yükleme yapılamaz.",
+        "source_id": "TR_YUKLEME",
+        "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=16744&MevzuatTur=7&MevzuatTertip=5"
+      },
+      "measuring_tolerance": {
+        "id": "TR-D-TOL",
+        "pct": 2.0,
+        "note_tr": "Ölçüm cihazı sapması için verilen pay; planlama hakkı değildir. Planı 4,00 m / 2,55 m / 16,50 m'ye göre yapın.",
+        "article": "16744 sayılı Yön. m.8/1",
+        "quote": "Boyut ölçüm toleransı; en çok araçların 5 inci maddede belirlenen boyutlarının % 2’si olarak kabul edilir.",
+        "source_id": "TR_YUKLEME",
+        "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=16744&MevzuatTur=7&MevzuatTertip=5"
+      },
+      "gabari_definition": {
+        "id": "TR-D-GAB",
+        "article": "KTY m.3 (Gabari)",
+        "quote": "Araçların yüklü veya yüksüz olarak karayolunda güvenli seyirlerini temin amacı ile",
+        "source_id": "TR_KTY",
+        "url": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.8182.pdf"
+      }
+    },
+    "tolerance": {
+      "weighing": {
+        "id": "TR-TOL-1",
+        "formula_kg": "0.0375 * max_weight_kg + 500",
+        "note_tr": "Yönetmelik bunu tartı aletinin sapması olarak tanımlıyor; ek yük hakkı değildir.",
+        "article": "16744 sayılı Yön. m.7/1",
+        "quote": "Tartı toleransı; en çok [(aracın azami ağırlığının % 3,75’i) + 500] kilogram olarak kabul edilir.",
+        "source_id": "TR_YUKLEME",
+        "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=16744&MevzuatTur=7&MevzuatTertip=5"
+      },
+      "definition": {
+        "id": "TR-TOL-2",
+        "article": "16744 sayılı Yön. m.4/1-i",
+        "quote": "Tartı yapan alet ve cihazların gerçek ağırlığa nazaran tartım esnasında kilogram cinsinden gösterdiği sapma miktarını",
+        "source_id": "TR_YUKLEME",
+        "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=16744&MevzuatTur=7&MevzuatTertip=5"
+      },
+      "overload_base": {
+        "id": "TR-TOL-3",
+        "formula_pct": "(measured_kg - (max_weight_kg + tolerance_kg)) / (max_weight_kg + tolerance_kg) * 100",
+        "article": "16744 sayılı Yön. m.7/2",
+        "quote": "oranları hesabında; aracın azami ağırlığı ile birinci fıkrada belirlenen tartı toleransının toplamı esas alınır.",
+        "source_id": "TR_YUKLEME",
+        "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=16744&MevzuatTur=7&MevzuatTertip=5"
+      },
+      "axle": {
+        "id": "TR-TOL-4",
+        "value": null,
+        "note_tr": "Yürürlükteki yönetmelikte dingil ağırlığına özel tolerans YOK. İnternette geçen %5 dingil toleransı yalnız 2022 tarihli, yürürlüğe girmemiş bir taslakta yazıyor (conflicts: C5).",
+        "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=16744&MevzuatTur=7&MevzuatTertip=5"
+      },
+      "short_trip_exception": {
+        "id": "TR-TOL-5",
+        "note_tr": "Yalnız ocaktan stok sahasına ve tarladan stok alanına taşımada.",
+        "article": "16744 sayılı Yön. m.7/3",
+        "quote": "araçların karayolu üzerinde 1 kilometreden fazla seyretmemesi ve hızlarının 60 km/s’den fazla olmaması şartıyla, azami yüklü ağırlıkları en fazla % 15 oranında aşılabilir.",
+        "source_id": "TR_YUKLEME",
+        "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=16744&MevzuatTur=7&MevzuatTertip=5"
+      },
+      "computed_table_note_tr": "Aşağıdaki tablo bu formüllerle hesaplandı; resmî bir tablo değildir. band_X = o ceza basamağının üst sınırı (kg). hold_* alanları için conflicts: C3.",
+      "computed_table": [
+        {
+          "max_weight_kg": 3500,
+          "tolerance_kg": 631.25,
+          "base_kg": 4131.25,
+          "band_10pct_upto_kg": 4544.38,
+          "band_15pct_upto_kg": 4750.94,
+          "band_20pct_upto_kg": 4957.5,
+          "band_25pct_upto_kg": 5164.06,
+          "hold_over_kg_law_text": 4200.0,
+          "hold_over_kg_guide_reading": 4957.5
+        },
+        {
+          "max_weight_kg": 18000,
+          "tolerance_kg": 1175.0,
+          "base_kg": 19175.0,
+          "band_10pct_upto_kg": 21092.5,
+          "band_15pct_upto_kg": 22051.25,
+          "band_20pct_upto_kg": 23010.0,
+          "band_25pct_upto_kg": 23968.75,
+          "hold_over_kg_law_text": 21600.0,
+          "hold_over_kg_guide_reading": 23010.0
+        },
+        {
+          "max_weight_kg": 25000,
+          "tolerance_kg": 1437.5,
+          "base_kg": 26437.5,
+          "band_10pct_upto_kg": 29081.25,
+          "band_15pct_upto_kg": 30403.12,
+          "band_20pct_upto_kg": 31725.0,
+          "band_25pct_upto_kg": 33046.88,
+          "hold_over_kg_law_text": 30000.0,
+          "hold_over_kg_guide_reading": 31725.0
+        },
+        {
+          "max_weight_kg": 26000,
+          "tolerance_kg": 1475.0,
+          "base_kg": 27475.0,
+          "band_10pct_upto_kg": 30222.5,
+          "band_15pct_upto_kg": 31596.25,
+          "band_20pct_upto_kg": 32970.0,
+          "band_25pct_upto_kg": 34343.75,
+          "hold_over_kg_law_text": 31200.0,
+          "hold_over_kg_guide_reading": 32970.0
+        },
+        {
+          "max_weight_kg": 28000,
+          "tolerance_kg": 1550.0,
+          "base_kg": 29550.0,
+          "band_10pct_upto_kg": 32505.0,
+          "band_15pct_upto_kg": 33982.5,
+          "band_20pct_upto_kg": 35460.0,
+          "band_25pct_upto_kg": 36937.5,
+          "hold_over_kg_law_text": 33600.0,
+          "hold_over_kg_guide_reading": 35460.0
+        },
+        {
+          "max_weight_kg": 32000,
+          "tolerance_kg": 1700.0,
+          "base_kg": 33700.0,
+          "band_10pct_upto_kg": 37070.0,
+          "band_15pct_upto_kg": 38755.0,
+          "band_20pct_upto_kg": 40440.0,
+          "band_25pct_upto_kg": 42125.0,
+          "hold_over_kg_law_text": 38400.0,
+          "hold_over_kg_guide_reading": 40440.0
+        },
+        {
+          "max_weight_kg": 36000,
+          "tolerance_kg": 1850.0,
+          "base_kg": 37850.0,
+          "band_10pct_upto_kg": 41635.0,
+          "band_15pct_upto_kg": 43527.5,
+          "band_20pct_upto_kg": 45420.0,
+          "band_25pct_upto_kg": 47312.5,
+          "hold_over_kg_law_text": 43200.0,
+          "hold_over_kg_guide_reading": 45420.0
+        },
+        {
+          "max_weight_kg": 38000,
+          "tolerance_kg": 1925.0,
+          "base_kg": 39925.0,
+          "band_10pct_upto_kg": 43917.5,
+          "band_15pct_upto_kg": 45913.75,
+          "band_20pct_upto_kg": 47910.0,
+          "band_25pct_upto_kg": 49906.25,
+          "hold_over_kg_law_text": 45600.0,
+          "hold_over_kg_guide_reading": 47910.0
+        },
+        {
+          "max_weight_kg": 40000,
+          "tolerance_kg": 2000.0,
+          "base_kg": 42000.0,
+          "band_10pct_upto_kg": 46200.0,
+          "band_15pct_upto_kg": 48300.0,
+          "band_20pct_upto_kg": 50400.0,
+          "band_25pct_upto_kg": 52500.0,
+          "hold_over_kg_law_text": 48000.0,
+          "hold_over_kg_guide_reading": 50400.0
+        },
+        {
+          "max_weight_kg": 44000,
+          "tolerance_kg": 2150.0,
+          "base_kg": 46150.0,
+          "band_10pct_upto_kg": 50765.0,
+          "band_15pct_upto_kg": 53072.5,
+          "band_20pct_upto_kg": 55380.0,
+          "band_25pct_upto_kg": 57687.5,
+          "hold_over_kg_law_text": 52800.0,
+          "hold_over_kg_guide_reading": 55380.0
+        }
+      ]
+    },
+    "fines_2026_basis": {
+      "rule_tr": "Tutarlar 27/2/2026'dan beri geçerli. Bu tarihten önceki tablolar (internette hâlâ dolaşıyor) geçersiz.",
+      "article": "7574 sayılı Kanun m.18 ve m.35 (RG 27/2/2026-33181)",
+      "quote": "b) Diğer maddeleri yayımı tarihinde, … yürürlüğe girer.",
+      "source_id": "TR_7574",
+      "url": "https://www.resmigazete.gov.tr/eskiler/2026/02/20260227-0.htm"
+    },
+    "fines_2026": [
+      {
+        "id": "TR-F-B1",
+        "guide_code": "65/1-b(a)",
+        "violation_tr": "Azami yüklü ağırlığı %10'a kadar aşmak",
+        "amount_tl": 10000,
+        "amount_with_25pct_discount_tl": 7500,
+        "payers": [
+          "operator",
+          "shipper"
+        ],
+        "charged_to_each_payer": true,
+        "overload_pct_over": 0,
+        "overload_pct_upto": 10,
+        "vehicle_held": null,
+        "vehicle_held_basis_tr": "Rehbere göre hayır. KTK m.65/5 metni aynen okunursa azami ağırlığın 1,20 katını geçen araç yola devam edemez. Azami ağırlığı yaklaşık 9,36 t ve altında olan araçta bu eşik bu basamağın içine düşer (3,5 t için 4.200 kg); daha ağır araçta basamağın tamamı eşiğin altındadır (conflicts: C3).",
+        "driver_points": null,
+        "valid_from": "2026-02-27",
+        "valid_to": "2026-12-31",
+        "guide_quote": "Azami yüklü ağırlığı veya izin verilen azami yüklü ağırlığı %3,75 + 500 Kg dan %10 fazlasına kadar aşmak",
+        "guide_url": "https://www.trafik.gov.tr/kurumlar/trafik.gov.tr/trafik-para-cezasi/2026/2026-Yili-Trafik-Idari-Para-Ceza-Rehberi(2).pdf",
+        "article": "KTK m.65/3-a",
+        "quote": "%10 fazlasına kadar yüklemelerde 10.000 Türk lirası",
+        "source_id": "TR_KTK",
+        "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2918.pdf"
+      },
+      {
+        "id": "TR-F-B2",
+        "guide_code": "65/1-b(b)",
+        "violation_tr": "Azami yüklü ağırlığı %15'e kadar aşmak",
+        "amount_tl": 20000,
+        "amount_with_25pct_discount_tl": 15000,
+        "payers": [
+          "operator",
+          "shipper"
+        ],
+        "charged_to_each_payer": true,
+        "overload_pct_over": 10,
+        "overload_pct_upto": 15,
+        "vehicle_held": null,
+        "vehicle_held_basis_tr": "Rehbere göre hayır. KTK m.65/5 metni aynen okunursa azami ağırlığın 1,20 katını geçen araç yola devam edemez. Azami ağırlığı yaklaşık 9,36 t'den büyük araçta bu eşik bu basamağın içine düşer (40 t için 48.000 kg); daha hafif araçta basamağın tamamı eşiğin üstündedir (conflicts: C3).",
+        "driver_points": null,
+        "valid_from": "2026-02-27",
+        "valid_to": "2026-12-31",
+        "guide_quote": "Azami yüklü ağırlığı veya izin verilen azami yüklü ağırlığı %3,75 + 500 Kg dan %15 fazlasına kadar aşmak",
+        "guide_url": "https://www.trafik.gov.tr/kurumlar/trafik.gov.tr/trafik-para-cezasi/2026/2026-Yili-Trafik-Idari-Para-Ceza-Rehberi(2).pdf",
+        "article": "KTK m.65/3-b",
+        "quote": "%15 fazlasına kadar yüklemelerde 20.000 Türk lirası",
+        "source_id": "TR_KTK",
+        "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2918.pdf"
+      },
+      {
+        "id": "TR-F-B3",
+        "guide_code": "65/1-b(c)",
+        "violation_tr": "Azami yüklü ağırlığı %20'ye kadar aşmak",
+        "amount_tl": 30000,
+        "amount_with_25pct_discount_tl": 22500,
+        "payers": [
+          "operator",
+          "shipper"
+        ],
+        "charged_to_each_payer": true,
+        "overload_pct_over": 15,
+        "overload_pct_upto": 20,
+        "vehicle_held": null,
+        "vehicle_held_basis_tr": "Rehbere göre hayır. KTK m.65/5 metni aynen okunursa azami ağırlığın 1,20 katını geçen araç yola devam edemez. Bu basamağın tamamı bu eşiğin üstündedir (conflicts: C3).",
+        "driver_points": null,
+        "valid_from": "2026-02-27",
+        "valid_to": "2026-12-31",
+        "guide_quote": "Azami yüklü ağırlığı veya izin verilen azami yüklü ağırlığı %3,75 + 500 Kg dan %20 fazlasına kadar aşmak",
+        "guide_url": "https://www.trafik.gov.tr/kurumlar/trafik.gov.tr/trafik-para-cezasi/2026/2026-Yili-Trafik-Idari-Para-Ceza-Rehberi(2).pdf",
+        "article": "KTK m.65/3-c",
+        "quote": "%20 fazlasına kadar yüklemelerde 30.000 Türk lirası",
+        "source_id": "TR_KTK",
+        "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2918.pdf"
+      },
+      {
+        "id": "TR-F-B4",
+        "guide_code": "65/1-b(d)",
+        "violation_tr": "Azami yüklü ağırlığı %25'e kadar aşmak",
+        "amount_tl": 40000,
+        "amount_with_25pct_discount_tl": 30000,
+        "payers": [
+          "operator",
+          "shipper"
+        ],
+        "charged_to_each_payer": true,
+        "overload_pct_over": 20,
+        "overload_pct_upto": 25,
+        "vehicle_held": true,
+        "vehicle_held_basis_tr": "KTK m.65/5: fazlalık giderilmeden yola devam edemez",
+        "driver_points": null,
+        "valid_from": "2026-02-27",
+        "valid_to": "2026-12-31",
+        "guide_quote": "Azami yüklü ağırlığı veya izin verilen azami yüklü ağırlığı %3,75 + 500 Kg dan %25 fazlasına kadar aşmak",
+        "guide_url": "https://www.trafik.gov.tr/kurumlar/trafik.gov.tr/trafik-para-cezasi/2026/2026-Yili-Trafik-Idari-Para-Ceza-Rehberi(2).pdf",
+        "article": "KTK m.65/3-d",
+        "quote": "%25 fazlasına kadar yüklemelerde 40.000 Türk lirası",
+        "source_id": "TR_KTK",
+        "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2918.pdf"
+      },
+      {
+        "id": "TR-F-B5",
+        "guide_code": "65/1-b(e)",
+        "violation_tr": "Azami yüklü ağırlığı %25'ten fazla aşmak",
+        "amount_tl": 60000,
+        "amount_with_25pct_discount_tl": 45000,
+        "payers": [
+          "operator",
+          "shipper"
+        ],
+        "charged_to_each_payer": true,
+        "overload_pct_over": 25,
+        "overload_pct_upto": null,
+        "vehicle_held": true,
+        "vehicle_held_basis_tr": "KTK m.65/5: fazlalık giderilmeden yola devam edemez",
+        "driver_points": null,
+        "valid_from": "2026-02-27",
+        "valid_to": "2026-12-31",
+        "guide_quote": "Azami yüklü ağırlığı veya izin verilen azami yüklü ağırlığı %3,75 + 500 Kg dan %25'in üzerinde fazla aşmak",
+        "guide_url": "https://www.trafik.gov.tr/kurumlar/trafik.gov.tr/trafik-para-cezasi/2026/2026-Yili-Trafik-Idari-Para-Ceza-Rehberi(2).pdf",
+        "article": "KTK m.65/3-e",
+        "quote": "%25’in üzerinde fazla yüklemelerde 60.000 Türk lirası",
+        "source_id": "TR_KTK",
+        "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2918.pdf"
+      },
+      {
+        "id": "TR-F-C",
+        "guide_code": "65/1-c",
+        "violation_tr": "Toplam uygun olsa bile dingil ağırlığını aşmak",
+        "amount_tl": 10000,
+        "amount_with_25pct_discount_tl": 7500,
+        "payers": [
+          "operator"
+        ],
+        "charged_to_each_payer": false,
+        "overload_pct_over": null,
+        "overload_pct_upto": null,
+        "vehicle_held": null,
+        "vehicle_held_basis_tr": "Kaynaklar çelişiyor: KTY m.125/f-3 'trafikten men' diyor, KTK m.65/2 listesi ve EGM rehberi demiyor (conflicts: C2)",
+        "driver_points": null,
+        "valid_from": "2026-02-27",
+        "valid_to": "2026-12-31",
+        "guide_quote": "Azami yüklü ağırlık veya izin verilen azami yüklü ağırlık aşılmamış olsa bile azami dingil ağırlıklarını aşmak",
+        "guide_url": "https://www.trafik.gov.tr/kurumlar/trafik.gov.tr/trafik-para-cezasi/2026/2026-Yili-Trafik-Idari-Para-Ceza-Rehberi(2).pdf",
+        "note_tr": "Aşım yüzdesine göre basamak yok; tek tutar.",
+        "article": "KTK m.65/2",
+        "quote": "(c) ve (g) bentleri hükümlerine uymayan işletenlere 10.000 Türk lirası",
+        "source_id": "TR_KTK",
+        "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2918.pdf"
+      },
+      {
+        "id": "TR-F-G1",
+        "guide_code": "65/1-g",
+        "violation_tr": "Gabari dışı yük yüklemek (işletene)",
+        "amount_tl": 10000,
+        "amount_with_25pct_discount_tl": 7500,
+        "payers": [
+          "operator"
+        ],
+        "charged_to_each_payer": false,
+        "overload_pct_over": null,
+        "overload_pct_upto": null,
+        "vehicle_held": true,
+        "vehicle_held_basis_tr": "KTK m.65/2 son cümle",
+        "driver_points": null,
+        "valid_from": "2026-02-27",
+        "valid_to": "2026-12-31",
+        "guide_quote": "Gabari dışı yük yüklemek, taşınan yük üzerine veya araç dışına yolcu bindirmek",
+        "guide_url": "https://www.trafik.gov.tr/kurumlar/trafik.gov.tr/trafik-para-cezasi/2026/2026-Yili-Trafik-Idari-Para-Ceza-Rehberi(2).pdf",
+        "article": "KTK m.65/2",
+        "quote": "(c) ve (g) bentleri hükümlerine uymayan işletenlere 10.000 Türk lirası",
+        "source_id": "TR_KTK",
+        "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2918.pdf"
+      },
+      {
+        "id": "TR-F-G2",
+        "guide_code": "65/1-g",
+        "violation_tr": "Gabari dışı yük yüklemek (yük gönderene)",
+        "amount_tl": 20000,
+        "amount_with_25pct_discount_tl": 15000,
+        "payers": [
+          "shipper"
+        ],
+        "charged_to_each_payer": false,
+        "overload_pct_over": null,
+        "overload_pct_upto": null,
+        "vehicle_held": true,
+        "vehicle_held_basis_tr": "KTK m.65/2 son cümle",
+        "driver_points": null,
+        "valid_from": "2026-02-27",
+        "valid_to": "2026-12-31",
+        "guide_quote": "Gabari dışı yük yüklemek, taşınan yük üzerine veya araç dışına yolcu bindirmek",
+        "guide_url": "https://www.trafik.gov.tr/kurumlar/trafik.gov.tr/trafik-para-cezasi/2026/2026-Yili-Trafik-Idari-Para-Ceza-Rehberi(2).pdf",
+        "note_tr": "Gönderenin cezası işletenin iki katı.",
+        "article": "KTK m.65/2",
+        "quote": "(g) bendine aykırı yük gönderenlere 20.000 Türk lirası idari para cezası uygulanır.",
+        "source_id": "TR_KTK",
+        "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2918.pdf"
+      },
+      {
+        "id": "TR-F-H1",
+        "guide_code": "65/1-h-1",
+        "violation_tr": "Yükü uygun bağlama ve sabitleme yapmadan, düşecek, kayacak veya devrilecek şekilde yüklemek (genel)",
+        "amount_tl": 3000,
+        "amount_with_25pct_discount_tl": 2250,
+        "payers": [
+          "whoever_violates"
+        ],
+        "charged_to_each_payer": false,
+        "overload_pct_over": null,
+        "overload_pct_upto": null,
+        "vehicle_held": true,
+        "vehicle_held_basis_tr": "KTK m.65/2 son cümle",
+        "driver_points": 15,
+        "valid_from": "2026-02-27",
+        "valid_to": "2026-12-31",
+        "guide_quote": "dışında yükün uygun bağlama ve sabitleme yapılmayarak karayoluna değecek,",
+        "guide_url": "https://www.trafik.gov.tr/kurumlar/trafik.gov.tr/trafik-para-cezasi/2026/2026-Yili-Trafik-Idari-Para-Ceza-Rehberi(2).pdf",
+        "note_tr": "Metin 'uymayanlara' diyor; cezanın sürücüye mi, işletene mi, gönderene mi yazılacağı metinden kesin değil.",
+        "article": "KTK m.65/2",
+        "quote": "(d), (h), (i), (j) ve (k) bentleri hükümlerine uymayanlara 3.000 Türk lirası",
+        "source_id": "TR_KTK",
+        "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2918.pdf"
+      },
+      {
+        "id": "TR-F-H2",
+        "guide_code": "65/1-h-2",
+        "violation_tr": "Aynı ihlal, konteyner taşıyan veya tehlikeli madde taşıyan araçta",
+        "amount_tl": 20000,
+        "amount_with_25pct_discount_tl": 15000,
+        "payers": [
+          "whoever_violates"
+        ],
+        "charged_to_each_payer": false,
+        "overload_pct_over": null,
+        "overload_pct_upto": null,
+        "vehicle_held": true,
+        "vehicle_held_basis_tr": "KTK m.65/2 son cümle",
+        "driver_points": 15,
+        "valid_from": "2026-02-27",
+        "valid_to": "2026-12-31",
+        "guide_quote": "araçlarda yükün uygun bağlama ve sabitleme yapılmayarak karayoluna",
+        "guide_url": "https://www.trafik.gov.tr/kurumlar/trafik.gov.tr/trafik-para-cezasi/2026/2026-Yili-Trafik-Idari-Para-Ceza-Rehberi(2).pdf",
+        "article": "KTK m.65/2",
+        "quote": "Birinci fıkranın (h) bendinin tehlikeli madde taşımacılığında kullanılan araçlar ile konteyner taşıyan araçlar tarafından ihlali halinde idari para cezası 20.000 Türk lirası olarak uygulanır.",
+        "source_id": "TR_KTK",
+        "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2918.pdf"
+      },
+      {
+        "id": "TR-F-D",
+        "guide_code": "65/1-d",
+        "violation_tr": "Yol yapısı ve trafik güvenliği bakımından tehlikeli yükleme",
+        "amount_tl": 3000,
+        "amount_with_25pct_discount_tl": 2250,
+        "payers": [
+          "whoever_violates"
+        ],
+        "charged_to_each_payer": false,
+        "overload_pct_over": null,
+        "overload_pct_upto": null,
+        "vehicle_held": true,
+        "vehicle_held_basis_tr": "KTK m.65/2 son cümle",
+        "driver_points": 15,
+        "valid_from": "2026-02-27",
+        "valid_to": "2026-12-31",
+        "guide_quote": "Karayolu yapısı ve kapasitesi ile trafik güvenliği bakımından tehlikeli olabilecek tarzda yükleme yapmak",
+        "guide_url": "https://www.trafik.gov.tr/kurumlar/trafik.gov.tr/trafik-para-cezasi/2026/2026-Yili-Trafik-Idari-Para-Ceza-Rehberi(2).pdf",
+        "article": "KTK m.65/2",
+        "quote": "(d), (h), (i), (j) ve (k) bentleri hükümlerine uymayanlara 3.000 Türk lirası",
+        "source_id": "TR_KTK",
+        "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2918.pdf"
+      },
+      {
+        "id": "TR-F-I",
+        "guide_code": "65/1-i",
+        "violation_tr": "Dengeyi bozacak, takılacak, sivri çıkıntı oluşturacak yükleme",
+        "amount_tl": 3000,
+        "amount_with_25pct_discount_tl": 2250,
+        "payers": [
+          "whoever_violates"
+        ],
+        "charged_to_each_payer": false,
+        "overload_pct_over": null,
+        "overload_pct_upto": null,
+        "vehicle_held": true,
+        "vehicle_held_basis_tr": "KTK m.65/2 son cümle",
+        "driver_points": 15,
+        "valid_from": "2026-02-27",
+        "valid_to": "2026-12-31",
+        "guide_quote": "Yükü, her çeşit yolda ve yolun her eğiminde dengeyi bozacak, yoldaki bir şeye takılacak ve sivri çıkıntılar hasıl edecek şekilde yüklemek",
+        "guide_url": "https://www.trafik.gov.tr/kurumlar/trafik.gov.tr/trafik-para-cezasi/2026/2026-Yili-Trafik-Idari-Para-Ceza-Rehberi(2).pdf",
+        "article": "KTK m.65/2",
+        "quote": "(d), (h), (i), (j) ve (k) bentleri hükümlerine uymayanlara 3.000 Türk lirası",
+        "source_id": "TR_KTK",
+        "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2918.pdf"
+      },
+      {
+        "id": "TR-F-J",
+        "guide_code": "65/1-j",
+        "violation_tr": "Görüşü, sürüş güvenliğini bozacak veya plaka ve ışıkları örtecek yükleme",
+        "amount_tl": 3000,
+        "amount_with_25pct_discount_tl": 2250,
+        "payers": [
+          "whoever_violates"
+        ],
+        "charged_to_each_payer": false,
+        "overload_pct_over": null,
+        "overload_pct_upto": null,
+        "vehicle_held": true,
+        "vehicle_held_basis_tr": "KTK m.65/2 son cümle",
+        "driver_points": 15,
+        "valid_from": "2026-02-27",
+        "valid_to": "2026-12-31",
+        "guide_quote": "Sürücünün görüşüne engel olacak, aracın sürme güvenliğini bozacak ve tescil plakaları",
+        "guide_url": "https://www.trafik.gov.tr/kurumlar/trafik.gov.tr/trafik-para-cezasi/2026/2026-Yili-Trafik-Idari-Para-Ceza-Rehberi(2).pdf",
+        "article": "KTK m.65/2",
+        "quote": "(d), (h), (i), (j) ve (k) bentleri hükümlerine uymayanlara 3.000 Türk lirası",
+        "source_id": "TR_KTK",
+        "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2918.pdf"
+      },
+      {
+        "id": "TR-F-E",
+        "guide_code": "65/1-e",
+        "violation_tr": "Tehlikeli maddeyi izin ve tedbir almadan taşımak",
+        "amount_tl": 20000,
+        "amount_with_25pct_discount_tl": 15000,
+        "payers": [
+          "whoever_violates"
+        ],
+        "charged_to_each_payer": false,
+        "overload_pct_over": null,
+        "overload_pct_upto": null,
+        "vehicle_held": true,
+        "vehicle_held_basis_tr": "KTK m.65/2 son cümle",
+        "driver_points": 15,
+        "valid_from": "2026-02-27",
+        "valid_to": "2026-12-31",
+        "guide_quote": "Tehlikeli ve zararlı maddelerin, gerekli izin ve tedbirler alınmadan taşınması",
+        "guide_url": "https://www.trafik.gov.tr/kurumlar/trafik.gov.tr/trafik-para-cezasi/2026/2026-Yili-Trafik-Idari-Para-Ceza-Rehberi(2).pdf",
+        "article": "KTK m.65/2",
+        "quote": "(e) bendi hükümlerine uymayanlara 20.000 Türk lirası",
+        "source_id": "TR_KTK",
+        "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2918.pdf"
+      },
+      {
+        "id": "TR-F-F",
+        "guide_code": "65/1-f",
+        "violation_tr": "Özel izne bağlı yükü izinsiz veya izin şartına aykırı taşımak, taşıttırmak",
+        "amount_tl": 60000,
+        "amount_with_25pct_discount_tl": 45000,
+        "payers": [
+          "driver",
+          "operator",
+          "shipper"
+        ],
+        "charged_to_each_payer": null,
+        "overload_pct_over": null,
+        "overload_pct_upto": null,
+        "vehicle_held": true,
+        "vehicle_held_basis_tr": "KTK m.65/2 son cümle",
+        "driver_points": 15,
+        "valid_from": "2026-02-27",
+        "valid_to": "2026-12-31",
+        "guide_quote": "Ağırlık ve boyutları bakımından taşınması özel izne bağlı olan yükün izin alınmadan ya da izin belgesinde belirtilen şartlar sağlanmadan yüklemek, taşımak ve taşıttırmak",
+        "guide_url": "https://www.trafik.gov.tr/kurumlar/trafik.gov.tr/trafik-para-cezasi/2026/2026-Yili-Trafik-Idari-Para-Ceza-Rehberi(2).pdf",
+        "note_tr": "Kanun 'uymayanlara' diyor; sürücü + işleten + gönderen açılımı EGM rehberinden.",
+        "article": "KTK m.65/2",
+        "quote": "(f) bendi hükümlerine uymayanlara 60.000 Türk lirası",
+        "source_id": "TR_KTK",
+        "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2918.pdf"
+      },
+      {
+        "id": "TR-F-L",
+        "guide_code": "65/1-l",
+        "violation_tr": "Özel izne bağlı aracı izinsiz yola çıkarmak",
+        "amount_tl": 30000,
+        "amount_with_25pct_discount_tl": 22500,
+        "payers": [
+          "whoever_violates"
+        ],
+        "charged_to_each_payer": false,
+        "overload_pct_over": null,
+        "overload_pct_upto": null,
+        "vehicle_held": true,
+        "vehicle_held_basis_tr": "KTK m.65/2 son cümle",
+        "driver_points": null,
+        "valid_from": "2026-02-27",
+        "valid_to": "2026-12-31",
+        "guide_quote": "Ağırlık ve boyutları bakımından karayolunda sürülmesi özel izne bağlı olan araçların izin alınmadan",
+        "guide_url": "https://www.trafik.gov.tr/kurumlar/trafik.gov.tr/trafik-para-cezasi/2026/2026-Yili-Trafik-Idari-Para-Ceza-Rehberi(2).pdf",
+        "article": "KTK m.65/2",
+        "quote": "(l) bendi hükümlerine uymayanlara 30.000 Türk lirası",
+        "source_id": "TR_KTK",
+        "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2918.pdf"
+      },
+      {
+        "id": "TR-F-4",
+        "guide_code": "65/4-a ve 65/4-b",
+        "violation_tr": "Tartıya girmeden geçmek veya denetimi engellemek",
+        "amount_tl": 60000,
+        "amount_with_25pct_discount_tl": 45000,
+        "payers": [
+          "plate_or_driver_or_operator"
+        ],
+        "charged_to_each_payer": false,
+        "overload_pct_over": null,
+        "overload_pct_upto": null,
+        "vehicle_held": false,
+        "vehicle_held_basis_tr": "Rehberde 'trafikten men' sütunu boş",
+        "driver_points": null,
+        "valid_from": "2026-02-27",
+        "valid_to": "2026-12-31",
+        "guide_quote": "Yetkililerce yapılacak ağırlık ve boyut denetimlerini engellemek",
+        "guide_url": "https://www.trafik.gov.tr/kurumlar/trafik.gov.tr/trafik-para-cezasi/2026/2026-Yili-Trafik-Idari-Para-Ceza-Rehberi(2).pdf",
+        "article": "KTK m.65/4",
+        "quote": "yetkililerce yapılacak ağırlık ve boyut denetimlerini engelleyen araçların sürücüsüne veya işletenine 60.000 Türk lirası idari para cezası uygulanır.",
+        "source_id": "TR_KTK",
+        "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2918.pdf"
+      }
+    ],
+    "fines_2027_projected": {
+      "status": "calculated_not_official",
+      "valid_from": "2027-01-01",
+      "revaluation_pct": 27.83,
+      "method_tr": "2026 tutarı × 1,2783; kuruş atıldı. 2027 resmî ceza rehberi bu araştırmada görülmedi; yayımlanınca bu tabloyu resmî tutarlarla değiştirin.",
+      "amounts_tl": {
+        "1000": 1278,
+        "3000": 3834,
+        "10000": 12783,
+        "20000": 25566,
+        "30000": 38349,
+        "40000": 51132,
+        "60000": 76698
+      },
+      "rounding_note_tr": "KTK Ek m.3'teki eski kural 100.000 eski liraya (10 kuruş) kadar kesri atıyor; 5326 sayılı Kanun ve EGM 2026 rehberi tam lira kullanıyor. Fark yalnız 1.000 ve 3.000 TL'lik satırlarda ve 1 TL'nin altında.",
+      "basis": [
+        {
+          "article": "5326 sayılı Kanun m.17/7",
+          "quote": "İdarî para cezaları her takvim yılı başından geçerli olmak üzere o yıl için 4.1.1961 tarihli ve 213 sayılı Vergi Usul Kanununun mükerrer 298 inci maddesi hükümleri uyarınca tespit ve ilân edilen yeniden değerleme oranında artırılarak uygulanır.",
+          "source_id": "TR_KABAHATLER",
+          "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.5326.pdf"
+        },
+        {
+          "article": "5326 sayılı Kanun m.17/7",
+          "quote": "Bu suretle idarî para cezasının hesabında bir Türk Lirasının küsuru dikkate alınmaz.",
+          "source_id": "TR_KABAHATLER",
+          "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.5326.pdf"
+        },
+        {
+          "article": "VUK Genel Tebliği Sıra No 599 (RG 24/11/2026-33440)",
+          "quote": "Bu hüküm uyarınca yeniden değerleme oranı 2026 yılı için % 27,83 (yirmi yedi virgül seksen üç) olarak tespit edilmiştir.",
+          "source_id": "TR_VUK_599",
+          "url": "https://www.resmigazete.gov.tr/eskiler/2026/11/20261124-3.htm"
+        },
+        {
+          "article": "KTK Ek Madde 3",
+          "quote": "her takvim yılı başından geçerli olmak üzere önceki yılda uygulanan mutlak ceza tutarları, o yıl için Vergi Usul Kanunu hükümleri uyarınca tespit ve ilan olunan yeniden değerleme oranında artırılır.",
+          "source_id": "TR_KTK",
+          "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2918.pdf"
+        },
+        {
+          "article": "2872 sayılı Çevre Kanunu ceza tebliği 2027/1 (RG 23/12/2026-33469)",
+          "quote": "2026 yılı için yeniden değerleme oranı % 27,83 olarak tespit ve ilan edilmiştir. … para cezaları 1/1/2027 tarihinden itibaren aşağıda belirtilen miktarlarda uygulanacaktır.",
+          "source_id": "TR_CEVRE_2027",
+          "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261223-5.htm"
+        }
+      ],
+      "confirmation_tr": "Başka bir kanunun 2027 cezaları Resmî Gazete'de aynı maddeyle (5326 m.17/7) ve aynı oranla artırıldı. Trafik cezaları için 23/12/2026'ya kadar ayrı bir 2027 listesi yayımlanmadı."
+    },
+    "fine_payment": [
+      {
+        "id": "TR-PAY-1",
+        "rule_tr": "Süresinde ödemede %25 indirim.",
+        "article": "5326 sayılı Kanun m.17/6",
+        "quote": "İdari para cezasının ödeme süresi içinde ödenmesi halinde, cezadan %25 oranında indirim yapılır.",
+        "source_id": "TR_KABAHATLER",
+        "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.5326.pdf"
+      },
+      {
+        "id": "TR-PAY-2",
+        "rule_tr": "Süre bir ay; sonra her ay %5, toplam cezanın iki katını geçemez.",
+        "article": "KTK m.115/1",
+        "quote": "para cezalarının, tutanağın tebliğ tarihinden itibaren bir ay içinde ödenmesi gerekir. Bir ay içinde ödenmeyen cezalar için her ay % 5 faiz uygulanır.",
+        "source_id": "TR_KTK",
+        "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2918.pdf"
+      }
+    ],
+    "multiple_violations": {
+      "id": "TR-MULTI",
+      "rule_tr": "Tek bir fiil birden çok yasağı ihlal ederse aynı kişiye yalnız en ağır ceza uygulanır.",
+      "note_tr": "Toplam ve dingil aşımının birlikte olması tek fiil mi, iki ayrı ihlal mi, belirsiz (conflicts: C7). İşletenin ve gönderenin cezaları her durumda ayrıdır.",
+      "article": "KTK Ek Madde 3",
+      "quote": "Bir fiil 2918 sayılı Karayolları Trafik Kanununun idari para cezasını gerektiren muhtelif yasaklarını ihlal eder nitelikte ise faile, en ağır idari para cezası uygulanır.",
+      "source_id": "TR_KTK",
+      "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2918.pdf",
+      "separate_offences": {
+        "id": "TR-MULTI-2",
+        "rule_tr": "Birkaç ihlal bir arada işlenirse her ihlale ayrı ceza uygulanır.",
+        "article": "KTK m.114/3",
+        "quote": "Birkaç trafik suçunun bir arada işlenmesi halinde her suç için ayrı ceza uygulanır.",
+        "source_id": "TR_KTK",
+        "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2918.pdf"
+      },
+      "display_rule_tr": "Tek rakam göstermeyin. En az: yalnız en ağır ceza. En çok: bütün cezaların toplamı. Örnek (hesap): 40 t'lik katar 47.000 kg geldi ve bir dingil grubu da sınırı aştı. İşletene en az 20.000 TL, en çok 30.000 TL; gönderene 20.000 TL."
+    },
+    "vehicle_hold_rule": {
+      "id": "TR-HOLD-RULE",
+      "gross_safe_rule": "measured_kg > 1.20 * max_weight_kg",
+      "axle_safe_rule": "any axle group over its limit",
+      "basis": "safe_assumption",
+      "note_tr": "Kaynaklar çeliştiği için temkinli kural (conflicts: C2 ve C3). Bütün basamaklarda vehicle_held alanının önüne geçer. Azami ağırlığı yaklaşık 3,08 t'nin altındaki araçta bu eşik, cezanın başladığı ağırlıktan (azami ağırlık + tolerans) bile düşüktür."
+    },
+    "vehicle_hold": [
+      {
+        "id": "TR-HOLD-1",
+        "trigger": "gross_over_20pct",
+        "article": "KTK m.65/5",
+        "quote": "Azami yüklü ağırlığın % 20’den fazla aşılması halinde fazla yük, birinci fıkranın (b) bendine uygun hale getirilmeden yola devam etmesine izin verilmez.",
+        "source_id": "TR_KTK",
+        "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2918.pdf"
+      },
+      {
+        "id": "TR-HOLD-2",
+        "trigger": "d,e,f,g,h,i,j,k,l",
+        "note_tr": "Listede (c) (dingil aşımı) yok.",
+        "article": "KTK m.65/2 son cümle",
+        "quote": "birinci fıkranın (d), (e), (f), (g), (h), (i), (j), (k) ve (l) bentlerindeki şartlara uymadan kullanılan taşıtların, gerekli şartlar sağlanıncaya kadar yola devam etmelerine izin verilmez.",
+        "source_id": "TR_KTK",
+        "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2918.pdf"
+      },
+      {
+        "id": "TR-HOLD-3",
+        "trigger": "axle_overload",
+        "note_tr": "Dingil aşımında araç tutulmasını yazan tek metin bu yönetmelik maddesi.",
+        "article": "KTY m.125/f-3",
+        "quote": "(c) bendine aykırılığın tespiti halinde, yükü dingil ağırlıklarına uygun hale getirilinceye kadar araç trafikten men edilir.",
+        "source_id": "TR_KTY",
+        "url": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.8182.pdf"
+      },
+      {
+        "id": "TR-HOLD-4",
+        "trigger": "cargo_securing",
+        "article": "KTY m.125/f-3",
+        "quote": "(h) bendine aykırılığın tespiti halinde, yükü uygun duruma getirilinceye kadar araç trafikten men edilir.",
+        "source_id": "TR_KTY",
+        "url": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.8182.pdf"
+      }
+    ],
+    "liability": [
+      {
+        "id": "TR-L-1",
+        "party": [
+          "operator",
+          "shipper"
+        ],
+        "rule_tr": "Toplam ağırlık aşımında işleten VE yük gönderen ayrı ayrı, tam tutarda ceza öder.",
+        "article": "KTK m.65/3",
+        "quote": "işleten ve gönderene ayrı ayrı idari para cezası uygulanır.",
+        "source_id": "TR_KTK",
+        "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2918.pdf"
+      },
+      {
+        "id": "TR-L-2",
+        "party": [
+          "operator"
+        ],
+        "rule_tr": "İşleten ile gönderen aynıysa (kendi malını taşıyan firma) yalnız bir ceza.",
+        "article": "KTK m.65/7",
+        "quote": "İşleten ile gönderenin aynı olması halinde birinci fıkraya uymayan işletene idari para cezası uygulanır.",
+        "source_id": "TR_KTK",
+        "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2918.pdf",
+        "note_tr": "Gabari ihlalinde iki tutar farklı: işletene 10.000 TL, gönderene 20.000 TL. Kanun 'işletene idari para cezası uygulanır' diyor; rehber 'sadece biri uygulanır' diyor ama hangisi olduğunu yazmıyor."
+      },
+      {
+        "id": "TR-L-3",
+        "party": [
+          "operator"
+        ],
+        "rule_tr": "Birden fazla gönderen varsa (parsiyel yük) iki cezanın toplamını işleten öder.",
+        "article": "KTK m.65/8",
+        "quote": "halinde birinci fıkraya uymayan işleten ve gönderen için uygulanacak idarî para cezalarının toplamı işletene uygulanır.",
+        "source_id": "TR_KTK",
+        "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2918.pdf"
+      },
+      {
+        "id": "TR-L-4",
+        "party": [
+          "operator"
+        ],
+        "rule_tr": "Gönderen tespit edilemezse yalnız işletenin kendi cezası; gönderenin payı işletene yazılmaz.",
+        "article": "EGM 2026 rehberi, 65/1-b açıklama 3",
+        "quote": "3- Gönderenin tespit edilememesi halinde sadece işletene idari para cezası uygulanır, gönderen yönünden işletene idari para cezası uygulanmaz.",
+        "source_id": "TR_EGM_2026",
+        "url": "https://www.trafik.gov.tr/kurumlar/trafik.gov.tr/trafik-para-cezasi/2026/2026-Yili-Trafik-Idari-Para-Ceza-Rehberi(2).pdf"
+      },
+      {
+        "id": "TR-L-5",
+        "party": [
+          "operator"
+        ],
+        "rule_tr": "Dingil ağırlığı aşımında ceza yalnız işletene.",
+        "article": "KTK m.65/2",
+        "quote": "(c) ve (g) bentleri hükümlerine uymayan işletenlere 10.000 Türk lirası",
+        "source_id": "TR_KTK",
+        "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2918.pdf"
+      },
+      {
+        "id": "TR-L-6",
+        "party": [
+          "operator",
+          "shipper"
+        ],
+        "rule_tr": "Yabancı plakalı araç, cezalar ödenmeden ülkeden çıkamaz.",
+        "article": "KTK m.65/6",
+        "quote": "verilen idari para cezaları tahsil olunmadan anılan araçların ülkeyi terk etmelerine izin verilmez.",
+        "source_id": "TR_KTK",
+        "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2918.pdf"
+      },
+      {
+        "id": "TR-L-7",
+        "party": [
+          "shipper"
+        ],
+        "rule_tr": "Gönderen = eşyayı taşımacıya teslim eden kişi veya şirket.",
+        "article": "16744 sayılı Yön. m.4/1-h",
+        "quote": "Eşyayı bir yerden başka bir yere nakletmek amacıyla taşımacıya teslim eden gerçek veya tüzel kişiyi",
+        "source_id": "TR_YUKLEME",
+        "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=16744&MevzuatTur=7&MevzuatTertip=5"
+      },
+      {
+        "id": "TR-L-8",
+        "party": [
+          "operator"
+        ],
+        "rule_tr": "İşleten = öncelikle aracın kayıtlı olduğu yetki belgesinin sahibi; yoksa araç sahibi veya uzun süreli kiracı.",
+        "article": "16744 sayılı Yön. m.4/1-ı",
+        "quote": "belgesine kayıtlı ise yetki belgesi sahibi olan; kayıtlı değilse araç sahibi olan",
+        "source_id": "TR_YUKLEME",
+        "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=16744&MevzuatTur=7&MevzuatTertip=5"
+      },
+      {
+        "id": "TR-L-9",
+        "party": [
+          "shipper",
+          "carrier"
+        ],
+        "rule_tr": "Sözleşmeden, durumun gereğinden veya ticari teamülden aksi anlaşılmadıkça yükleme, istifleme, bağlama ve sabitleme gönderenin borcu; taşıyıcı yüklemenin işletme güvenliğine uygun olmasını sağlar.",
+        "article": "TTK m.863/1",
+        "quote": "Sözleşmeden, durumun gereğinden veya ticari teamülden aksi anlaşılmadıkça; gönderen, eşyayı, taşıma güvenliğine uygun biçimde araca koyarak, istifleyerek, bağlayarak, sabitleyerek yüklemek ve aynı şekilde boşaltmak zorundadır. Taşıyıcı, ayrıca yüklemenin işletme güvenliğine uygun olmasını sağlamakla yükümlüdür.",
+        "source_id": "TR_TTK",
+        "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.6102.pdf"
+      },
+      {
+        "id": "TR-L-10",
+        "party": [
+          "shipper"
+        ],
+        "rule_tr": "Gönderen (tüketici değilse), kusuru olmasa da yetersiz ambalaj ve yanlış beyandan doğan taşıyıcı zararını öder (sınır: brüt kg başına 8,33 ÖÇH).",
+        "article": "TTK m.864/1-2",
+        "quote": "Yetersiz ambalajlamadan ve işaretlemeden … gönderinin net olmayan ağırlığının her kilosu için 8,33 Özel Çekme Hakkı ile sınırlıdır.",
+        "source_id": "TR_TTK",
+        "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.6102.pdf",
+        "note_tr": "Gönderen tüketiciyse yalnız kusuru varsa sorumlu (m.864/4)."
+      },
+      {
+        "id": "TR-L-11",
+        "party": [
+          "carrier"
+        ],
+        "rule_tr": "Hasar, eşyayı gönderenin veya alıcının yüklemesinden kaynaklanıyorsa taşıyıcı sorumluluktan kurtulabilir.",
+        "article": "TTK m.878/1-c",
+        "quote": "Eşyanın gönderen veya gönderilen tarafından işleme tabi tutulması, yüklenmesi veya boşaltılması.",
+        "source_id": "TR_TTK",
+        "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.6102.pdf"
+      },
+      {
+        "id": "TR-L-12",
+        "party": [
+          "carrier"
+        ],
+        "rule_tr": "Taşımacı, eşyanın güvenlik içinde taşınmasından sorumludur.",
+        "article": "4925 sayılı Kanun m.6",
+        "quote": "Taşımacı, yolcu ve eşyanın güvenlik içinde taşınmasından sorumludur.",
+        "source_id": "TR_4925",
+        "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.4925.pdf"
+      },
+      {
+        "id": "TR-L-13",
+        "party": [
+          "shipper"
+        ],
+        "rule_tr": "Gönderen miktarı ve nitelikleri doğru bildirmek zorunda; yanlış bildirimin sorumluluğu ona ait.",
+        "article": "4925 sayılı Kanun m.8",
+        "quote": "Gönderen, eşyanın varış noktası, cinsi, miktarı ve nitelikleri ile diğer önemli bilgileri tam ve doğru olarak taşımacıya bildirmek zorundadır.",
+        "source_id": "TR_4925",
+        "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.4925.pdf"
+      },
+      {
+        "id": "TR-L-14",
+        "party": [
+          "shipper",
+          "carrier"
+        ],
+        "rule_tr": "Gönderen istifleme şeklini de bildirir; bilgi eksikken taşımayı yapan taşımacı sorumluluğu üstlenir.",
+        "article": "Karayolu Taşıma Yön. m.45/2",
+        "quote": "eşyanın cinsi, miktarı, nitelikleri, istifleme şekli, kalkış ve varış noktası … Taşımayı yaparsa, sorumluluk yetki belgesi sahibine ait olur.",
+        "source_id": "TR_KARAYOLU_TASIMA",
+        "url": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.24299.pdf"
+      },
+      {
+        "id": "TR-L-15",
+        "party": [
+          "loader"
+        ],
+        "rule_tr": "Tehlikeli maddede yükleyen, ADR Bölüm 7.5 yükleme emniyet kurallarına uymak zorunda.",
+        "note_tr": "İdari para cezası her bent için 11.604 TL (m.36/1-k; RG 17/10/2026-33403 ile değişik). Bu tutar da her yıl başında yeniden değerleme oranında artar (m.36/6); 2027 için hesap: 14.833 TL.",
+        "article": "39586 sayılı Yön. m.20/1-d",
+        "quote": "Taşıtlara ve yük taşıma birimlerine yüklenecek tehlikeli maddelerin ADR Bölüm 7.5’te belirtilen yükleme emniyet kurallarına göre yapılmasını sağlamak.",
+        "source_id": "TR_TEHLIKELI_MADDE",
+        "url": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.39586.pdf"
+      },
+      {
+        "id": "TR-L-16",
+        "party": [
+          "operator"
+        ],
+        "rule_tr": "Uluslararası taşımada yabancı plakalı aracın işleteni aynı zamanda gönderen sayılır.",
+        "note_tr": "Kanunun yeni metni işleten ile gönderen aynıysa tek ceza öngörüyor (KTK m.65/7). İki hükmün birlikte nasıl uygulandığı resmî bir metinden doğrulanamadı.",
+        "article": "16744 sayılı Yön. m.6/9",
+        "quote": "Uluslararası taşımalarda yabancı plakalı araçların birinci fıkrada belirtilen kuralları ihlal etmeleri halinde; aracın işleteni aynı zamanda gönderen kabul edilerek idari para cezası karar tutanağı buna göre düzenlenir",
+        "source_id": "TR_YUKLEME",
+        "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=16744&MevzuatTur=7&MevzuatTertip=5"
+      }
+    ],
+    "securing": {
+      "status_tr": "Türkiye'de yükün bağlanması zorunlu, fakat bulunan yürürlükteki metinlerde kuvvet katsayısı (0,8 g / 0,5 g) veya bağlama hesabı standardı yazmıyor.",
+      "acceleration_coefficients": null,
+      "rules": [
+        {
+          "id": "TR-SEC-1",
+          "rule_tr": "27/2/2026'dan beri kanun, yükün uygun bağlama ve sabitleme yapılmadan düşecek, kayacak, devrilecek veya aracın dengesini bozacak şekilde yüklenmesini açıkça yasaklıyor.",
+          "article": "KTK m.65/1-h (7574 sayılı Kanun m.18 ile değişik)",
+          "quote": "Yükün uygun bağlama ve sabitleme yapılmayarak karayoluna değecek, düşecek, dökülecek, saçılacak, sızacak, akacak, kayacak, gürültü çıkaracak, devrilecek veya aracın dengesini bozacak şekilde yüklenmesi",
+          "source_id": "TR_KTK",
+          "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2918.pdf"
+        },
+        {
+          "id": "TR-SEC-2",
+          "rule_tr": "Yük kaymayacak, düşmeyecek.",
+          "article": "16744 sayılı Yön. m.6/1-f",
+          "quote": "Karayoluna değecek, düşecek, dökülecek, saçılacak, sızacak, akacak, kayacak, gürültü çıkaracak şekilde yükleme yapılamaz.",
+          "source_id": "TR_YUKLEME",
+          "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=16744&MevzuatTur=7&MevzuatTertip=5"
+        },
+        {
+          "id": "TR-SEC-3",
+          "rule_tr": "Denge her eğimde korunacak.",
+          "article": "16744 sayılı Yön. m.6/1-g",
+          "quote": "Her çeşit yolda ve yolun her eğiminde, aracın ve yükün dengesini bozacak, yoldaki bir şeye takılacak ve sivri çıkıntılar hasıl edecek şekilde yükleme yapılamaz.",
+          "source_id": "TR_YUKLEME",
+          "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=16744&MevzuatTur=7&MevzuatTertip=5"
+        },
+        {
+          "id": "TR-SEC-4",
+          "rule_tr": "Açık taşınan eşya bağlanacak; uymayan yetki belgesi sahibine 5 uyarma.",
+          "article": "Karayolu Taşıma Yön. m.24/2-f",
+          "quote": "açık olarak taşınması zorunlu olan eşya, karayolu trafik güvenliğini tehlikeye düşürmeyecek şekilde yüklenerek ve bağlanarak taşınabilir.",
+          "source_id": "TR_KARAYOLU_TASIMA",
+          "url": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.24299.pdf"
+        },
+        {
+          "id": "TR-SEC-5",
+          "rule_tr": "Konteyner, oto ve sac rulo için yüke uygun taşıt.",
+          "article": "Karayolu Taşıma Yön. m.24/2-ğ",
+          "quote": "Konteyner, oto, sac rulo ve benzeri eşya taşımalarında kullanılan taşıtların taşınan yüke uygun olması şarttır.",
+          "source_id": "TR_KARAYOLU_TASIMA",
+          "url": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.24299.pdf"
+        },
+        {
+          "id": "TR-SEC-6",
+          "rule_tr": "Resmî mevzuat aramasında EN 12195 geçen tek yönetmelik bu; yalnız eğitim merkezinin malzemesi için.",
+          "article": "39616 sayılı Yön. (eğitim ekipmanı listesi, l bendi)",
+          "quote": "EN 12195-1/TS EN 12195-1:2010 standardına uygun olarak yükleme emniyetini sağlamada",
+          "source_id": "TR_TMGD_EGITIM",
+          "url": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.39616.pdf"
+        }
+      ],
+      "repealed": {
+        "note_tr": "KTY'nin eski 'Araçların Yüklenmesi Kuralları' maddesi yürürlükten kaldırılmış; eski metne atıf yapmayın.",
+        "article": "KTY m.134",
+        "quote": "MADDE 134 – (Mülga:RG-19/2/2014-28918)",
+        "source_id": "TR_KTY",
+        "url": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.8182.pdf"
+      }
+    },
+    "special_permit": {
+      "rule_tr": "Bölünemeyen ve ölçüyü aşan yük için Karayolları Genel Müdürlüğünden yüklü araçta 'Özel Yük Taşıma İzin Belgesi' gerekir. İzin yalnız başka ulaşım imkânının olmadığı, zorunlu ve istisnai haller içindir ve yalnız bölünemeyen yükleri ve araçları kapsar.",
+      "article": "KTY m.128/5",
+      "quote": "Karayolundan başka bir ulaşım imkanının olmadığı, zorunlu ve istisnai hallerde; bu maddenin birinci fıkrasında belirtilen ölçülerden en az birine uymayan bölünemeyen araç ve özel yüklerin taşınabilmesi",
+      "source_id": "TR_KTY",
+      "url": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.8182.pdf",
+      "conditions": [
+        {
+          "id": "TR-SP-1",
+          "rule_tr": "Yüklü her çıkış için ayrı izin alınır.",
+          "article": "KTY m.128/5-b",
+          "quote": "her çıkış için ayrı ayrı Özel Yük Taşıma İzin Belgesinin alınması zorunludur.",
+          "source_id": "TR_KTY",
+          "url": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.8182.pdf"
+        },
+        {
+          "id": "TR-SP-2",
+          "rule_tr": "Boyutu yüzünden bölünemeyen yükte toplam ağırlık sınırı yine aşılamaz. Başka bir ihlale yol açmıyorsa aynı yükten birden fazlası yüklenebilir.",
+          "article": "KTY m.128/5-c",
+          "quote": "belirtilen toplam ağırlıkları geçmemek, yüke uygun araç veya araçlar seçilmesi kaydıyla mümkündür. … aynı yükten birden fazla yükleme yapılabilir.",
+          "source_id": "TR_KTY",
+          "url": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.8182.pdf"
+        },
+        {
+          "id": "TR-SP-3",
+          "rule_tr": "İzinsiz veya izin şartına aykırı yola çıkan araç trafikten men edilir (ceza satırları: 65/1-f ve 65/1-l).",
+          "article": "KTY m.128/9",
+          "quote": "izin alınmadan veya izin şartlarına uymadan karayoluna çıkarıldığında trafikten men edilir.",
+          "source_id": "TR_KTY",
+          "url": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.8182.pdf"
+        }
+      ]
+    },
+    "pending_changes": [
+      {
+        "id": "TR-P-1",
+        "what_tr": "Ceza tutarları 1 Ocak 2027'de %27,83 artacak.",
+        "status": "certain_rule_amounts_calculated",
+        "effective": "2027-01-01",
+        "see": "fines_2027_projected",
+        "url": "https://www.resmigazete.gov.tr/eskiler/2026/11/20261124-3.htm"
+      },
+      {
+        "id": "TR-P-2",
+        "status": "draft_2022_not_in_force",
+        "what_tr": "'Araçların Ağırlıkları, Boyutları ve Yüklenmelerine İlişkin Usul ve Esaslar Hakkında Yönetmelik' taslağı (bir ticaret odasının Haziran 2022'de yayımladığı görüş metni). %5 dingil toleransı, intermodal taşımada 42 t / 44 t ve 45 ft öngörüyordu. 22/12/2026'da yürürlükte olan metin hâlâ 16744 sayılı eski yönetmelik.",
+        "article": "Taslak m.8/1",
+        "quote": "Azami dingil ağırlığının toleransı en çok %5 olarak kabul edilir.",
+        "source_id": "TR_TASLAK_2022",
+        "url": "https://www.mutso.org.tr/wp-content/uploads/web-sitesi-duyuru-metinleri-hk.-3-19.pdf"
+      },
+      {
+        "id": "TR-P-3",
+        "status": "draft_2026_not_in_force",
+        "what_tr": "Özel yük izinleri için yeni yönetmelik taslağı (dosya tarihi 18/3/2026). Resmî mevzuat aramasında yürürlükte böyle bir yönetmelik bulunmadı.",
+        "article": "Taslak başlığı",
+        "quote": "ÖZEL YÜKLERİN TAŞINMASI İLE TRAFİĞE ÇIKIŞLARI ÖZEL İZNE BAĞLI … ARAÇLAR HAKKINDA YÖNETMELİK TASLAĞI",
+        "source_id": "TR_TASLAK_2026",
+        "url": "https://www.aso.org.tr/uploads/attachments/%C3%96zel%20Y%C3%BCklerin%20Ta%C5%9F%C4%B1nmas%C4%B1%20ile%20Trafi%C4%9Fe%20%C3%87%C4%B1k%C4%B1%C5%9Flar%C4%B1%20%C3%96zel%20%C4%B0zne%20Ba%C4%9Fl%C4%B1%20Ara%C3%A7lar%20Hakk%C4%B1nda%20Y%C3%B6netmelik.pdf"
+      },
+      {
+        "id": "TR-P-5",
+        "status": "inference",
+        "what_tr": "KTY'nin birçok maddesi 4/11/2025'te kaldırıldı ve kanun yeni bir yönetmelikten söz ediyor. m.128'in numarası veya yeri değişebilir; ürün madde numarasını koda gömmemeli, tarihli veri dosyasından okumalı (bu bizim çıkarımımız).",
+        "article": "7574 sayılı Kanun m.34 (2918 geçici m.27)",
+        "quote": "31 inci maddenin ondördüncü fıkrasında belirtilen yönetmelik yürürlüğe girene kadar 18/7/1997 tarihli ve 23053 Mükerrer sayılı Resmî Gazete’de yayımlanan Karayolları Trafik Yönetmeliğinin bu Kanuna aykırı olmayan hükümleri uygulanır.",
+        "source_id": "TR_7574",
+        "url": "https://www.resmigazete.gov.tr/eskiler/2026/02/20260227-0.htm"
+      },
+      {
+        "id": "TR-P-4",
+        "status": "inference",
+        "what_tr": "7574 sayılı Kanun bu fıkraya 'yükleme kontrolü' sözünü ekledi. 16744 sayılı Yönetmelik henüz buna göre güncellenmedi; yeni bir yönetmelik beklenebilir (bu bizim çıkarımımız).",
+        "article": "KTK m.65/9",
+        "quote": "Araçların yüklenmesine ilişkin ölçü ve usuller, ağırlık, boyut ve yükleme kontrolü usul ve esasları ile tartı toleransları Ulaştırma ve Altyapı Bakanlığı tarafından yönetmelikle belirlenir.",
+        "source_id": "TR_KTK",
+        "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2918.pdf"
+      }
+    ]
+  },
+  "EU": {
+    "scope": [
+      {
+        "id": "EU-SC-1",
+        "rule_tr": "Direktif 3,5 t üstü yük araçları içindir; panelvan (N1) kapsam dışı.",
+        "article": "96/53/EC Art.1(1)(a)",
+        "quote": "motor vehicles in categories N2 and N3 and their trailers in categories O3 and O4",
+        "source_id": "EU_96_53",
+        "url": "https://publications.europa.eu/resource/celex/01996L0053-20190814"
+      },
+      {
+        "id": "EU-SC-2",
+        "rule_tr": "Ağırlık sınırları uluslararası trafik içindir.",
+        "article": "96/53/EC Art.2",
+        "quote": "shall mean the maximum weight for use of a laden vehicle in international traffic",
+        "source_id": "EU_96_53",
+        "url": "https://publications.europa.eu/resource/celex/01996L0053-20190814"
+      },
+      {
+        "id": "EU-SC-3",
+        "rule_tr": "Üye devletler kendi iç taşımalarında farklı yükseklik, toplam ve dingil ağırlığına izin verebilir. Ülke içi sınırlar bu dosyada yok.",
+        "article": "96/53/EC Art.4(2)(a)",
+        "quote": "of vehicles or vehicle combinations for the national transport of goods which are not in conformity with the characteristics set out in points 1.3, 2, 3, 4.1 and 4.3 of Annex I",
+        "source_id": "EU_96_53",
+        "url": "https://publications.europa.eu/resource/celex/01996L0053-20190814"
+      },
+      {
+        "id": "EU-SC-4",
+        "rule_tr": "Direktifteki 'sınırlara uyan aracı reddedemezsiniz' güvencesi yalnız bir üye devlette tescilli veya orada trafiğe çıkarılmış araç için yazılmış. Bizim okumamıza göre Türk plakalı araç bu güvenceye dayanamaz; gidilen ülkenin sınırlarına ve varsa ikili anlaşmaya bakmak gerekir (okunmadı).",
+        "article": "96/53/EC Art.3(1)",
+        "quote": "in international traffic, of vehicles registered or put into circulation in any other Member State for reasons relating to their weights and dimensions",
+        "source_id": "EU_96_53",
+        "url": "https://publications.europa.eu/resource/celex/01996L0053-20190814"
+      }
+    ],
+    "axle_limits": [
+      {
+        "id": "EU-AX-1-ND",
+        "group": "single",
+        "vehicle_side": "any",
+        "axle_count": 1,
+        "driven": false,
+        "spacing_min_m": null,
+        "spacing_max_m": null,
+        "spacing_min_inclusive": null,
+        "spacing_max_inclusive": null,
+        "limit_kg": 10000,
+        "is_default": true,
+        "condition_code": null,
+        "condition_tr": null,
+        "article": "96/53/EC Annex I, 3.1",
+        "quote": "Single non-driving axle … 10 tonnes",
+        "source_id": "EU_96_53",
+        "url": "https://publications.europa.eu/resource/celex/01996L0053-20190814"
+      },
+      {
+        "id": "EU-AX-1-D",
+        "group": "single",
+        "vehicle_side": "motor_vehicle",
+        "axle_count": 1,
+        "driven": true,
+        "spacing_min_m": null,
+        "spacing_max_m": null,
+        "spacing_min_inclusive": null,
+        "spacing_max_inclusive": null,
+        "limit_kg": 11500,
+        "is_default": true,
+        "condition_code": null,
+        "condition_tr": null,
+        "article": "96/53/EC Annex I, 3.4.1 ve 3.4.2",
+        "quote": "Driving axle of the vehicles referred to in 2.2.1 and 2.2.2 … 11,5 tonnes",
+        "source_id": "EU_96_53",
+        "url": "https://publications.europa.eu/resource/celex/01996L0053-20190814"
+      },
+      {
+        "id": "EU-AX-2M-A",
+        "group": "tandem",
+        "vehicle_side": "motor_vehicle",
+        "axle_count": 2,
+        "driven": null,
+        "spacing_min_m": 0.0,
+        "spacing_max_m": 1.0,
+        "spacing_min_inclusive": true,
+        "spacing_max_inclusive": false,
+        "limit_kg": 11500,
+        "is_default": true,
+        "condition_code": null,
+        "condition_tr": null,
+        "article": "96/53/EC Annex I, 3.5.1",
+        "quote": "Tandem axles of motor vehicles … less than 1 m (d < 1,0) … 11,5 tonnes",
+        "source_id": "EU_96_53",
+        "url": "https://publications.europa.eu/resource/celex/01996L0053-20190814"
+      },
+      {
+        "id": "EU-AX-2M-B",
+        "group": "tandem",
+        "vehicle_side": "motor_vehicle",
+        "axle_count": 2,
+        "driven": null,
+        "spacing_min_m": 1.0,
+        "spacing_max_m": 1.3,
+        "spacing_min_inclusive": true,
+        "spacing_max_inclusive": false,
+        "limit_kg": 16000,
+        "is_default": true,
+        "condition_code": null,
+        "condition_tr": null,
+        "article": "96/53/EC Annex I, 3.5.2",
+        "quote": "Tandem axles of motor vehicles … 1,0 m or greater but less than 1,3 m … 16 tonnes",
+        "source_id": "EU_96_53",
+        "url": "https://publications.europa.eu/resource/celex/01996L0053-20190814"
+      },
+      {
+        "id": "EU-AX-2M-C",
+        "group": "tandem",
+        "vehicle_side": "motor_vehicle",
+        "axle_count": 2,
+        "driven": null,
+        "spacing_min_m": 1.3,
+        "spacing_max_m": 1.8,
+        "spacing_min_inclusive": true,
+        "spacing_max_inclusive": false,
+        "limit_kg": 18000,
+        "is_default": true,
+        "condition_code": null,
+        "condition_tr": null,
+        "article": "96/53/EC Annex I, 3.5.3",
+        "quote": "Tandem axles of motor vehicles … 1,3 m or greater but less than 1,8 m … 18 tonnes",
+        "source_id": "EU_96_53",
+        "url": "https://publications.europa.eu/resource/celex/01996L0053-20190814"
+      },
+      {
+        "id": "EU-AX-2M-C19",
+        "group": "tandem",
+        "vehicle_side": "motor_vehicle",
+        "axle_count": 2,
+        "driven": null,
+        "spacing_min_m": 1.3,
+        "spacing_max_m": 1.8,
+        "spacing_min_inclusive": true,
+        "spacing_max_inclusive": false,
+        "limit_kg": 19000,
+        "is_default": false,
+        "condition_code": "TWIN_TYRE_AIR_SUSP_OR_9500KG",
+        "condition_tr": "Tahrikli dingilde çift lastik ve havalı (veya eşdeğer) süspansiyon; ya da her tahrikli dingil çift lastikli ve hiçbir dingil 9,5 tonu aşmıyor.",
+        "article": "96/53/EC Annex I, 3.5.3",
+        "quote": "Tandem axles of motor vehicles … 1,3 m or greater but less than 1,8 m … 19 tonnes … where the driving axle is fitted with twin tyres and air suspension",
+        "source_id": "EU_96_53",
+        "url": "https://publications.europa.eu/resource/celex/01996L0053-20190814"
+      },
+      {
+        "id": "EU-AX-2T-A",
+        "group": "tandem",
+        "vehicle_side": "trailer_semitrailer",
+        "axle_count": 2,
+        "driven": false,
+        "spacing_min_m": 0.0,
+        "spacing_max_m": 1.0,
+        "spacing_min_inclusive": true,
+        "spacing_max_inclusive": false,
+        "limit_kg": 11000,
+        "is_default": true,
+        "condition_code": null,
+        "condition_tr": null,
+        "article": "96/53/EC Annex I, 3.2.1",
+        "quote": "Tandem axles of trailers and semi-trailers … less than 1 m (d < 1,0) … 11 tonnes",
+        "source_id": "EU_96_53",
+        "url": "https://publications.europa.eu/resource/celex/01996L0053-20190814"
+      },
+      {
+        "id": "EU-AX-2T-B",
+        "group": "tandem",
+        "vehicle_side": "trailer_semitrailer",
+        "axle_count": 2,
+        "driven": false,
+        "spacing_min_m": 1.0,
+        "spacing_max_m": 1.3,
+        "spacing_min_inclusive": true,
+        "spacing_max_inclusive": false,
+        "limit_kg": 16000,
+        "is_default": true,
+        "condition_code": null,
+        "condition_tr": null,
+        "article": "96/53/EC Annex I, 3.2.2",
+        "quote": "Tandem axles of trailers and semi-trailers … between 1,0 m and less than 1,3 m (1,0 ≤ d < 1,3) … 16 tonnes",
+        "source_id": "EU_96_53",
+        "url": "https://publications.europa.eu/resource/celex/01996L0053-20190814"
+      },
+      {
+        "id": "EU-AX-2T-C",
+        "group": "tandem",
+        "vehicle_side": "trailer_semitrailer",
+        "axle_count": 2,
+        "driven": false,
+        "spacing_min_m": 1.3,
+        "spacing_max_m": 1.8,
+        "spacing_min_inclusive": true,
+        "spacing_max_inclusive": false,
+        "limit_kg": 18000,
+        "is_default": true,
+        "condition_code": null,
+        "condition_tr": null,
+        "article": "96/53/EC Annex I, 3.2.3",
+        "quote": "Tandem axles of trailers and semi-trailers … between 1,3 m and less than 1,8 m (1,3 ≤ d < 1,8) … 18 tonnes",
+        "source_id": "EU_96_53",
+        "url": "https://publications.europa.eu/resource/celex/01996L0053-20190814"
+      },
+      {
+        "id": "EU-AX-2T-D",
+        "group": "tandem",
+        "vehicle_side": "trailer_semitrailer",
+        "axle_count": 2,
+        "driven": false,
+        "spacing_min_m": 1.8,
+        "spacing_max_m": null,
+        "spacing_min_inclusive": true,
+        "spacing_max_inclusive": null,
+        "limit_kg": 20000,
+        "is_default": true,
+        "condition_code": null,
+        "condition_tr": null,
+        "article": "96/53/EC Annex I, 3.2.4",
+        "quote": "Tandem axles of trailers and semi-trailers … 1,8 m or more (1,8 ≤ d) … 20 tonnes",
+        "source_id": "EU_96_53",
+        "url": "https://publications.europa.eu/resource/celex/01996L0053-20190814"
+      },
+      {
+        "id": "EU-AX-3T-A",
+        "group": "tridem",
+        "vehicle_side": "trailer_semitrailer",
+        "axle_count": 3,
+        "driven": false,
+        "spacing_min_m": 0.0,
+        "spacing_max_m": 1.3,
+        "spacing_min_inclusive": true,
+        "spacing_max_inclusive": true,
+        "limit_kg": 21000,
+        "is_default": true,
+        "condition_code": null,
+        "condition_tr": null,
+        "article": "96/53/EC Annex I, 3.3.1",
+        "quote": "Tri-axles of trailers and semi-trailers … 1,3 m or less (d ≤ 1,3) … 21 tonnes",
+        "source_id": "EU_96_53",
+        "url": "https://publications.europa.eu/resource/celex/01996L0053-20190814"
+      },
+      {
+        "id": "EU-AX-3T-B",
+        "group": "tridem",
+        "vehicle_side": "trailer_semitrailer",
+        "axle_count": 3,
+        "driven": false,
+        "spacing_min_m": 1.3,
+        "spacing_max_m": 1.4,
+        "spacing_min_inclusive": false,
+        "spacing_max_inclusive": true,
+        "limit_kg": 24000,
+        "is_default": true,
+        "condition_code": null,
+        "condition_tr": null,
+        "article": "96/53/EC Annex I, 3.3.2",
+        "quote": "Tri-axles of trailers and semi-trailers … over 1,3 m and up to 1,4 m (1,3 <d ≤ 1,4) … 24 tonnes",
+        "source_id": "EU_96_53",
+        "url": "https://publications.europa.eu/resource/celex/01996L0053-20190814"
+      }
+    ],
+    "axle_limits_undefined_ranges": [
+      {
+        "group": "tridem",
+        "vehicle_side": "trailer_semitrailer",
+        "spacing_min_m": 1.4,
+        "spacing_min_inclusive": false,
+        "spacing_max_m": null,
+        "note_tr": "Direktif 1,4 m'den büyük aralık için değer vermiyor; üye devletin ulusal kuralına bakmak gerekir (araştırılmadı).",
+        "article": "96/53/EC Annex I, 3.3",
+        "url": "https://publications.europa.eu/resource/celex/01996L0053-20190814"
+      },
+      {
+        "group": "tandem",
+        "vehicle_side": "motor_vehicle",
+        "spacing_min_m": 1.8,
+        "spacing_min_inclusive": true,
+        "spacing_max_m": null,
+        "note_tr": "Motorlu araç tandem tablosu 1,8 m'de bitiyor.",
+        "article": "96/53/EC Annex I, 3.5",
+        "url": "https://publications.europa.eu/resource/celex/01996L0053-20190814"
+      },
+      {
+        "group": "tridem",
+        "vehicle_side": "motor_vehicle",
+        "spacing_min_m": 0.0,
+        "spacing_min_inclusive": true,
+        "spacing_max_m": null,
+        "note_tr": "Üç dingilli grup değerleri yalnız römork ve yarı römork için yazılmış; motorlu araçtaki üç dingilli grup için değer yok.",
+        "article": "96/53/EC Annex I, 3.3",
+        "url": "https://publications.europa.eu/resource/celex/01996L0053-20190814"
+      }
+    ],
+    "gross_limits": [
+      {
+        "id": "EU-GR-T2",
+        "vehicle_types": [
+          "trailer"
+        ],
+        "axles_total": 2,
+        "axles_total_min": null,
+        "motor_axles": 0,
+        "trailer_axles": 2,
+        "limit_kg": 18000,
+        "is_default": true,
+        "condition_code": null,
+        "condition_tr": null,
+        "article": "96/53/EC Annex I, 2.1.1",
+        "quote": "Two-axle trailer … 18 tonnes",
+        "source_id": "EU_96_53",
+        "url": "https://publications.europa.eu/resource/celex/01996L0053-20190814"
+      },
+      {
+        "id": "EU-GR-T3",
+        "vehicle_types": [
+          "trailer"
+        ],
+        "axles_total": 3,
+        "axles_total_min": null,
+        "motor_axles": 0,
+        "trailer_axles": 3,
+        "limit_kg": 24000,
+        "is_default": true,
+        "condition_code": null,
+        "condition_tr": null,
+        "article": "96/53/EC Annex I, 2.1.2",
+        "quote": "Three-axle trailer … 24 tonnes",
+        "source_id": "EU_96_53",
+        "url": "https://publications.europa.eu/resource/celex/01996L0053-20190814"
+      },
+      {
+        "id": "EU-GR-RT5",
+        "vehicle_types": [
+          "road_train"
+        ],
+        "axles_total": 5,
+        "axles_total_min": null,
+        "motor_axles": 2,
+        "trailer_axles": 3,
+        "limit_kg": 40000,
+        "is_default": true,
+        "condition_code": null,
+        "condition_tr": null,
+        "article": "96/53/EC Annex I, 2.2.1(a)",
+        "quote": "two-axle motor vehicle with three-axle trailer … 40 tonnes",
+        "source_id": "EU_96_53",
+        "url": "https://publications.europa.eu/resource/celex/01996L0053-20190814"
+      },
+      {
+        "id": "EU-GR-RT6",
+        "vehicle_types": [
+          "road_train"
+        ],
+        "axles_total": null,
+        "axles_total_min": 5,
+        "motor_axles": 3,
+        "trailer_axles": [
+          2,
+          3
+        ],
+        "limit_kg": 40000,
+        "is_default": true,
+        "condition_code": null,
+        "condition_tr": null,
+        "article": "96/53/EC Annex I, 2.2.1(b)",
+        "quote": "three-axle motor vehicle with two or three-axle trailer … 40 tonnes",
+        "source_id": "EU_96_53",
+        "url": "https://publications.europa.eu/resource/celex/01996L0053-20190814"
+      },
+      {
+        "id": "EU-GR-A5",
+        "vehicle_types": [
+          "articulated"
+        ],
+        "axles_total": 5,
+        "axles_total_min": null,
+        "motor_axles": 2,
+        "trailer_axles": 3,
+        "limit_kg": 40000,
+        "is_default": true,
+        "condition_code": null,
+        "condition_tr": null,
+        "note_tr": "Standart TIR (4x2 çekici + 3 dingilli yarı römork).",
+        "article": "96/53/EC Annex I, 2.2.2(a)",
+        "quote": "two-axle motor vehicle with three-axle semi-trailer … 40 tonnes",
+        "source_id": "EU_96_53",
+        "url": "https://publications.europa.eu/resource/celex/01996L0053-20190814"
+      },
+      {
+        "id": "EU-GR-A6",
+        "vehicle_types": [
+          "articulated"
+        ],
+        "axles_total": null,
+        "axles_total_min": 5,
+        "motor_axles": 3,
+        "trailer_axles": [
+          2,
+          3
+        ],
+        "limit_kg": 40000,
+        "is_default": true,
+        "condition_code": null,
+        "condition_tr": null,
+        "article": "96/53/EC Annex I, 2.2.2(b)",
+        "quote": "three-axle motor vehicle with two or three-axle semi-trailer … 40 tonnes",
+        "source_id": "EU_96_53",
+        "url": "https://publications.europa.eu/resource/celex/01996L0053-20190814"
+      },
+      {
+        "id": "EU-GR-IM44",
+        "vehicle_types": [
+          "articulated"
+        ],
+        "axles_total": null,
+        "axles_total_min": 5,
+        "motor_axles": 3,
+        "trailer_axles": [
+          2,
+          3
+        ],
+        "limit_kg": 44000,
+        "is_default": false,
+        "condition_code": "INTERMODAL_UPTO_45FT",
+        "condition_tr": "Yalnız 'intermodal transport operation' tanımına giren konteyner veya swap body taşımasında.",
+        "article": "96/53/EC Annex I, 2.2.2(c)",
+        "quote": "three-axle motor vehicle with two- or three-axle semi-trailer carrying, in intermodal transport operations, one or more containers or swap bodies, up to a total maximum length of 45 feet … 44 tonnes",
+        "source_id": "EU_96_53",
+        "url": "https://publications.europa.eu/resource/celex/01996L0053-20190814"
+      },
+      {
+        "id": "EU-GR-IM42",
+        "vehicle_types": [
+          "articulated"
+        ],
+        "axles_total": 5,
+        "axles_total_min": null,
+        "motor_axles": 2,
+        "trailer_axles": 3,
+        "limit_kg": 42000,
+        "is_default": false,
+        "condition_code": "INTERMODAL_UPTO_45FT",
+        "condition_tr": "Yalnız 'intermodal transport operation' tanımına giren konteyner veya swap body taşımasında.",
+        "article": "96/53/EC Annex I, 2.2.2(d)",
+        "quote": "two-axle motor vehicle with three-axle semi-trailer carrying, in intermodal transport operations, one or more containers or swap bodies, up to a total maximum length of 45 feet … 42 tonnes",
+        "source_id": "EU_96_53",
+        "url": "https://publications.europa.eu/resource/celex/01996L0053-20190814"
+      },
+      {
+        "id": "EU-GR-RT4",
+        "vehicle_types": [
+          "road_train"
+        ],
+        "axles_total": 4,
+        "axles_total_min": null,
+        "motor_axles": 2,
+        "trailer_axles": 2,
+        "limit_kg": 36000,
+        "is_default": true,
+        "condition_code": null,
+        "condition_tr": null,
+        "article": "96/53/EC Annex I, 2.2.3",
+        "quote": "Road trains with four axles consisting of a two-axle motor vehicle and a two-axle trailer … 36 tonnes",
+        "source_id": "EU_96_53",
+        "url": "https://publications.europa.eu/resource/celex/01996L0053-20190814"
+      },
+      {
+        "id": "EU-GR-A4-1",
+        "vehicle_types": [
+          "articulated"
+        ],
+        "axles_total": 4,
+        "axles_total_min": null,
+        "motor_axles": 2,
+        "trailer_axles": 2,
+        "limit_kg": 36000,
+        "is_default": true,
+        "condition_code": "SEMITRAILER_SPACING_1.3_TO_1.8",
+        "condition_tr": "Yarı römork dingil aralığı 1,3 m ile 1,8 m arasında (iki uç dahil).",
+        "article": "96/53/EC Annex I, 2.2.4.1",
+        "quote": "is 1,3 m or greater but not more than 1,8 m … 36 tonnes",
+        "source_id": "EU_96_53",
+        "url": "https://publications.europa.eu/resource/celex/01996L0053-20190814"
+      },
+      {
+        "id": "EU-GR-A4-2",
+        "vehicle_types": [
+          "articulated"
+        ],
+        "axles_total": 4,
+        "axles_total_min": null,
+        "motor_axles": 2,
+        "trailer_axles": 2,
+        "limit_kg": 36000,
+        "is_default": true,
+        "condition_code": "SEMITRAILER_SPACING_OVER_1.8",
+        "condition_tr": "Yarı römork dingil aralığı 1,8 m'den büyük.",
+        "article": "96/53/EC Annex I, 2.2.4.2",
+        "quote": "is greater than 1,8 m … 36 tonnes",
+        "source_id": "EU_96_53",
+        "url": "https://publications.europa.eu/resource/celex/01996L0053-20190814"
+      },
+      {
+        "id": "EU-GR-A4-38",
+        "vehicle_types": [
+          "articulated"
+        ],
+        "axles_total": 4,
+        "axles_total_min": null,
+        "motor_axles": 2,
+        "trailer_axles": 2,
+        "limit_kg": 38000,
+        "is_default": false,
+        "condition_code": "SPACING_OVER_1.8_AND_TWIN_TYRE_AIR_SUSP",
+        "condition_tr": "Aralık 1,8 m'den büyük; çekici 18 t ve tandem 20 t sınırına uyuyor; tahrikli dingil çift lastikli ve havalı (veya eşdeğer) süspansiyonlu.",
+        "note_tr": "38.000 kg = 36 t + 2 t pay (hesap).",
+        "article": "96/53/EC Annex I, 2.2.4.2",
+        "quote": "is greater than 1,8 m … 36 tonnes … + 2 tonnes margin when the maximum authorized weight (MAW) of the motor vehicle (18 tonnes) and the MAW of the tandem axle of the semi-trailer (20 tonnes) are respected and the driving axle is fitted with twin tyres and air suspension",
+        "source_id": "EU_96_53",
+        "url": "https://publications.europa.eu/resource/celex/01996L0053-20190814"
+      },
+      {
+        "id": "EU-GR-M2",
+        "vehicle_types": [
+          "motor_vehicle"
+        ],
+        "axles_total": 2,
+        "axles_total_min": null,
+        "motor_axles": 2,
+        "trailer_axles": 0,
+        "limit_kg": 18000,
+        "is_default": true,
+        "condition_code": null,
+        "condition_tr": null,
+        "article": "96/53/EC Annex I, 2.3.1",
+        "quote": "Two-axle motor vehicles other than buses: 18 tonnes",
+        "source_id": "EU_96_53",
+        "url": "https://publications.europa.eu/resource/celex/01996L0053-20190814"
+      },
+      {
+        "id": "EU-GR-M3",
+        "vehicle_types": [
+          "motor_vehicle"
+        ],
+        "axles_total": 3,
+        "axles_total_min": null,
+        "motor_axles": 3,
+        "trailer_axles": 0,
+        "limit_kg": 25000,
+        "is_default": true,
+        "condition_code": null,
+        "condition_tr": null,
+        "article": "96/53/EC Annex I, 2.3.2",
+        "quote": "Three-axle motor vehicles … 25 tonnes",
+        "source_id": "EU_96_53",
+        "url": "https://publications.europa.eu/resource/celex/01996L0053-20190814"
+      },
+      {
+        "id": "EU-GR-M3-26",
+        "vehicle_types": [
+          "motor_vehicle"
+        ],
+        "axles_total": 3,
+        "axles_total_min": null,
+        "motor_axles": 3,
+        "trailer_axles": 0,
+        "limit_kg": 26000,
+        "is_default": false,
+        "condition_code": "TWIN_TYRE_AIR_SUSP_OR_9500KG",
+        "condition_tr": "Tahrikli dingilde çift lastik ve havalı (veya eşdeğer) süspansiyon; ya da her tahrikli dingil çift lastikli ve hiçbir dingil 9,5 tonu aşmıyor.",
+        "article": "96/53/EC Annex I, 2.3.2",
+        "quote": "26 tonnes where the driving axle is fitted with twin tyres and air suspension or suspension recognised as being equivalent within the Union as defined in Annex II, or where each driving axle is fitted with twin tyres and the maximum weight of each axle does not exceed 9,5 tonnes",
+        "source_id": "EU_96_53",
+        "url": "https://publications.europa.eu/resource/celex/01996L0053-20190814"
+      },
+      {
+        "id": "EU-GR-M4",
+        "vehicle_types": [
+          "motor_vehicle"
+        ],
+        "axles_total": 4,
+        "axles_total_min": null,
+        "motor_axles": 4,
+        "trailer_axles": 0,
+        "limit_kg": 32000,
+        "is_default": false,
+        "condition_code": "TWO_STEERING_AXLES_AND_TWIN_TYRE_AIR_SUSP_OR_9500KG",
+        "condition_tr": "İki yönlendirilebilir dingil şart. Ayrıca tahrikli dingilde çift lastik ve havalı (veya eşdeğer) süspansiyon; ya da her tahrikli dingil çift lastikli ve hiçbir dingil 9,5 tonu aşmıyor. 4.3 numaralı aks mesafesi kuralı da uygulanır.",
+        "article": "96/53/EC Annex I, 2.3.3",
+        "quote": "Four-axle motor vehicles with two steering axles … 32 tonnes … where the driving axle is fitted with twin tyres and air suspension",
+        "source_id": "EU_96_53",
+        "url": "https://publications.europa.eu/resource/celex/01996L0053-20190814",
+        "note_tr": "Bu şartları sağlamayan 4 dingilli kamyon için direktifte değer yok."
+      }
+    ],
+    "gross_limits_not_in_text_tr": [
+      "İki yönlendirilebilir dingili veya 2.3.3'teki süspansiyon/lastik şartı olmayan 4 dingilli kamyon",
+      "Yarı römork dingil aralığı 1,3 m'den az olan 2 dingilli çekici + 2 dingilli yarı römork",
+      "3 dingilli katar (örneğin 2 dingilli çekici + tek dingilli yarı römork)",
+      "Beş veya daha çok dingilli römorksuz kamyon"
+    ],
+    "alternative_fuel_extra": [
+      {
+        "id": "EU-ALT-1",
+        "alt_fuel_extra_max_kg": 1000,
+        "zero_emission_extra_max_kg": 2000,
+        "rule_tr": "Alternatif yakıtta en çok 1 t, sıfır emisyonda en çok 2 t ek. Ek, teknolojinin getirdiği ağırlık kadardır ve araç belgesinde yazmalıdır. 4 dingilli kamyonda ve tek başına römorkta yok; dingil sınırları değişmez.",
+        "article": "96/53/EC Annex I, 2.2.1–2.2.4, 2.3.1, 2.3.2",
+        "quote": "shall be increased by the additional weight of the alternative fuel or zero-emission technology with a maximum of 1 tonne and 2 tonnes respectively.",
+        "source_id": "EU_96_53",
+        "url": "https://publications.europa.eu/resource/celex/01996L0053-20190814",
+        "applies_to_rows": [
+          "EU-GR-RT5",
+          "EU-GR-RT6",
+          "EU-GR-A5",
+          "EU-GR-A6",
+          "EU-GR-IM44",
+          "EU-GR-IM42",
+          "EU-GR-RT4",
+          "EU-GR-A4-1",
+          "EU-GR-A4-2",
+          "EU-GR-A4-38",
+          "EU-GR-M2",
+          "EU-GR-M3",
+          "EU-GR-M3-26"
+        ],
+        "not_applicable_rows": [
+          "EU-GR-T2",
+          "EU-GR-T3",
+          "EU-GR-M4"
+        ],
+        "scope_rule": {
+          "article": "96/53/EC Art.10b",
+          "quote": "The maximum authorised weights of alternatively fuelled or zero-emission vehicles shall be those set out in points 2.2.1, 2.2.2, 2.2.3, 2.2.4, 2.3.1, 2.3.2 and 2.4 of Annex I.",
+          "source_id": "EU_96_53",
+          "url": "https://publications.europa.eu/resource/celex/01996L0053-20190814"
+        },
+        "proof_rule": {
+          "article": "96/53/EC Art.10b",
+          "quote": "That additional weight shall be indicated in the official proof required in accordance with Article 6.",
+          "source_id": "EU_96_53",
+          "url": "https://publications.europa.eu/resource/celex/01996L0053-20190814"
+        }
+      }
+    ],
+    "intermodal_definition": {
+      "rule_tr": "42 t / 44 t hakkı için taşımanın ya 92/106/EEC kombine taşıma tanımına girmesi ya da su yolu taşımasının başındaki veya sonundaki en çok 150 km'lik karayolu ayağı olması gerekir (metinde istisnalar var). 'Konteyner taşıyor olmak' tek başına yetmez.",
+      "article": "96/53/EC Art.2 ('intermodal transport operation')",
+      "quote": "using waterborne transport, provided that the length of the initial or the final road leg does not exceed 150 km in the territory of the Union.",
+      "source_id": "EU_96_53",
+      "url": "https://publications.europa.eu/resource/celex/01996L0053-20190814"
+    },
+    "other_requirements": [
+      {
+        "id": "EU-REQ-1",
+        "code": "DRIVE_AXLE_MIN_25PCT",
+        "value": 0.25,
+        "rule_tr": "Uluslararası trafikte tahrikli dingil(ler) toplam yüklü ağırlığın en az %25'ini taşımalı. 40 t'lik TIR'da en az 10 t demektir (hesap).",
+        "article": "96/53/EC Annex I, 4.1",
+        "quote": "The weight borne by the driving axle or driving axles of a vehicle or vehicle combination must not be less than 25 % of the total laden weight of the vehicle or vehicle combination, when used in international traffic",
+        "source_id": "EU_96_53",
+        "url": "https://publications.europa.eu/resource/celex/01996L0053-20190814"
+      },
+      {
+        "id": "EU-REQ-2",
+        "code": "FOUR_AXLE_5X_WHEELBASE",
+        "value": 5,
+        "rule_tr": "4 dingilli kamyonda azami ağırlık (t) ≤ 5 × ilk ve son dingil arası mesafe (m).",
+        "article": "96/53/EC Annex I, 4.3",
+        "quote": "The maximum authorized weight in tonnes of a four-axle motor vehicle may not exceed five times the distance in metres between the axes of the foremost and rearmost axles of the vehicle",
+        "source_id": "EU_96_53",
+        "url": "https://publications.europa.eu/resource/celex/01996L0053-20190814"
+      },
+      {
+        "id": "EU-REQ-3",
+        "code": "ROAD_TRAIN_AXLE_GAP",
+        "value": 3.0,
+        "rule_tr": "Kamyon arka dingili ile römork ön dingili arası en az 3,00 m.",
+        "article": "96/53/EC Annex I, 4.2",
+        "quote": "The distance between the rear axle of a motor vehicle and the front axle of a trailer must not be less than 3,00 m.",
+        "source_id": "EU_96_53",
+        "url": "https://publications.europa.eu/resource/celex/01996L0053-20190814"
+      },
+      {
+        "id": "EU-REQ-4",
+        "code": "KINGPIN_FRONT_RADIUS",
+        "value": 2.04,
+        "rule_tr": "King pin ile yarı römorkun ön noktaları arası en çok 2,04 m.",
+        "article": "96/53/EC Annex I, 4.4",
+        "quote": "The distance measured horizontally between the axis of the fifth-wheel king pin and any point at the front of the semi-trailer must not exceed 2,04 m",
+        "source_id": "EU_96_53",
+        "url": "https://publications.europa.eu/resource/celex/01996L0053-20190814"
+      },
+      {
+        "id": "EU-REQ-5",
+        "code": "KINGPIN_REAR",
+        "value": 12.0,
+        "rule_tr": "King pin ile yarı römork arkası arası en çok 12,00 m.",
+        "article": "96/53/EC Annex I, 1.6",
+        "quote": "Maximum distance between the axis of the fifth-wheel king pin and the rear of a semi-trailer … 12,00 m",
+        "source_id": "EU_96_53",
+        "url": "https://publications.europa.eu/resource/celex/01996L0053-20190814"
+      }
+    ],
+    "dimensions": {
+      "width": [
+        {
+          "id": "EU-D-W1",
+          "applies_to": "genel",
+          "max_m": 2.55,
+          "article": "96/53/EC Annex I, 1.2(a)",
+          "quote": "all vehicles except the vehicles referred to in point (b) … 2,55 m",
+          "source_id": "EU_96_53",
+          "url": "https://publications.europa.eu/resource/celex/01996L0053-20190814"
+        },
+        {
+          "id": "EU-D-W2",
+          "applies_to": "sıcaklık kontrollü üstyapı (yan duvarları yalıtım dahil en az 45 mm), sıcaklık kontrollü konteyner veya swap body",
+          "max_m": 2.6,
+          "article": "96/53/EC Annex I, 1.2(b)",
+          "quote": "superstructures of conditioned vehicles or conditioned containers or swap bodies transported by vehicles … 2,60 m",
+          "source_id": "EU_96_53",
+          "url": "https://publications.europa.eu/resource/celex/01996L0053-20190814",
+          "condition": {
+            "article": "96/53/EC Art.2 (sıcaklık kontrollü araç tanımı)",
+            "quote": "whose side walls, inclusive of insulation, are each at least 45 mm thick",
+            "source_id": "EU_96_53",
+            "url": "https://publications.europa.eu/resource/celex/01996L0053-20190814"
+          }
+        }
+      ],
+      "height": [
+        {
+          "id": "EU-D-H1",
+          "applies_to": "genel",
+          "max_m": 4.0,
+          "note_tr": "Art.4(2) üye devletlerin ulusal taşımada farklı yüksekliğe izin vermesine olanak tanıyor.",
+          "article": "96/53/EC Annex I, 1.3",
+          "quote": "Maximum height (any vehicle) … 4,00 m",
+          "source_id": "EU_96_53",
+          "url": "https://publications.europa.eu/resource/celex/01996L0053-20190814"
+        }
+      ],
+      "length": [
+        {
+          "id": "EU-D-L1",
+          "applies_to": "otobüs dışındaki motorlu araç",
+          "max_m": 12.0,
+          "article": "96/53/EC Annex I, 1.1",
+          "quote": "motor vehicle other than a bus … 12,00 m",
+          "source_id": "EU_96_53",
+          "url": "https://publications.europa.eu/resource/celex/01996L0053-20190814"
+        },
+        {
+          "id": "EU-D-L2",
+          "applies_to": "römork",
+          "max_m": 12.0,
+          "article": "96/53/EC Annex I, 1.1",
+          "quote": "trailer … 12,00 m",
+          "source_id": "EU_96_53",
+          "url": "https://publications.europa.eu/resource/celex/01996L0053-20190814"
+        },
+        {
+          "id": "EU-D-L3",
+          "applies_to": "çekici + yarı römork",
+          "max_m": 16.5,
+          "article": "96/53/EC Annex I, 1.1",
+          "quote": "articulated vehicle … 16,50 m",
+          "source_id": "EU_96_53",
+          "url": "https://publications.europa.eu/resource/celex/01996L0053-20190814"
+        },
+        {
+          "id": "EU-D-L4",
+          "applies_to": "kamyon + römork",
+          "max_m": 18.75,
+          "article": "96/53/EC Annex I, 1.1",
+          "quote": "road train … 18,75 m",
+          "source_id": "EU_96_53",
+          "url": "https://publications.europa.eu/resource/celex/01996L0053-20190814"
+        },
+        {
+          "id": "EU-D-L5",
+          "applies_to": "kamyon + römork: yükleme alanı (ara boşluk hariç)",
+          "max_m": 15.65,
+          "article": "96/53/EC Annex I, 1.7",
+          "quote": "minus the distance between the rear of the drawing vehicle and the front of the trailer … 15,65 m",
+          "source_id": "EU_96_53",
+          "url": "https://publications.europa.eu/resource/celex/01996L0053-20190814"
+        },
+        {
+          "id": "EU-D-L6",
+          "applies_to": "kamyon + römork: yükleme alanı (ara boşluk dahil)",
+          "max_m": 16.4,
+          "article": "96/53/EC Annex I, 1.8",
+          "quote": "1.8 Maximum distance measured parallel to the longitudinal axis of the road train from the foremost external point of the loading area behind the cabin to the rearmost external point of the trailer of the combination … 16,40 m",
+          "source_id": "EU_96_53",
+          "url": "https://publications.europa.eu/resource/celex/01996L0053-20190814"
+        }
+      ],
+      "containers_count": {
+        "id": "EU-D-CONT",
+        "article": "96/53/EC Annex I, 1.4",
+        "quote": "Removable superstructures and standardized freight items such as containers are included in the dimensions specified in points 1.1, 1.2, 1.3, 1.6, 1.7, 1.8 and 4.4",
+        "source_id": "EU_96_53",
+        "url": "https://publications.europa.eu/resource/celex/01996L0053-20190814"
+      },
+      "length_45ft": {
+        "id": "EU-D-45FT",
+        "extra_m": 0.15,
+        "rule_tr": "45 ft konteyner veya swap body'de, yalnız intermodal taşımada: en çok uzunluk ve king pin – arka mesafesi 15 cm artar. Çekici + yarı römorkta 16,50 m → 16,65 m; king pin – arka 12,00 m → 12,15 m (hesap).",
+        "applies_to_points": [
+          "1.1",
+          "1.6"
+        ],
+        "article": "96/53/EC Art.10c",
+        "quote": "The maximum lengths laid down in point 1.1 of Annex I, subject where applicable to Article 9a(1), and the maximum distance laid down in point 1.6 of Annex I, may be exceeded by 15 cm for vehicles or vehicle combinations engaged in the transport of 45-foot containers or 45-foot swap bodies, empty or loaded, provided that the road transport of the container or swap body in question is part of an intermodal transport operation.",
+        "source_id": "EU_96_53",
+        "url": "https://publications.europa.eu/resource/celex/01996L0053-20190814"
+      },
+      "measuring_tolerance": {
+        "id": "EU-D-TOL",
+        "pct": 0.0,
+        "article": "96/53/EC Art.2 son cümle",
+        "quote": "with no positive tolerances.",
+        "source_id": "EU_96_53",
+        "url": "https://publications.europa.eu/resource/celex/01996L0053-20190814"
+      }
+    },
+    "special_permit": {
+      "id": "EU-SP-1",
+      "rule_tr": "Boyut sınırını aşan bölünemez yük yalnız yetkili makamın özel izniyle veya onunla yapılan benzer bir düzenlemeyle taşınabilir. Ülkelerin izin kuralları okunmadı.",
+      "article": "96/53/EC Art.4(3)",
+      "quote": "Vehicles or vehicle combinations which exceed the maximum dimensions may only be allowed to circulate on the basis of special permits issued without discrimination by the competent authorities … carry or are intended to carry indivisible loads.",
+      "source_id": "EU_96_53",
+      "url": "https://publications.europa.eu/resource/celex/01996L0053-20190814"
+    },
+    "fines_2026": [],
+    "fines_note_tr": "AB düzeyinde ortak ceza tutarı yok (EU-L-3). Üye devletlerin ceza tutarları araştırılmadı.",
+    "liability": [
+      {
+        "id": "EU-L-1",
+        "party": [
+          "shipper",
+          "carrier"
+        ],
+        "rule_tr": "Konteyner veya swap body taşıtan gönderen, taşıyıcıya ağırlık beyanı vermek zorunda.",
+        "article": "96/53/EC Art.10f(1)(a)",
+        "quote": "the shipper to give to the haulier to whom it entrusts the transport of a container or swap body a statement indicating the weight of the container or swap body transported",
+        "source_id": "EU_96_53",
+        "url": "https://publications.europa.eu/resource/celex/01996L0053-20190814"
+      },
+      {
+        "id": "EU-L-2",
+        "party": [
+          "shipper",
+          "carrier"
+        ],
+        "rule_tr": "Beyan eksik veya yanlışsa ve araç aşırı yüklüyse iki tarafın sorumluluğunu üye devlet düzenler.",
+        "article": "96/53/EC Art.10f(2)",
+        "quote": "Member States shall lay down rules on the liability of both the shipper and the haulier as appropriate in cases where the information referred to in paragraph 1 is missing or is incorrect and the vehicle or vehicle combination is overloaded.",
+        "source_id": "EU_96_53",
+        "url": "https://publications.europa.eu/resource/celex/01996L0053-20190814"
+      },
+      {
+        "id": "EU-L-3",
+        "party": [
+          "member_state"
+        ],
+        "rule_tr": "Ceza tutarlarını AB değil üye devletler belirler.",
+        "article": "96/53/EC Art.10e",
+        "quote": "Member States shall lay down rules on penalties applicable to infringements of this Directive",
+        "source_id": "EU_96_53",
+        "url": "https://publications.europa.eu/resource/celex/01996L0053-20190814"
+      },
+      {
+        "id": "EU-L-4",
+        "party": [
+          "operator"
+        ],
+        "rule_tr": "Yol kenarı denetiminde bulunan 'major' veya 'dangerous' araç kusuru, araç yola devam etmeden giderilir.",
+        "article": "2014/47/EU Art.14(1)",
+        "quote": "any major or dangerous deficiency revealed by an initial or more detailed inspection is to be rectified before the vehicle is further used on public roads.",
+        "source_id": "EU_2014_47",
+        "url": "https://publications.europa.eu/resource/celex/02014L0047-20220927"
+      },
+      {
+        "id": "EU-L-5",
+        "party": [
+          "operator"
+        ],
+        "rule_tr": "Yük sabitleme kusurunda aynı işlem bugün zorunlu değil ama uygulanabilir ('may').",
+        "article": "2014/47/EU Art.13(3)",
+        "quote": "The follow-up procedures referred to in Article 14 may also apply in the case of major or dangerous deficiencies related to cargo securing.",
+        "source_id": "EU_2014_47",
+        "url": "https://publications.europa.eu/resource/celex/02014L0047-20220927"
+      }
+    ],
+    "securing": {
+      "scope": {
+        "rule_tr": "N2, N3, O3, O4 (ve M2, M3). N1 panelvan bugün kapsam dışı; üye devletler yine de denetleyebilir (Art.2(2)).",
+        "article": "2014/47/EU Art.2(1)(b)-(c)",
+        "quote": "motor vehicles designed and constructed primarily for the carriage of goods and having a maximum mass exceeding 3,5 tonnes",
+        "source_id": "EU_2014_47",
+        "url": "https://publications.europa.eu/resource/celex/02014L0047-20220927"
+      },
+      "third_country_vehicles": {
+        "rule_tr": "Direktif üye devlet topraklarında dolaşan ticari araçları kapsıyor ve AB dışında tescilli araçtan açıkça söz ediyor. Yani Türk plakalı araç da denetlenebilir.",
+        "article": "2014/47/EU Art.14(2)",
+        "quote": "Where major or dangerous deficiencies are found in a vehicle registered outside the Union",
+        "source_id": "EU_2014_47",
+        "url": "https://publications.europa.eu/resource/celex/02014L0047-20220927",
+        "scope_rule": {
+          "article": "2014/47/EU Art.1",
+          "quote": "technical roadside inspections of the roadworthiness of commercial vehicles circulating within the territory of the Member States.",
+          "source_id": "EU_2014_47",
+          "url": "https://publications.europa.eu/resource/celex/02014L0047-20220927"
+        }
+      },
+      "inspection_today": {
+        "rule_tr": "Bugün yük sabitleme kontrolü denetçinin takdirinde ('may').",
+        "article": "2014/47/EU Art.10(1)(c)",
+        "quote": "may carry out a visual assessment of the securing of the vehicle’s cargo in accordance with Article 13",
+        "source_id": "EU_2014_47",
+        "url": "https://publications.europa.eu/resource/celex/02014L0047-20220927"
+      },
+      "goal": [
+        {
+          "article": "2014/47/EU Art.13(1)",
+          "quote": "loads can only minimally change their position relative to each other, against walls or surfaces of the vehicle",
+          "source_id": "EU_2014_47",
+          "url": "https://publications.europa.eu/resource/celex/02014L0047-20220927"
+        },
+        {
+          "article": "2014/47/EU Art.13(1)",
+          "quote": "loads cannot leave the cargo space or move outside the loading surface.",
+          "source_id": "EU_2014_47",
+          "url": "https://publications.europa.eu/resource/celex/02014L0047-20220927"
+        }
+      ],
+      "acceleration_coefficients": {
+        "forward": {
+          "value": 0.8,
+          "article": "2014/47/EU Annex III, I.1",
+          "quote": "in driving direction: 0,8 times the weight of the cargo",
+          "source_id": "EU_2014_47",
+          "url": "https://publications.europa.eu/resource/celex/02014L0047-20220927"
+        },
+        "lateral": {
+          "value": 0.5,
+          "article": "2014/47/EU Annex III, I.1",
+          "quote": "in lateral direction: 0,5 times the weight of the cargo",
+          "source_id": "EU_2014_47",
+          "url": "https://publications.europa.eu/resource/celex/02014L0047-20220927"
+        },
+        "rearward": {
+          "value": 0.5,
+          "article": "2014/47/EU Annex III, I.1",
+          "quote": "against driving direction: 0,5 times the weight of the cargo",
+          "source_id": "EU_2014_47",
+          "url": "https://publications.europa.eu/resource/celex/02014L0047-20220927"
+        },
+        "tilting": {
+          "value": null,
+          "note_tr": "Devrilme için direktifte sayı yok.",
+          "article": "2014/47/EU Annex III, I.1",
+          "quote": "and in general must prevent tilting or tipping of cargo.",
+          "source_id": "EU_2014_47",
+          "url": "https://publications.europa.eu/resource/celex/02014L0047-20220927"
+        }
+      },
+      "load_distribution": {
+        "rule_tr": "Yük dağılımı hem azami hem de gerekli asgari dingil yüklerini gözetmeli.",
+        "article": "2014/47/EU Annex III, I.2",
+        "quote": "The distribution of cargo shall take into account the maximum authorised axle loads as well as the necessary minimum axle loads within the limits of the maximum authorised mass of the vehicle",
+        "source_id": "EU_2014_47",
+        "url": "https://publications.europa.eu/resource/celex/02014L0047-20220927"
+      },
+      "methods": {
+        "values": [
+          "locking",
+          "blocking",
+          "direct_lashing",
+          "top_over_lashing"
+        ],
+        "article": "2014/47/EU Annex III, I.4",
+        "quote": "locking; … blocking (local/overall); … direct lashing; … top-over lashing.",
+        "source_id": "EU_2014_47",
+        "url": "https://publications.europa.eu/resource/celex/02014L0047-20220927"
+      },
+      "standards": {
+        "values": [
+          "EN 12195-1",
+          "EN 12195-2",
+          "EN 12195-3",
+          "EN 12195-4",
+          "EN 12640",
+          "EN 12641",
+          "EN 12642",
+          "EN 283",
+          "ISO 1161",
+          "ISO 1496",
+          "EUMOS 40511",
+          "EUMOS 40509"
+        ],
+        "version_note": {
+          "article": "2014/47/EU Art.13(2)",
+          "quote": "The latest version of the standards laid down in point 5 of Section I of Annex III may be used.",
+          "source_id": "EU_2014_47",
+          "url": "https://publications.europa.eu/resource/celex/02014L0047-20220927"
+        },
+        "article": "2014/47/EU Annex III, I.5",
+        "quote": "EN 12195-1 … Calculation of lashing forces … EN 12640 … Lashing points … EN 12642 … Strength of vehicle body structure … EN 12195-2 … Web lashings made from man-made fibres … EN 12195-3 … Lashing chains … EN 12195-4 … Lashing steel wire ropes … EUMOS 40509 … Transport Packaging",
+        "source_id": "EU_2014_47",
+        "url": "https://publications.europa.eu/resource/celex/02014L0047-20220927"
+      },
+      "classes": {
+        "minor": {
+          "article": "2014/47/EU Annex III, II.1",
+          "quote": "a minor deficiency exists when the load has been properly secured but a safety advice might be appropriate.",
+          "source_id": "EU_2014_47",
+          "url": "https://publications.europa.eu/resource/celex/02014L0047-20220927"
+        },
+        "major": {
+          "article": "2014/47/EU Annex III, II.1",
+          "quote": "a major deficiency exists when the load has not been sufficiently secured and a significant shifting or overturning of the load or parts thereof is possible.",
+          "source_id": "EU_2014_47",
+          "url": "https://publications.europa.eu/resource/celex/02014L0047-20220927"
+        },
+        "dangerous": {
+          "article": "2014/47/EU Annex III, II.1",
+          "quote": "a dangerous deficiency exists when traffic safety is directly endangered due to a risk of loss of cargo or parts thereof or a hazard deriving directly from the cargo or an immediate endangering of persons",
+          "source_id": "EU_2014_47",
+          "url": "https://publications.europa.eu/resource/celex/02014L0047-20220927"
+        }
+      },
+      "thresholds_note": {
+        "rule_tr": "Tablo değerleri yol göstericidir; son karar denetçinindir.",
+        "article": "2014/47/EU Annex III, II.3",
+        "quote": "The values stated in Table 1 are of an indicative nature and should be seen as a guideline",
+        "source_id": "EU_2014_47",
+        "url": "https://publications.europa.eu/resource/celex/02014L0047-20220927"
+      },
+      "thresholds": [
+        {
+          "id": "EU-DEF-1",
+          "table_item": "20.1.1.1",
+          "assessment": "major",
+          "rule_tr": "Ön duvara dayanarak sabitlemede boşluk 'fazla büyük'. Sayı yok: 15 cm'nin altı kendiliğinden uygun demek DEĞİL.",
+          "article": "2014/47/EU Annex III, Table 1, 20.1.1.1",
+          "quote": "Distance forward to the front wall, if used for direct securing of cargo, too great",
+          "source_id": "EU_2014_47",
+          "url": "https://publications.europa.eu/resource/celex/02014L0047-20220927"
+        },
+        {
+          "id": "EU-DEF-2",
+          "table_item": "20.1.1.1–20.1.1.3",
+          "assessment": "dangerous",
+          "rule_tr": "Öne, yana veya arkaya boşluk 15 cm'den fazla VE duvarın delinme tehlikesi var.",
+          "gap_over_cm": 15,
+          "article": "2014/47/EU Annex III, Table 1, 20.1.1.1–20.1.1.3",
+          "quote": "More than 15 cm and danger of penetrating the wall",
+          "source_id": "EU_2014_47",
+          "url": "https://publications.europa.eu/resource/celex/02014L0047-20220927"
+        },
+        {
+          "id": "EU-DEF-3",
+          "table_item": "20.1.5.1 ve 20.2.1.1",
+          "assessment": "major",
+          "rule_tr": "Sabitleme kuvveti gerekenden az (doğrudan bağlama ve üstten sürtünmeli bağlama).",
+          "article": "2014/47/EU Annex III, Table 1, 20.1.5.1 ve 20.2.1.1",
+          "quote": "The required securing strengths inadequate",
+          "source_id": "EU_2014_47",
+          "url": "https://publications.europa.eu/resource/celex/02014L0047-20220927"
+        },
+        {
+          "id": "EU-DEF-4",
+          "table_item": "20.1.5.1 ve 20.2.1.1",
+          "assessment": "dangerous",
+          "rule_tr": "Sabitleme kuvveti gerekenin 2/3'ünden az (doğrudan bağlama ve üstten sürtünmeli bağlama).",
+          "capacity_ratio_under": 0.6667,
+          "article": "2014/47/EU Annex III, Table 1, 20.1.5.1 ve 20.2.1.1",
+          "quote": "Less than 2/3 of required strength",
+          "source_id": "EU_2014_47",
+          "url": "https://publications.europa.eu/resource/celex/02014L0047-20220927"
+        },
+        {
+          "id": "EU-DEF-5",
+          "table_item": "20.1.4.1",
+          "assessment": "dangerous",
+          "rule_tr": "Yükler arasında geniş boşluk.",
+          "article": "2014/47/EU Annex III, Table 1, 20.1.4.1",
+          "quote": "Extensive separation or clearance spaces",
+          "source_id": "EU_2014_47",
+          "url": "https://publications.europa.eu/resource/celex/02014L0047-20220927"
+        },
+        {
+          "id": "EU-DEF-6",
+          "table_item": "10.7.2",
+          "assessment": "major",
+          "rule_tr": "Zemin yük sabitlemede kullanılıyorsa: zeminin yük değeri yetersiz.",
+          "article": "2014/47/EU Annex III, Table 1, 10.7.2",
+          "quote": "Insufficient load rating",
+          "source_id": "EU_2014_47",
+          "url": "https://publications.europa.eu/resource/celex/02014L0047-20220927",
+          "condition": {
+            "article": "2014/47/EU Annex III, Table 1, 10.7",
+            "quote": "Floor (if used for the securing of cargo)",
+            "source_id": "EU_2014_47",
+            "url": "https://publications.europa.eu/resource/celex/02014L0047-20220927"
+          }
+        },
+        {
+          "id": "EU-DEF-7",
+          "table_item": "10.7.2",
+          "assessment": "dangerous",
+          "rule_tr": "Zemin yük sabitlemede kullanılıyorsa: zemin yükü taşıyamıyor.",
+          "article": "2014/47/EU Annex III, Table 1, 10.7.2",
+          "quote": "Not able to bear cargo",
+          "source_id": "EU_2014_47",
+          "url": "https://publications.europa.eu/resource/celex/02014L0047-20220927",
+          "condition": {
+            "article": "2014/47/EU Annex III, Table 1, 10.7",
+            "quote": "Floor (if used for the securing of cargo)",
+            "source_id": "EU_2014_47",
+            "url": "https://publications.europa.eu/resource/celex/02014L0047-20220927"
+          }
+        },
+        {
+          "id": "EU-DEF-8",
+          "table_item": "30",
+          "assessment": "dangerous",
+          "rule_tr": "Yük hiç bağlanmamış.",
+          "article": "2014/47/EU Annex III, Table 1, 30",
+          "quote": "Load entirely unsecured",
+          "source_id": "EU_2014_47",
+          "url": "https://publications.europa.eu/resource/celex/02014L0047-20220927"
+        }
+      ]
+    },
+    "pending_changes": [
+      {
+        "id": "EU-P-1",
+        "subject_tr": "96/53/EC (ağırlık ve boyut) revizyonu, 2023/0265 (COD)",
+        "status": "provisional_agreement_not_law",
+        "as_of": "2026-12-22",
+        "official": [
+          {
+            "article": "Komisyon haberi, 16/12/2026",
+            "quote": "The provisional agreement will now have to be formally approved by the Council and the Parliament.",
+            "source_id": "EU_KOMISYON_16_12",
+            "url": "https://transport.ec.europa.eu/news-events/news/commission-welcomes-agreement-modernising-eu-rules-weights-and-dimensions-heavy-duty-vehicles-2026-12-16_en"
+          },
+          {
+            "article": "Konsey belgesi 17193/26, gündem 11",
+            "quote": "Directive amending Council Directive 96/53/EC on weights and … dimensions for certain road vehicles",
+            "source_id": "EU_COREPER_GUNDEM",
+            "url": "https://data.consilium.europa.eu/doc/document/ST-17193-2026-INIT/en/pdf"
+          }
+        ],
+        "reported": [
+          {
+            "confidence": "medium",
+            "what_tr": "Buna izin veren üye devletler arasında sınır ötesi 40 t → 44 t.",
+            "article": "IRU basın açıklaması, 16/12/2026",
+            "quote": "The agreement increases the maximum authorised weight for standard vehicle combinations in cross-border operations from 40 to 44 tonnes between member states that allow such higher weights on their respective territories.",
+            "source_id": "IRU_16_12",
+            "url": "https://www.iru.org/news-resources/newsroom/historic-eu-deal-boost-transport-efficiency-strengthen-internal-market"
+          },
+          {
+            "confidence": "medium",
+            "what_tr": "Sıfır emisyonlu katarlara 6 dingilde +4 t, 5 dingil ve diğerlerinde +2 t.",
+            "article": "IRU basın açıklaması, 16/12/2026",
+            "quote": "by granting additional weight allowances of four tonnes for six-axle zero-emission combinations and two tonnes for five-axle and other combinations.",
+            "source_id": "IRU_16_12",
+            "url": "https://www.iru.org/news-resources/newsroom/historic-eu-deal-boost-transport-efficiency-strengthen-internal-market"
+          },
+          {
+            "confidence": "medium",
+            "what_tr": "Tahrikli dingil sınırı 11,5 t olarak kalıyor.",
+            "article": "trans.info, 18/12/2026",
+            "quote": "The maximum permitted load on the drive axle also remains unchanged at 11.5 tonnes.",
+            "source_id": "TRANSINFO_18_12",
+            "url": "https://trans.info/en/eu-44-tonne-trucks-cross-border-diesel-521170"
+          },
+          {
+            "confidence": "low",
+            "what_tr": "Intermodalde 45 ft için +15 cm, 48 ft için +1,5 m.",
+            "article": "sustainabletruckvan.com, Aralık 2026",
+            "quote": "15 centimetres for vehicles carrying 45-foot containers or swap bodies, and 1.5 metres for combinations transporting 48-foot containers.",
+            "source_id": "STV_ARALIK",
+            "url": "https://www.sustainabletruckvan.com/eu-provisional-agreement-weight-dimensions-rules/"
+          },
+          {
+            "confidence": "high",
+            "what_tr": "O zamana kadar bugünkü kurallar geçerli.",
+            "article": "trans.info, 18/12/2026",
+            "quote": "Until then, the current rules on vehicle weights and dimensions remain in force.",
+            "source_id": "TRANSINFO_18_12",
+            "url": "https://trans.info/en/eu-44-tonne-trucks-cross-border-diesel-521170"
+          }
+        ],
+        "note_tr": "Uzlaşma metni (Konsey belgesi 16992/26) 22/12/2026'da herkese açık değildi. Bu sayıları ürüne sabit olarak koymayın."
+      },
+      {
+        "id": "EU-P-2",
+        "subject_tr": "2014/47/EU (yol kenarı denetimi) revizyonu, 2025/0097 (COD)",
+        "status": "provisional_agreement_not_law",
+        "as_of": "2026-12-22",
+        "official": [
+          {
+            "what_tr": "Yük sabitlemenin gözle kontrolü zorunlu olacak.",
+            "article": "AP basın açıklaması, 2/12/2026",
+            "quote": "visual inspections of cargo securing should be a mandatory part of inspections.",
+            "source_id": "EU_PARLAMENTO_02_12",
+            "url": "https://www.europarl.europa.eu/news/en/press-room/20261130IPR49185"
+          },
+          {
+            "what_tr": "Resmî kabul ve ardından üç yıl geçiş süresi.",
+            "article": "AP basın açıklaması, 2/12/2026",
+            "quote": "The deal must now be formally adopted by Parliament and Council before entering into force. EU countries would then have three years to transpose the updated rules into their national legislation.",
+            "source_id": "EU_PARLAMENTO_02_12",
+            "url": "https://www.europarl.europa.eu/news/en/press-room/20261130IPR49185"
+          },
+          {
+            "article": "Komisyon haberi, 3/12/2026",
+            "quote": "The provisional agreement will now have to be formally adopted by the Parliament and the Council.",
+            "source_id": "EU_KOMISYON_03_12",
+            "url": "https://transport.ec.europa.eu/news-events/news/commission-welcomes-political-agreement-modernising-eus-road-safety-and-vehicle-registration-rules-2026-12-03_en"
+          },
+          {
+            "what_tr": "Hafif ticari araçlar (N1 panelvan) kapsama giriyor.",
+            "article": "Konsey belgesi 16950/26, 10/12/2026, madde 7(k)",
+            "quote": "The scope of Directive 2014/47/EU is extended to cover light commercial vans",
+            "source_id": "EU_RSI_UZLASMA",
+            "url": "https://data.consilium.europa.eu/doc/document/ST-16950-2026-INIT/en/pdf"
+          },
+          {
+            "what_tr": "'may' yerine 'shall'.",
+            "article": "Konsey belgesi 16950/26, 10/12/2026, yeni Art.10(1)(c)",
+            "quote": "shall carry out a visual assessment of the securing of the vehicle’s cargo",
+            "source_id": "EU_RSI_UZLASMA",
+            "url": "https://data.consilium.europa.eu/doc/document/ST-16950-2026-INIT/en/pdf"
+          },
+          {
+            "what_tr": "Yük sabitleme kusurunda takip işlemleri zorunlu oluyor: kusur giderilmeden araç yola devam edemeyecek.",
+            "article": "Konsey belgesi 16950/26, 10/12/2026, yeni Art.13(3)",
+            "quote": "The follow-up procedures referred to in Article 14 shall also apply in the case of major or dangerous deficiencies related to cargo securing.",
+            "source_id": "EU_RSI_UZLASMA",
+            "url": "https://data.consilium.europa.eu/doc/document/ST-16950-2026-INIT/en/pdf"
+          },
+          {
+            "what_tr": "Kusur tablosu zorunlu hale geliyor. 0,8 / 0,5 / 0,5 katsayıları değiştirilmiyor.",
+            "article": "Konsey belgesi 16950/26 ADD 2, Annex III",
+            "quote": "Table 1 sets out rules that shall be applied during a cargo securing inspection to determine whether the condition of the transport is acceptable.",
+            "source_id": "EU_RSI_UZLASMA_ADD2",
+            "url": "https://data.consilium.europa.eu/doc/document/ST-16950-2026-ADD-2/en/pdf"
+          }
+        ],
+        "note_tr": "16950/26 bir çalışma belgesidir; kabul edilmiş metin değildir."
+      }
+    ]
+  },
+  "differences_tr_eu": [
+    {
+      "topic": "44 t / 42 t",
+      "TR": "44 t: yalnız 3 dingilli çekici + 40 ft ISO konteyner. 42 t satırı yok.",
+      "EU": "44 t (3 dingilli çekici) ve 42 t (2 dingilli çekici): intermodal taşımada, 45 ft'e kadar konteyner veya swap body.",
+      "action_tr": "İki ayrı kural olarak kodlayın; ülkeye göre seçin."
+    },
+    {
+      "topic": "Tahrikli dingil asgari yükü",
+      "TR": "Toplamın en az %25'i. Kural araç yapım yönetmeliğinde (AİTM Ek I, 13); KTY m.128'de ve ceza listesinde yok.",
+      "EU": "Uluslararası trafikte toplamın en az %25'i.",
+      "action_tr": "İki modda da denetleyin. Türkiye'de ceza değil, uygunluk uyarısı gösterin."
+    },
+    {
+      "topic": "Boyut toleransı",
+      "TR": "Ölçüm toleransı %2.",
+      "EU": "Pozitif tolerans yok.",
+      "action_tr": "Planda toleransı hiç kullanmayın."
+    },
+    {
+      "topic": "4 dingilli kamyon 32 t",
+      "TR": "KTY m.128 şartsız 32 t yazıyor. Araç onayında AİTM, AB ile aynı şartları ve 5 × aks mesafesi kuralını arıyor.",
+      "EU": "İki yönlendirilebilir dingil, süspansiyon/lastik şartı ve 5 × aks mesafesi kuralı. Şart yoksa direktifte değer yok.",
+      "action_tr": "İki modda da aks mesafesini sorun ve tescil belgesindeki ağırlığı aşmayın. AB modunda yönlendirilebilir dingil sayısını ve süspansiyon tipini de sorun."
+    },
+    {
+      "topic": "Yük sabitleme katsayıları",
+      "TR": "Bulunan yürürlükteki metinlerde sayı yok.",
+      "EU": "0,8 öne; 0,5 yana; 0,5 arkaya.",
+      "action_tr": "Türkiye'de de AB değerlerini kullanın ama 'Türk mevzuatı bunu istiyor' demeyin."
+    },
+    {
+      "topic": "Üç dingilli grup",
+      "TR": "KTY araç türü ayırmıyor; AİTM yalnız römork ve yarı römork için yazıyor.",
+      "EU": "Yalnız römork ve yarı römork için yazılmış; motorlu araçtaki üçlü grup için değer yok.",
+      "action_tr": "Değerler aynı: 21 t / 24 t. Arkası üç dingilli kamyonda belgedeki değeri isteyin."
+    },
+    {
+      "topic": "Elektrikli veya alternatif yakıtlı araç",
+      "TR": "AİTM 2 ve 3 dingilli motorlu araçta en çok +1 t'ye izin veriyor; KTY m.128'de bu ek yok (conflicts: C8).",
+      "EU": "Alternatif yakıtta en çok +1 t, sıfır emisyonda en çok +2 t (4 dingilli kamyon hariç).",
+      "action_tr": "Eki yalnız araç belgesinde yazıyorsa verin."
+    },
+    {
+      "topic": "45 ft konteyner uzunluğu",
+      "TR": "Ek uzunluk yok; konteyner araç ölçüsüne dahil.",
+      "EU": "Yalnız intermodal taşımada +15 cm.",
+      "action_tr": "15 cm'lik eki yalnız AB modunda ve intermodal taşımada verin."
+    }
+  ],
+  "conflicts": [
+    {
+      "id": "C1",
+      "topic_tr": "İşleten = gönderen veya gönderen bulunamıyorsa kim, kaç ceza öder?",
+      "side_a_tr": "16744 sayılı Yön. m.6/7–8 (2012): iki cezanın toplamı uygulanır; gönderen tespit edilemezse de toplam işletene.",
+      "side_b_tr": "KTK m.65/7–8 (7574 ile değişik, 27/2/2026): aynı kişiyse yalnız işletene ceza; 'tespit edilememesi' ibaresi kanundan çıkarıldı.",
+      "prevails": "KTK m.65 (kanun)",
+      "why_tr": "Kanun yönetmelikten üstündür ve daha yenidir; EGM 2026 rehberi de kanuna göre yazılmış. Anayasa Mahkemesi, toplam ağırlık aşımı (b bendi) için bu iki kuralı daha önce iptal etmişti: işleten = gönderen 12/7/2017'de (E.2017/95, K.2017/119), 'tespit edilememesi' 1/6/2022'de (E.2022/13, K.2022/66).",
+      "quote_a": "İşleten ile gönderenin aynı olması halinde 2918 sayılı Karayolları Trafik Kanununun 65 inci maddesinin birinci fıkrasına uymayan işleten ve gönderen için uygulanacak idari para cezalarının toplamı uygulanır.",
+      "url_a": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=16744&MevzuatTur=7&MevzuatTertip=5",
+      "quote_b": "İşleten ile gönderenin aynı olması halinde birinci fıkraya uymayan işletene idari para cezası uygulanır.",
+      "url_b": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2918.pdf",
+      "related": [
+        {
+          "article": "KTK m.65 dipnot 52",
+          "quote": "Anayasa Mahkemesinin 12/7/2017 tarihli ve E.: 2017/95, K.: 2017/119 sayılı Kararı ile, bu fıkra 65 inci maddenin birinci fıkrasının (b) bendi yönünden iptal edilmiştir.",
+          "source_id": "TR_KTK",
+          "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2918.pdf"
+        },
+        {
+          "article": "KTK m.65 dipnot 55",
+          "quote": "yer alan “veya tespit edilememesi” ibaresinin anılan maddenin birinci fıkrasının (b) bendi yönünden iptal edilmiştir.",
+          "source_id": "TR_KTK",
+          "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2918.pdf"
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "topic_tr": "Yalnız dingil ağırlığı aşıldıysa araç tutulur mu?",
+      "side_a_tr": "KTY m.125/f-3 (2014): araç, yükü dingil ağırlıklarına uygun hale gelene kadar trafikten men edilir.",
+      "side_b_tr": "KTK m.65/2 son cümle (2026): yola devam edemeyecekler listesinde (c) bendi yok; EGM rehberinde de bu satırın 'men' sütunu boş.",
+      "prevails": "Belirsiz; kanun ve güncel rehber daha yetkili görünüyor",
+      "why_tr": "Kanun üstün ve yeni, fakat yönetmelik hükmü açıkça kaldırılmamış; 2918 sayılı Kanun geçici m.27, KTY'nin kanuna aykırı olmayan hükümlerini yürürlükte tutuyor. Güvenli varsayım: araç tutulabilir.",
+      "related": [
+        {
+          "article": "7574 sayılı Kanun m.34 (2918 geçici m.27)",
+          "quote": "Karayolları Trafik Yönetmeliğinin bu Kanuna aykırı olmayan hükümleri uygulanır.",
+          "source_id": "TR_7574",
+          "url": "https://www.resmigazete.gov.tr/eskiler/2026/02/20260227-0.htm"
+        }
+      ],
+      "quote_a": "(c) bendine aykırılığın tespiti halinde, yükü dingil ağırlıklarına uygun hale getirilinceye kadar araç trafikten men edilir.",
+      "url_a": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.8182.pdf",
+      "quote_b": "birinci fıkranın (d), (e), (f), (g), (h), (i), (j), (k) ve (l) bentlerindeki şartlara uymadan kullanılan taşıtların",
+      "url_b": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2918.pdf"
+    },
+    {
+      "id": "C3",
+      "topic_tr": "%20 aşımda 'yola devam edemez' eşiği toleranslı mı, toleranssız mı hesaplanır?",
+      "side_a_tr": "KTK m.65/5 metni aynen okunursa eşik azami yüklü ağırlığın 1,20 katı: 40 t için 48.000 kg.",
+      "side_b_tr": "EGM rehberi 'men'i yalnız %20'nin üstündeki iki satırda gösteriyor; oran hesabında tabana tolerans ekleniyor (16744 sayılı Yön. m.7/2): 40 t için 50.400 kg.",
+      "prevails": "Belirsiz",
+      "why_tr": "Toleransı tabana ekleyen m.7/2 yalnız KTK m.65/3'teki ceza oranlarını anıyor, m.65/5'i anmıyor. Güvenli varsayım: düşük eşik (48.000 kg).",
+      "quote_a": "Azami yüklü ağırlığın % 20’den fazla aşılması halinde fazla yük",
+      "url_a": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2918.pdf",
+      "quote_b": "65 inci maddesinin üçüncü fıkrasının (a), (b), (c), (d) ve (e) bentlerinde belirtilen fazla yükleme",
+      "url_b": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=16744&MevzuatTur=7&MevzuatTertip=5"
+    },
+    {
+      "id": "C4",
+      "topic_tr": "Kamyon + römork uzunluğu",
+      "side_a_tr": "KTY m.128/1-c: 18,75 m.",
+      "side_b_tr": "16744 sayılı Yön. m.5'teki uzunluk listesinde bu satır yok.",
+      "prevails": "KTY m.128",
+      "why_tr": "KTY değeri açıkça veriyor ve 2015'te yenilenmiş; diğerinde yalnız eksiklik var, çelişen bir sayı yok.",
+      "quote_a": "Römorklu kamyonlarda",
+      "url_a": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.8182.pdf",
+      "quote_b": null,
+      "url_b": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=16744&MevzuatTur=7&MevzuatTertip=5"
+    },
+    {
+      "id": "C5",
+      "topic_tr": "Dingil ağırlığında %5 tolerans var mı?",
+      "side_a_tr": "İnternette ve arama özetlerinde %5 dingil toleransı geçiyor. Kaynağı 2022 tarihli yönetmelik taslağı m.8/1.",
+      "side_b_tr": "Yürürlükteki 16744 sayılı Yönetmelik (22/12/2026'da resmî siteden alınan metin) yalnız toplam ağırlık için %3,75 + 500 kg diyor; dingil toleransı yok.",
+      "prevails": "16744 sayılı Yönetmelik",
+      "why_tr": "Taslak yürürlüğe girmedi. KGM'nin uygulamadaki tutumu doğrulanamadı.",
+      "quote_a": "Azami dingil ağırlığının toleransı en çok %5 olarak kabul edilir.",
+      "url_a": "https://www.mutso.org.tr/wp-content/uploads/web-sitesi-duyuru-metinleri-hk.-3-19.pdf",
+      "quote_b": "Tartı toleransı; en çok [(aracın azami ağırlığının % 3,75’i) + 500] kilogram olarak kabul edilir.",
+      "url_b": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=16744&MevzuatTur=7&MevzuatTertip=5"
+    },
+    {
+      "id": "C6",
+      "topic_tr": "AB revizyonu: 5 dingilli dizel katarlar 44 t'yi ne kadar süre kullanabilecek?",
+      "side_a_tr": "IRU: direktifin yürürlüğe girmesinden sonra iki yıl.",
+      "side_b_tr": "trans.info: ulusal hukuka aktarma tarihinden sonra iki yıl.",
+      "prevails": "B daha güçlü görünüyor; resmî metin açılmadan kesin değil",
+      "why_tr": "trans.info bu bilgiyi doğrudan Konsey'e dayandırıyor ('According to the Council of the EU'); Sustainable Truck & Van da aynısını yazıyor. IRU'nun cümlesi 'yürürlüğe girme' diyor. Konsey'in basın açıklaması ve uzlaşma metni bu ortamdan açılamadı.",
+      "quote_a": "this facilitation will apply to five-axle combinations for two years following the directive’s entry into force and to six-axle combinations until 2035",
+      "url_a": "https://www.iru.org/news-resources/newsroom/historic-eu-deal-boost-transport-efficiency-strengthen-internal-market",
+      "quote_b": "for two years after the deadline for transposing the directive into national law",
+      "url_b": "https://trans.info/en/eu-44-tonne-trucks-cross-border-diesel-521170",
+      "related": [
+        {
+          "article": "sustainabletruckvan.com, Aralık 2026",
+          "quote": "Five-axle combinations will remain eligible for two years after the directive’s transposition date, while six-axle combinations will be permitted until the end of 2034.",
+          "source_id": "STV_ARALIK",
+          "url": "https://www.sustainabletruckvan.com/eu-provisional-agreement-weight-dimensions-rules/"
+        }
+      ]
+    },
+    {
+      "id": "C7",
+      "topic_tr": "Aynı yükleme hem toplam hem dingil sınırını aşarsa işletene bir ceza mı, iki ceza mı yazılır?",
+      "side_a_tr": "KTK Ek m.3 (5326 sayılı Kanun m.15/1 de aynı yönde): tek bir fiil birden çok yasağı ihlal ederse yalnız en ağır ceza.",
+      "side_b_tr": "KTK m.114/3: birkaç trafik suçu bir arada işlenirse her birine ayrı ceza. KTK m.65/1 toplam aşımını (b) ve dingil aşımını (c) ayrı bentlerde sayıyor.",
+      "prevails": "Belirsiz",
+      "why_tr": "İkisi de aynı kanunun yürürlükteki hükmü. Toplam ve dingil aşımının tek fiil mi, iki ayrı ihlal mi sayıldığını söyleyen resmî bir metin veya karar bulunamadı. Güvenli gösterim aralıktır: en az, yalnız en ağır ceza; en çok, bütün cezaların toplamı. Birbirinden açıkça ayrı ihlallerde (örneğin aşırı yük ve bağlanmamış yük) ayrı ceza beklemek daha güvenli (bu bizim yorumumuz).",
+      "quote_a": "Bir fiil 2918 sayılı Karayolları Trafik Kanununun idari para cezasını gerektiren muhtelif yasaklarını ihlal eder nitelikte ise faile, en ağır idari para cezası uygulanır.",
+      "url_a": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2918.pdf",
+      "quote_b": "Birkaç trafik suçunun bir arada işlenmesi halinde her suç için ayrı ceza uygulanır.",
+      "url_b": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2918.pdf",
+      "related": [
+        {
+          "article": "5326 sayılı Kanun m.15/1",
+          "quote": "Bir fiil ile birden fazla kabahatin işlenmesi halinde bu kabahatlere ilişkin tanımlarda sadece idarî para cezası öngörülmüşse, en ağır idarî para cezası verilir.",
+          "source_id": "TR_KABAHATLER",
+          "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.5326.pdf"
+        }
+      ]
+    },
+    {
+      "id": "C8",
+      "topic_tr": "Alternatif yakıtlı veya elektrikli kamyonda Türkiye'de 1 t ek ağırlık var mı?",
+      "side_a_tr": "AİTM Ek I, 3.2.1 ve 3.2.2 (2016): 2 ve 3 dingilli motorlu araçta en çok 1 t ek.",
+      "side_b_tr": "KTY m.128 (2015): 2 dingilli araçta 18 t, 3 dingilli araçta 25 t (şartla 26 t); ek yok.",
+      "prevails": "Belirsiz; güvenli seçim KTY (ek verme)",
+      "why_tr": "İki yönetmelik de yürürlükte. AİTM daha yeni ama araç onayı için yazılmış; yolda denetlenen ağırlık KTY m.128'e ve tescil belgesine göre belirleniyor. Eki yalnız tescil belgesinde yazıyorsa kullanın (bu bizim yorumumuz).",
+      "quote_a": "Alternatif yakıt teknolojisinden kaynaklanan ek ağırlık nedeniyle izin verilen azami yüklü kütlenin 1 tona kadar artırılmasına izin verilir.",
+      "url_a": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.22969-Ek.docx",
+      "quote_b": "İki dingilli motorlu araçlar ve römorklarda … 18 ton",
+      "url_b": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.8182.pdf"
+    }
+  ],
+  "gaps": [
+    "KGM (kgm.gov.tr) bağlantıyı her denemede kesti; web arşivi de açılmadı. Bu yüzden KGM'nin ağırlık kontrol uygulaması, dingil tartımında fiilen tanınan pay ve KGM'nin kendi tabloları doğrulanamadı.",
+    "Üç dingilli grupta 1,4 m'den büyük dingil aralığı ve motorlu araçta 1,8 m ve üstü tandem için ne Türk ne AB metninde değer var. AB metninde motorlu araçtaki üç dingilli grup için hiç değer yok.",
+    "Türkiye'de yük sabitleme için kuvvet katsayısı veya hesap standardı koyan yürürlükte bir metin bulunamadı (resmî mevzuat araması, 22/12/2026). Aramanın kaçırdığı bir genelge olabilir.",
+    "2014/47/EU'yu Türk hukukuna aktaran bir düzenleme bulunamadı.",
+    "Aynı yükleme hem toplam hem dingil sınırını aşarsa bir ceza mı, iki ceza mı yazıldığı resmî bir uygulama metninden veya karardan doğrulanamadı. Kanunda iki yöne de çekilebilecek hüküm var: Ek m.3 ve m.114/3 (conflicts: C7).",
+    "KTK m.65/1-h (bağlama eksikliği) cezasının gönderene de yazılıp yazılmayacağı metinden anlaşılmıyor; metin yalnız 'uymayanlara' diyor.",
+    "2027 resmî ceza rehberi henüz görülmedi; 2027 tutarları hesaptır.",
+    "96/53/EC revizyonunun uzlaşma metni (16992/26) herkese açık değildi; Konsey'in 16/12/2026 tarihli basın açıklaması da bu ortamdan açılamadı. Ayrıntılar IRU ve sektör basınından.",
+    "AB ülkelerinin ulusal ağırlık ve yükseklik sınırları ile ceza tutarları araştırılmadı.",
+    "Türk plakalı araçların AB ülkelerinde hangi ağırlık ve boyut sınırına tabi olduğu (ulusal kural, ikili karayolu anlaşması) araştırılmadı. 96/53/EC'nin güvencesi yalnız üye devlet araçları için yazılmış.",
+    "AİTM'nin 'eşdeğer süspansiyon' için yollama yaptığı teknik şartlar (97/27/AT, AB/1230/2012) okunmadı. 19 t ve 26 t için araç belgesine bakın.",
+    "CMR, ikili karayolu anlaşmaları, konteyner brüt ağırlığı doğrulama (VGM) ve CSC kuralları bu konunun dışında kaldı."
+  ],
+  "unverified": [
+    {
+      "claim_tr": "KGM, tartı toleransını 'taşımacıya tanınmış bir hak değil, esneklik' olarak görüyor.",
+      "why_tr": "Yalnız bir arama motoru özetinde görüldü; KGM sayfası açılamadı."
+    },
+    {
+      "claim_tr": "Cumhurbaşkanı, idari para cezalarında yeniden değerleme oranını değiştirebilir.",
+      "why_tr": "Haberler birbiriyle çelişiyor. KTK Ek m.3, 5326 sayılı Kanun m.17/7 ve Vergi Usul Kanunu mük. m.298 okundu: hiçbirinde cezalara uygulanan yeniden değerleme oranını değiştirme yetkisi yazmıyor. Mük. m.298'deki yetki yalnız enflasyon düzeltmesinin eşik oranları için. Orana dair bir karar da bulunmadı; 23/12/2026 tarihli Çevre Kanunu ceza tebliği 2027 cezalarını tam %27,83 ile artırdı.",
+      "checked_text": {
+        "article": "213 sayılı Kanun mük. m.298",
+        "quote": "Cumhurbaşkanı; bu maddede yer alan % 100 oranını % 35'e kadar indirmeye veya tekrar kanunî seviyesine kadar yükseltmeye, % 10 oranını ise % 25'e kadar çıkarmaya veya tekrar kanunî seviyesine kadar indirmeye yetkilidir.",
+        "source_id": "TR_VUK",
+        "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.4.213.pdf"
+      }
+    },
+    {
+      "claim_tr": "AB'de sıfır emisyonlu araçlarda ağırlık verisi iletme şartı 1/12/2029'da başlayacak; içten yanmalı katarların 44 t hakkı 2035'te bitecek.",
+      "why_tr": "Yalnız sektör basını ve IRU; resmî metin görülmedi."
+    }
+  ],
+  "sources": {
+    "TR_KTY": {
+      "title": "Karayolları Trafik Yönetmeliği (Mevzuat No 8182)",
+      "url": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.8182.pdf",
+      "kind": "yürürlükteki yönetmelik",
+      "read_on": "2026-12-22",
+      "document_date": "2026-12-21",
+      "note_tr": "RG 18/7/1997-23053 mük. m.128: RG 17/4/2015-29329 ile değişik. 2025 ve 2026 değişiklikleri (son: RG 19/12/2026-33465) ağırlık, boyut ve yükleme maddelerine dokunmuyor."
+    },
+    "TR_YUKLEME": {
+      "title": "Araçların Yüklenmesine İlişkin Ölçü ve Usuller ile Tartı ve Boyut Ölçüm Toleransları Hakkında Yönetmelik (Mevzuat No 16744)",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=16744&MevzuatTur=7&MevzuatTertip=5",
+      "alt_url": "https://www.uab.gov.tr/media/jhnnnbmu/ara%C3%A7larin-yueklenmesine-ili%C5%9Fkin-oel%C3%A7ue-ve-usuller-ile-tarti-ve-boyut-oel%C3%A7uem-toleranslari-hakkinda-yoenetmelik.pdf",
+      "kind": "yürürlükteki yönetmelik",
+      "read_on": "2026-12-22",
+      "document_date": "2026-12-22",
+      "note_tr": "RG 8/11/2012-28461; son değişiklik RG 1/4/2017-30025. 7574 sayılı Kanun'a göre güncellenmemiş."
+    },
+    "TR_AITM": {
+      "title": "Araçların İmal, Tadil ve Montajı Hakkında Yönetmelik (AİTM, Mevzuat No 22969)",
+      "url": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.22969.pdf",
+      "kind": "yürürlükteki yönetmelik",
+      "read_on": "2026-12-23",
+      "document_date": "2026-08-27",
+      "note_tr": "RG 26/10/2016-29869; son değişiklik RG 27/8/2026-33353. Araç yapımı ve onayı için yazılmış; KTY m.63 yoldaki araçların da buna uymasını istiyor."
+    },
+    "TR_AITM_EK": {
+      "title": "AİTM'nin ekleri (Ek I: boyut ve ağırlıklar)",
+      "url": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.22969-Ek.docx",
+      "kind": "yürürlükteki yönetmeliğin eki",
+      "read_on": "2026-12-23",
+      "document_date": "2026-08-27",
+      "note_tr": "On bir değişikliğin hiçbiri Ek I'e dokunmuyor. Buradaki boyut ve ağırlık maddeleri 2016'da Resmî Gazete'de yayımlanan asıl ekle karşılaştırıldı ve aynı çıktı."
+    },
+    "TR_KTK": {
+      "title": "2918 sayılı Karayolları Trafik Kanunu",
+      "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2918.pdf",
+      "kind": "kanun",
+      "read_on": "2026-12-22",
+      "document_date": "2026-07-31",
+      "note_tr": "m.65, 7574 sayılı Kanun m.18 ile değişti (yürürlük 27/2/2026). Sonraki 2026 değişiklikleri (7587 ve 7590 sayılı kanunlar) m.65'e dokunmuyor. PDF'ten sonraki dönem de tarandı: 1/8 – 23/12/2026 Resmî Gazete günlük fihristlerinde m.65'i değiştiren kanun veya Anayasa Mahkemesi kararı yok (mükerrer sayılar taranmadı)."
+    },
+    "TR_7574": {
+      "title": "7574 sayılı Kanun, RG 27/2/2026-33181",
+      "url": "https://www.resmigazete.gov.tr/eskiler/2026/02/20260227-0.htm",
+      "kind": "kanun (Resmî Gazete)",
+      "read_on": "2026-12-22",
+      "document_date": "2026-02-27",
+      "note_tr": "m.18 = KTK m.65 değişikliği."
+    },
+    "TR_EGM_2026": {
+      "title": "EGM Trafik Başkanlığı, 2026 Yılı Trafik İdari Para Ceza Rehberi",
+      "url": "https://www.trafik.gov.tr/kurumlar/trafik.gov.tr/trafik-para-cezasi/2026/2026-Yili-Trafik-Idari-Para-Ceza-Rehberi(2).pdf",
+      "kind": "resmî uygulama rehberi",
+      "read_on": "2026-12-22",
+      "document_date": null,
+      "note_tr": "Tarihsiz; 7574 sonrası tutarları içeriyor. s.24–26."
+    },
+    "TR_KABAHATLER": {
+      "title": "5326 sayılı Kabahatler Kanunu",
+      "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.5326.pdf",
+      "kind": "kanun",
+      "read_on": "2026-12-22",
+      "document_date": "2026-12-01",
+      "note_tr": "m.15/1 tek fiilde en ağır ceza, m.17/6 indirim, m.17/7 yıllık artış."
+    },
+    "TR_VUK_599": {
+      "title": "Vergi Usul Kanunu Genel Tebliği (Sıra No 599), RG 24/11/2026-33440",
+      "url": "https://www.resmigazete.gov.tr/eskiler/2026/11/20261124-3.htm",
+      "kind": "tebliğ (Resmî Gazete)",
+      "read_on": "2026-12-22",
+      "document_date": "2026-11-24",
+      "note_tr": "2026 yeniden değerleme oranı."
+    },
+    "TR_VUK": {
+      "title": "213 sayılı Vergi Usul Kanunu",
+      "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.4.213.pdf",
+      "kind": "kanun",
+      "read_on": "2026-12-23",
+      "document_date": "2026-11-24",
+      "note_tr": "mük. m.298: yeniden değerleme oranı."
+    },
+    "TR_CEVRE_2027": {
+      "title": "2872 sayılı Çevre Kanunu Uyarınca Verilecek İdari Para Cezalarına İlişkin Tebliğ (2027/1), RG 23/12/2026-33469",
+      "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261223-5.htm",
+      "kind": "tebliğ (Resmî Gazete)",
+      "read_on": "2026-12-23",
+      "document_date": "2026-12-23",
+      "note_tr": "Trafik cezasıyla ilgili değil; 2027 artış yönteminin nasıl uygulandığını gösteriyor."
+    },
+    "TR_TTK": {
+      "title": "6102 sayılı Türk Ticaret Kanunu",
+      "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.6102.pdf",
+      "kind": "kanun",
+      "read_on": "2026-12-22",
+      "document_date": "2026-12-21",
+      "note_tr": "m.862–864, 878."
+    },
+    "TR_4925": {
+      "title": "4925 sayılı Karayolu Taşıma Kanunu",
+      "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.4925.pdf",
+      "kind": "kanun",
+      "read_on": "2026-12-22",
+      "document_date": "2025-09-30",
+      "note_tr": "m.6, m.8."
+    },
+    "TR_KARAYOLU_TASIMA": {
+      "title": "Karayolu Taşıma Yönetmeliği (Mevzuat No 24299)",
+      "url": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.24299.pdf",
+      "kind": "yürürlükteki yönetmelik",
+      "read_on": "2026-12-22",
+      "document_date": null,
+      "note_tr": "RG 8/1/2018-30295; son değişiklik RG 16/5/2026-33255."
+    },
+    "TR_TEHLIKELI_MADDE": {
+      "title": "Tehlikeli Maddelerin Karayoluyla Taşınması Hakkında Yönetmelik (Mevzuat No 39586)",
+      "url": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.39586.pdf",
+      "kind": "yürürlükteki yönetmelik",
+      "read_on": "2026-12-22",
+      "document_date": null,
+      "note_tr": "RG 18/6/2022-31870; son değişiklik RG 17/10/2026-33403."
+    },
+    "TR_TMGD_EGITIM": {
+      "title": "Tehlikeli Madde Güvenlik Danışmanlığı ve Tehlikeli Mal Taşımacılığı Sürücü Eğitimi Yönetmeliği (Mevzuat No 39616)",
+      "url": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.39616.pdf",
+      "kind": "yürürlükteki yönetmelik",
+      "read_on": "2026-12-22",
+      "document_date": null,
+      "note_tr": "RG 6/7/2022-31888."
+    },
+    "TR_TASLAK_2022": {
+      "title": "Taslak: Araçların Ağırlıkları, Boyutları ve Yüklenmelerine İlişkin Usul ve Esaslar Hakkında Yönetmelik",
+      "url": "https://www.mutso.org.tr/wp-content/uploads/web-sitesi-duyuru-metinleri-hk.-3-19.pdf",
+      "kind": "TASLAK, yürürlükte değil",
+      "read_on": "2026-12-22",
+      "document_date": "2022-06-29",
+      "note_tr": "Bir ticaret odasının sitesindeki görüş metni."
+    },
+    "TR_TASLAK_2026": {
+      "title": "Taslak: Özel Yüklerin Taşınması ile Trafiğe Çıkışları Özel İzne Bağlı Araçlar Hakkında Yönetmelik",
+      "url": "https://www.aso.org.tr/uploads/attachments/%C3%96zel%20Y%C3%BCklerin%20Ta%C5%9F%C4%B1nmas%C4%B1%20ile%20Trafi%C4%9Fe%20%C3%87%C4%B1k%C4%B1%C5%9Flar%C4%B1%20%C3%96zel%20%C4%B0zne%20Ba%C4%9Fl%C4%B1%20Ara%C3%A7lar%20Hakk%C4%B1nda%20Y%C3%B6netmelik.pdf",
+      "kind": "TASLAK, yürürlükte değil",
+      "read_on": "2026-12-22",
+      "document_date": "2026-03-18",
+      "note_tr": "Bir sanayi odasının sitesindeki görüş metni."
+    },
+    "EU_96_53": {
+      "title": "Directive 96/53/EC, konsolide 14/8/2019",
+      "url": "https://publications.europa.eu/resource/celex/01996L0053-20190814",
+      "kind": "AB direktifi",
+      "read_on": "2026-12-22",
+      "document_date": "2019-08-14",
+      "note_tr": "Son değişiklik (EU) 2019/1242. Yayın Ofisi veri tabanında daha yeni bir değiştirme direktifi yok. Metin, 2.2.2(c) ile (d) bentlerinin yerini değiştiren 27/10/2022 tarihli düzeltmeyi içeriyor; eski kopyalarda 42 t (c), 44 t (d) olarak geçer. Sonraki düzeltmeler (2023–2026) İngilizce metni etkilemiyor. Konsolide metin bilgi amaçlıdır; asıl metin Resmî Gazete'dekidir. Program ile indirirken 'Accept: application/xhtml+xml' ve 'Accept-Language: en' başlıklarını gönderin; aksi halde kısa bir üst veri dosyası gelir."
+    },
+    "EU_2014_47": {
+      "title": "Directive 2014/47/EU, konsolide 27/9/2022",
+      "url": "https://publications.europa.eu/resource/celex/02014L0047-20220927",
+      "kind": "AB direktifi",
+      "read_on": "2026-12-22",
+      "document_date": "2022-09-27",
+      "note_tr": "Tek değişiklik (EU) 2021/1716. İngilizce metnin iki düzeltmesi (2014 ve 2019) bu metne işlenmiş; sonraki düzeltmeler (2020–2026) yalnız Letonca, Danca, İspanyolca ve Slovakça metin için. Konsolide metin bilgi amaçlıdır. İndirme notu 96/53/EC ile aynı."
+    },
+    "EU_KOMISYON_16_12": {
+      "title": "Avrupa Komisyonu: ağırlık ve boyut uzlaşması",
+      "url": "https://transport.ec.europa.eu/news-events/news/commission-welcomes-agreement-modernising-eu-rules-weights-and-dimensions-heavy-duty-vehicles-2026-12-16_en",
+      "kind": "resmî açıklama",
+      "read_on": "2026-12-22",
+      "document_date": "2026-12-16",
+      "note_tr": ""
+    },
+    "EU_KOMISYON_03_12": {
+      "title": "Avrupa Komisyonu: yola elverişlilik paketi uzlaşması",
+      "url": "https://transport.ec.europa.eu/news-events/news/commission-welcomes-political-agreement-modernising-eus-road-safety-and-vehicle-registration-rules-2026-12-03_en",
+      "kind": "resmî açıklama",
+      "read_on": "2026-12-22",
+      "document_date": "2026-12-03",
+      "note_tr": ""
+    },
+    "EU_PARLAMENTO_02_12": {
+      "title": "Avrupa Parlamentosu: teknik muayene uzlaşması",
+      "url": "https://www.europarl.europa.eu/news/en/press-room/20261130IPR49185",
+      "kind": "resmî açıklama",
+      "read_on": "2026-12-22",
+      "document_date": "2026-12-02",
+      "note_tr": ""
+    },
+    "EU_COREPER_GUNDEM": {
+      "title": "Konsey belgesi 17193/26 (Coreper gündemi)",
+      "url": "https://data.consilium.europa.eu/doc/document/ST-17193-2026-INIT/en/pdf",
+      "kind": "resmî belge",
+      "read_on": "2026-12-22",
+      "document_date": "2026-12-14",
+      "note_tr": ""
+    },
+    "EU_RSI_UZLASMA": {
+      "title": "Konsey belgesi 16950/26 (uzlaşma metni)",
+      "url": "https://data.consilium.europa.eu/doc/document/ST-16950-2026-INIT/en/pdf",
+      "kind": "resmî çalışma belgesi, kabul edilmiş hukuk değil",
+      "read_on": "2026-12-22",
+      "document_date": "2026-12-10",
+      "note_tr": ""
+    },
+    "EU_RSI_UZLASMA_ADD2": {
+      "title": "Konsey belgesi 16950/26 ADD 2 (ekler)",
+      "url": "https://data.consilium.europa.eu/doc/document/ST-16950-2026-ADD-2/en/pdf",
+      "kind": "resmî çalışma belgesi, kabul edilmiş hukuk değil",
+      "read_on": "2026-12-22",
+      "document_date": "2026-12-10",
+      "note_tr": ""
+    },
+    "IRU_16_12": {
+      "title": "IRU: Historic EU deal…",
+      "url": "https://www.iru.org/news-resources/newsroom/historic-eu-deal-boost-transport-efficiency-strengthen-internal-market",
+      "kind": "meslek birliği açıklaması (taraf)",
+      "read_on": "2026-12-22",
+      "document_date": "2026-12-16",
+      "note_tr": ""
+    },
+    "TRANSINFO_18_12": {
+      "title": "trans.info: 44 tonnes across EU borders…",
+      "url": "https://trans.info/en/eu-44-tonne-trucks-cross-border-diesel-521170",
+      "kind": "sektör basını",
+      "read_on": "2026-12-22",
+      "document_date": "2026-12-18",
+      "note_tr": ""
+    },
+    "STV_ARALIK": {
+      "title": "Sustainable Truck & Van: AB uzlaşması haberi",
+      "url": "https://www.sustainabletruckvan.com/eu-provisional-agreement-weight-dimensions-rules/",
+      "kind": "sektör basını",
+      "read_on": "2026-12-22",
+      "document_date": "2026-12",
+      "note_tr": ""
+    }
+  }
+}

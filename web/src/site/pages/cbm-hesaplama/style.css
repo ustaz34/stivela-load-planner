@@ -1,0 +1,21 @@
+/* CBM calculator: one small form for every row of goods, and the charged weights. */
+.cbm-rows { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.cbm-rows li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 8px; }
+.cbm-no { font-size: 14px; font-weight: 650; color: var(--ink-2); min-height: 30px; display: flex; align-items: center; }
+.cbm-rows .form { grid-column: 1 / -1; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.cbm-rows .field:nth-child(-n + 3) { grid-column: span 2; }
+.cbm-rows .field:nth-child(n + 4) { grid-column: span 3; }
+.cbm-charged { font-size: 15.5px; }
+.cbm-charged td.n { white-space: nowrap; }
+.cbm-pick { min-height: var(--tap); padding: 0; border: 0; background: none; color: var(--accent); font: inherit; text-align: left; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.cbm-room { position: relative; }
+.cbm-room[aria-busy='true'] :is(.figures td, .sight, .cbm-says) { opacity: .5; }
+@media (pointer: coarse) { .cbm-rows .btn.small.icon { width: var(--tap); min-height: var(--tap); } }
+.cbm-room .sight { max-width: 860px; }
+/* Four columns on the narrowest phone. */
+@media (max-width: 420px) {
+  .cbm-room .figures :is(th, td) { padding: 6px 4px; }
+  .cbm-room .figures thead th { font-size: 13px; }
+  .cbm-room .figures tbody th { min-width: 0; font-size: 15px; }
+  .cbm-room .figures .n { font-size: 15.5px; }
+}

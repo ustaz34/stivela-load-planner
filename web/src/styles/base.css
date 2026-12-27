@@ -1,0 +1,114 @@
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { font: 400 15px/1.4 var(--sans); color: var(--ink); background: var(--paper); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; font-synthesis: none; }
+h1, h2, h3, p, ul, ol, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+svg { display: block; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.on-stage :focus-visible, .stage :focus-visible { outline-color: #fff; }
+[hidden] { display: none !important; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.n { font-family: var(--narrow); font-variant-numeric: tabular-nums; }
+.quiet { color: var(--ink-2); }
+.hint { font-size: 14px; line-height: 1.4; color: var(--ink-2); }
+
+/* ---- buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: var(--tap); padding: 0 13px; border: 1.5px solid var(--rule); border-radius: var(--r); background: var(--paper); color: var(--accent); font-weight: 650; font-size: 14.5px; line-height: 1.15; white-space: nowrap; text-decoration: none; transition: background-color .12s, color .12s; }
+.btn:hover { background: var(--accent-soft); }
+.btn:active { background: var(--rule-2); }
+.btn[disabled] { opacity: .45; cursor: default; background: none; }
+.btn.main { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.btn.main:hover { background: color-mix(in srgb, var(--accent) 86%, #000); }
+:root[data-theme='dark'] .btn.main:hover { background: color-mix(in srgb, var(--accent) 86%, #fff); }
+.btn.bare { border-color: transparent; background: none; }
+.btn.bare:hover { background: var(--accent-soft); }
+.btn.icon { width: var(--tap); padding: 0; flex: none; }
+.btn.small { min-height: 30px; padding: 0 9px; font-size: 13.5px; }
+.btn.small.icon { width: 30px; padding: 0; }
+.btn svg { flex: none; }
+.btn.danger { color: var(--error); border-color: currentColor; }
+@media (pointer: coarse) { .btn.small { min-height: 40px; } .btn.small.icon { width: 40px; } }
+
+/* ---- form cells: a ruled box with its label in the corner */
+.form { display: grid; grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); gap: 1px; background: var(--rule-2); border: 1.5px solid var(--rule); border-radius: var(--r); }
+.cell { position: relative; background: var(--paper); padding: 5px 10px 8px; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 2px; }
+.cell.wide { grid-column: 1 / -1; }
+.cell > .label, .field > .label { font-size: 13px; line-height: 1.25; color: var(--ink-2); }
+.cell > .value { font: 700 27px/1.05 var(--narrow); font-variant-numeric: tabular-nums; letter-spacing: -.005em; }
+.cell > .value small { font-size: 15px; font-weight: 600; color: var(--ink-2); letter-spacing: 0; }
+.cell > .more { font-size: 13px; line-height: 1.3; color: var(--ink-2); }
+.cell.bad > .value { color: var(--error); }
+.cell.warn > .value { color: var(--warn); }
+
+/* ---- fields inside cells */
+.field { display: block; background: var(--paper); padding: 5px 10px 0; min-width: 0; position: relative; cursor: text; }
+.field:focus-within { box-shadow: inset 0 0 0 2px var(--accent); z-index: 1; }
+.field.wide { grid-column: 1 / -1; }
+.field input, .field select, .field textarea { display: block; width: 100%; border: 0; background: none; padding: 1px 0 6px; font: 600 16px/1.35 var(--sans); outline: 0; border-radius: 0; min-width: 0; }
+.field input.n { font-family: var(--narrow); font-size: 18px; }
+.field .unit { position: absolute; right: 10px; bottom: 7px; font-size: 13.5px; color: var(--ink-2); pointer-events: none; }
+.field.has-unit input { padding-right: 26px; }
+.field.wrong { background: var(--error-soft); }
+.field.wrong > .label { color: var(--error); }
+/* Over what follows: a button below must not move away while it is being pressed. */
+.field-error { position: absolute; left: 0; right: 0; top: 100%; z-index: 2; padding: 3px 10px 4px; background: var(--paper); border: 1px solid var(--error); color: var(--error); font-size: 13px; line-height: 1.3; pointer-events: none; }
+.field select { appearance: none; cursor: pointer; padding-right: 18px; background: linear-gradient(45deg, transparent 50%, var(--accent) 50%) right 5px top 9px / 6px 6px no-repeat, linear-gradient(-45deg, transparent 50%, var(--accent) 50%) right 0 top 9px / 6px 6px no-repeat; text-overflow: ellipsis; }
+.field select option { background: var(--paper); color: var(--ink); }
+
+.field-link { display: block; min-height: 32px; padding: 0 10px 6px; border: 0; background: none; color: var(--accent); font-size: 13.5px; font-weight: 600; text-align: left; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.findings-line { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 9px; padding: 9px 11px; border-radius: var(--r); font-size: 14.5px; line-height: 1.35; background: var(--sheet); }
+.findings-line.warning { background: var(--warn-soft); }
+.findings-line.warning > svg { color: var(--warn); }
+.findings-line.error { background: var(--error-soft); }
+.findings-line.error > svg { color: var(--error); }
+
+/* ---- switch and tick */
+.tick { display: flex; align-items: center; gap: 9px; min-height: var(--tap); cursor: pointer; font-size: 14.5px; line-height: 1.25; }
+.tick input { appearance: none; flex: none; width: 20px; height: 20px; margin: 0; border: 1.5px solid var(--rule); border-radius: var(--r); background: var(--paper); cursor: pointer; }
+.tick input:checked { background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4.5 10.5l3.6 3.6 7.4-8' fill='none' stroke='white' stroke-width='2.4'/%3E%3C/svg%3E") center / 100%; border-color: var(--accent); }
+:root[data-theme='dark'] .tick input:checked { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4.5 10.5l3.6 3.6 7.4-8' fill='none' stroke='%230a1033' stroke-width='2.4'/%3E%3C/svg%3E"); }
+
+/* ---- segmented choice */
+.seg { display: flex; border: 1.5px solid var(--rule); border-radius: var(--r); background: var(--rule-2); gap: 1px; }
+.seg > button { flex: 1; min-height: calc(var(--tap) - 3px); padding: 2px 8px; border: 0; background: var(--paper); color: var(--ink); font-size: 14px; font-weight: 600; line-height: 1.15; min-width: 0; }
+.seg > button:hover { background: var(--accent-soft); }
+.seg > button[aria-pressed='true'], .seg > button[aria-checked='true'] { background: var(--accent); color: var(--on-accent); }
+
+/* ---- dialog */
+.veil { position: fixed; inset: 0; z-index: 60; background: var(--veil); display: grid; place-items: center; padding: 16px; overflow: auto; }
+.sheet { width: min(100%, var(--w, 620px)); max-height: calc(100dvh - 32px); display: flex; flex-direction: column; background: var(--paper); border: 2px solid var(--rule); border-radius: var(--r); }
+.sheet:focus { outline: 0; }
+.sheet > header { display: flex; align-items: center; gap: 12px; padding: 10px 10px 10px 18px; border-bottom: 1.5px solid var(--rule); }
+.sheet > header h2 { flex: 1; font-size: 20px; font-weight: 750; line-height: 1.2; }
+.sheet > .body { padding: 18px; overflow: auto; overscroll-behavior: contain; display: grid; gap: 16px; align-content: start; }
+.sheet > footer { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; padding: 12px 18px; border-top: 1px solid var(--rule-2); }
+@media (max-width: 640px) {
+  .veil { padding: 0; place-items: end stretch; }
+  .sheet { width: 100%; max-height: 94dvh; border-width: 2px 0 0; }
+}
+/* Zoomed in fourfold: buttons and content of a window scroll together, or nothing would be
+   left between them. */
+@media (max-height: 340px) {
+  .sheet { overflow: auto; }
+  .sheet > .body { flex: none; overflow: visible; }
+}
+
+/* ---- toasts */
+.toasts { position: fixed; z-index: 80; left: 50%; bottom: 112px; transform: translateX(-50%); display: grid; gap: 8px; width: max-content; max-width: calc(100vw - 32px); }
+.toast { display: flex; align-items: center; gap: 14px; padding: 10px 12px 10px 16px; background: var(--ink); color: var(--paper); border-radius: var(--r); font-size: 15px; animation: rise .18s ease-out; }
+.toast.error { background: var(--error); color: #fff; }
+:root[data-theme='dark'] .toast.error { color: #2b0505; }
+.toast button { border: 0; background: none; color: inherit; font-weight: 750; text-decoration: underline; text-underline-offset: 3px; min-height: 32px; }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+/* ---- high contrast of Windows takes backgrounds, gradients and shadows away. What is chosen,
+   ticked or being typed into stays to be seen, and so does a colour that stands for goods. */
+@media (forced-colors: active) {
+  button:is([aria-pressed='true'], [aria-checked='true'], [aria-selected='true'], [aria-current]):not([style]) { forced-color-adjust: none; background: Highlight !important; color: HighlightText !important; }
+  .tick input, [style*='background'], :is(.balance-bar, .lashing-push, .brake-bar) i { forced-color-adjust: none; }
+  .field:focus-within { outline: 2px solid Highlight; outline-offset: -2px; }
+  .field select { appearance: auto; }
+}

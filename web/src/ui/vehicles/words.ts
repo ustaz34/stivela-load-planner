@@ -1,0 +1,58 @@
+import { strings } from '../../i18n'
+
+export const words = strings({
+  tr: {
+    title: 'Araç seç', used: 'Bu sevkiyatta', usedMany: 'Birden çok tür varsa plan, toplam sefer maliyeti en düşük olanlarla kurulur.', usedOne: 'Başka türler de eklerseniz plan, toplam sefer maliyeti en düşük olanlarla kurulur.',
+    groups: { own: 'Benim araçlarım', semi: 'TIR dorseleri', container: 'Konteynerler', rigid: 'Kamyonlar', van: 'Panelvanlar' },
+    use: 'Kullan', also: 'Ayrıca ekle', inUse: 'Listede', remove: 'Çıkar', edit: 'Ölçüleri değiştir', drop: 'Sil', define: 'Kendi aracını tanımla', done: 'Tamam', back: 'Listeye dön', save: 'Kaydet ve kullan', dropped: (n: string) => `${n} silindi`, undo: 'Geri al',
+    source: 'Ölçüler üreticilerin yayımladığı belgelerden alındı. Aynı tip araçlar birkaç santim farklı olabilir; kesin değer ruhsatta ve kasanın içindedir.', assumed: 'Kasa boyu tipik değerdir, ruhsattan kontrol edin',
+    door: (w: string, h: string) => `kapı ${w} × ${h}`,
+    form: {
+      title: 'Araç bilgileri', name: 'Ad', kind: 'Tür', kinds: { semi: 'TIR dorsesi', container: 'Konteyner', rigid: 'Kamyon', van: 'Panelvan' }, look: 'Kasa', looks: { tilt: 'Tenteli', box: 'Kapalı', reefer: 'Frigorifik' },
+      inner: 'İçerisi', length: 'Uzunluk', width: 'Genişlik', height: 'Yükseklik', doorW: 'Kapı genişliği', doorH: 'Kapı yüksekliği', open: 'tam açık', payload: 'En çok yük', tare: 'Boş ağırlık',
+      walls: 'Duvarların dayanımı', wall: { none: 'Belgesi yok', tiltL: 'EN 12642 L, tenteli', boxL: 'EN 12642 L, kapalı kasa', xl: 'EN 12642 XL', container: 'Konteyner (ISO 1496)', other: 'Elle girilmiş' },
+      axles: 'Dingiller', axle: { none: 'Dingil hesabı yapma', semi: 'Çekici ve dorse', rigid: 'Tek araç' }, axleHint: 'Mesafeler kasanın iç ön duvarından ölçülür. Ağırlıklar ruhsatta ve kantar fişinde yazar.',
+      kingpin: 'Duvardan king pin’e', group: 'Duvardan dingil grubunun ortasına', groupAxles: 'Dorsedeki dingil sayısı', wheelbase: 'Çekicinin dingil arası', fifth: 'Beşinci teker, çeker dingilin önünde', driveAxles: 'Çeker dingil sayısı',
+      front: 'Duvardan ön dingile (önde ise eksi)', rear: 'Duvardan arka dingil ortasına', frontAxles: 'Ön dingil sayısı', rearAxles: 'Arka dingil sayısı',
+      empty: 'Boşken', limit: 'Sınır', steer: 'Ön dingil', drive: 'Çeker dingil', trailer: 'Dorse dingilleri', frontAxle: 'Ön dingil', rearAxle: 'Arka dingiller', gross: 'Toplam ağırlık sınırı', pin: 'King pin sınırı', noLimit: 'yok',
+      blocked: 'Kullanılamayan yerler', blockedHint: 'Davlumbaz, soğutucu, yedek teker gibi yükün giremediği kutular. Önce köşenin yeri, sonra kutunun ölçüsü.', addBlocked: 'Kutu ekle', x: 'Ön duvardan', y: 'Sol duvardan', z: 'Tabandan',
+      wrongInner: 'İç ölçüleri girin.', wrongAxles: 'Dingil grubu king pin’in arkasında olmalı, dingil arası sıfırdan büyük olmalı.', wrongRigid: 'Arka dingil ön dingilin arkasında olmalı.', own: 'Kendi aracım',
+    },
+  },
+  en: {
+    title: 'Choose vehicle', used: 'In this shipment', usedMany: 'With several types the plan uses those with the lowest total trip cost.', usedOne: 'Add other types and the plan uses those with the lowest total trip cost.',
+    groups: { own: 'My vehicles', semi: 'Semi-trailers', container: 'Containers', rigid: 'Trucks', van: 'Vans' },
+    use: 'Use', also: 'Add as well', inUse: 'In use', remove: 'Take out', edit: 'Change measurements', drop: 'Delete', define: 'Describe your own vehicle', done: 'Done', back: 'Back to the list', save: 'Save and use', dropped: n => `${n} deleted`, undo: 'Undo',
+    source: 'Measurements come from documents published by the manufacturers. Vehicles of one type can differ by a few centimetres; the registration papers and the hold itself decide.', assumed: 'Body length is a typical value, check the papers',
+    door: (w, h) => `door ${w} × ${h}`,
+    form: {
+      title: 'Vehicle details', name: 'Name', kind: 'Type', kinds: { semi: 'Semi-trailer', container: 'Container', rigid: 'Truck', van: 'Van' }, look: 'Body', looks: { tilt: 'Curtains', box: 'Box', reefer: 'Refrigerated' },
+      inner: 'Inside', length: 'Length', width: 'Width', height: 'Height', doorW: 'Door width', doorH: 'Door height', open: 'fully open', payload: 'Payload', tare: 'Empty weight',
+      walls: 'Strength of the walls', wall: { none: 'No certificate', tiltL: 'EN 12642 L, curtains', boxL: 'EN 12642 L, box', xl: 'EN 12642 XL', container: 'Container (ISO 1496)', other: 'Entered by hand' },
+      axles: 'Axles', axle: { none: 'No axle calculation', semi: 'Tractor and trailer', rigid: 'Single vehicle' }, axleHint: 'Distances count from the inside of the front wall. Weights are in the registration papers and on the weighbridge ticket.',
+      kingpin: 'Wall to kingpin', group: 'Wall to centre of axle group', groupAxles: 'Trailer axles', wheelbase: 'Tractor wheelbase', fifth: 'Fifth wheel ahead of drive axle', driveAxles: 'Driven axles',
+      front: 'Wall to front axle (minus if ahead)', rear: 'Wall to centre of rear axles', frontAxles: 'Front axles', rearAxles: 'Rear axles',
+      empty: 'Empty', limit: 'Limit', steer: 'Front axle', drive: 'Drive axle', trailer: 'Trailer axles', frontAxle: 'Front axle', rearAxle: 'Rear axles', gross: 'Gross weight limit', pin: 'Kingpin limit', noLimit: 'none',
+      blocked: 'Space that cannot be used', blockedHint: 'Boxes the load cannot enter: wheel arches, a cooling unit, a spare wheel. First where the corner is, then the size.', addBlocked: 'Add box', x: 'From front wall', y: 'From left wall', z: 'From floor',
+      wrongInner: 'Enter the inside measurements.', wrongAxles: 'The axle group must be behind the kingpin and the wheelbase above zero.', wrongRigid: 'The rear axle must be behind the front axle.', own: 'My vehicle',
+    },
+  },
+  de: {
+    title: 'Fahrzeug wählen', used: 'In dieser Sendung', usedMany: 'Bei mehreren Arten nimmt der Plan die mit den geringsten Fahrtkosten.', usedOne: 'Mit weiteren Arten nimmt der Plan die mit den geringsten Fahrtkosten.',
+    groups: { own: 'Meine Fahrzeuge', semi: 'Auflieger', container: 'Container', rigid: 'Lkw', van: 'Transporter' },
+    use: 'Nehmen', also: 'Zusätzlich', inUse: 'In der Liste', remove: 'Entfernen', edit: 'Maße ändern', drop: 'Löschen', define: 'Eigenes Fahrzeug anlegen', done: 'Fertig', back: 'Zur Liste', save: 'Speichern und nehmen', dropped: n => `${n} gelöscht`, undo: 'Rückgängig',
+    source: 'Die Maße stammen aus Unterlagen der Hersteller. Fahrzeuge gleicher Art können um einige Zentimeter abweichen; maßgeblich sind die Papiere und der Laderaum selbst.', assumed: 'Aufbaulänge ist ein üblicher Wert, bitte in den Papieren prüfen',
+    door: (w, h) => `Tür ${w} × ${h}`,
+    form: {
+      title: 'Fahrzeugdaten', name: 'Name', kind: 'Art', kinds: { semi: 'Auflieger', container: 'Container', rigid: 'Lkw', van: 'Transporter' }, look: 'Aufbau', looks: { tilt: 'Plane', box: 'Koffer', reefer: 'Kühlkoffer' },
+      inner: 'Innen', length: 'Länge', width: 'Breite', height: 'Höhe', doorW: 'Türbreite', doorH: 'Türhöhe', open: 'ganz offen', payload: 'Zuladung', tare: 'Leergewicht',
+      walls: 'Festigkeit der Wände', wall: { none: 'Kein Zertifikat', tiltL: 'EN 12642 L, Plane', boxL: 'EN 12642 L, Koffer', xl: 'EN 12642 XL', container: 'Container (ISO 1496)', other: 'Selbst eingetragen' },
+      axles: 'Achsen', axle: { none: 'Keine Achslastberechnung', semi: 'Zugmaschine und Auflieger', rigid: 'Einzelfahrzeug' }, axleHint: 'Abstände zählen ab der Innenseite der Stirnwand. Gewichte stehen in den Papieren und auf dem Wiegeschein.',
+      kingpin: 'Wand bis Königszapfen', group: 'Wand bis Mitte Achsaggregat', groupAxles: 'Achsen am Auflieger', wheelbase: 'Radstand Zugmaschine', fifth: 'Sattelkupplung vor Antriebsachse', driveAxles: 'Antriebsachsen',
+      front: 'Wand bis Vorderachse (davor: minus)', rear: 'Wand bis Mitte Hinterachsen', frontAxles: 'Vorderachsen', rearAxles: 'Hinterachsen',
+      empty: 'Leer', limit: 'Grenze', steer: 'Vorderachse', drive: 'Antriebsachse', trailer: 'Aufliegerachsen', frontAxle: 'Vorderachse', rearAxle: 'Hinterachsen', gross: 'Zulässiges Gesamtgewicht', pin: 'Grenze Königszapfen', noLimit: 'keine',
+      blocked: 'Nicht nutzbarer Raum', blockedHint: 'Kästen, in die keine Ladung passt: Radkästen, Kühlgerät, Reserverad. Erst die Lage der Ecke, dann die Größe.', addBlocked: 'Kasten hinzufügen', x: 'Ab Stirnwand', y: 'Ab linker Wand', z: 'Ab Boden',
+      wrongInner: 'Bitte die Innenmaße eintragen.', wrongAxles: 'Das Achsaggregat muss hinter dem Königszapfen liegen, der Radstand größer als null sein.', wrongRigid: 'Die Hinterachse muss hinter der Vorderachse liegen.', own: 'Mein Fahrzeug',
+    },
+  },
+})
